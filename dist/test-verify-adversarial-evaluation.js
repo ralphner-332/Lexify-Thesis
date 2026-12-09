@@ -5,7 +5,7 @@ const rubric_service_1 = require("./services/rubric.service");
 const question_service_1 = require("./services/question.service");
 const prisma_1 = require("./lib/prisma");
 async function runAdversarialEvaluationTests() {
-    console.log('🧪 Starting YAWA Adversarial Semantic Evaluation Validity Suite...\n');
+    console.log('🧪 Starting Lexify Adversarial Semantic Evaluation Validity Suite...\n');
     // Load baseline question and default rubric
     const defaultRubric = await rubric_service_1.RubricService.getDefaultRubric();
     const questions = await question_service_1.QuestionService.listQuestions('ADMIN', false);

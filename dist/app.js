@@ -20,6 +20,8 @@ const final_evaluation_routes_1 = __importDefault(require("./routes/final-evalua
 const survey_routes_1 = __importDefault(require("./routes/survey.routes"));
 const statistics_routes_1 = __importDefault(require("./routes/statistics.routes"));
 const export_routes_1 = __importDefault(require("./routes/export.routes"));
+const model_config_routes_1 = __importDefault(require("./routes/model-config.routes"));
+const agreement_analysis_routes_1 = __importDefault(require("./routes/agreement-analysis.routes"));
 exports.app = (0, express_1.default)();
 // Middlewares
 exports.app.use((0, cors_1.default)({ origin: true, credentials: true }));
@@ -28,7 +30,7 @@ exports.app.use(express_1.default.json({ limit: '10mb' }));
 exports.app.get('/api/health', (req, res) => {
     res.status(200).json({
         status: 'ok',
-        service: 'YAWA Research Backend API',
+        service: 'Lexify Research Backend API',
         timestamp: new Date().toISOString(),
     });
 });
@@ -37,11 +39,13 @@ exports.app.use('/api/auth', auth_routes_1.default);
 exports.app.use('/api/questions', question_routes_1.default);
 exports.app.use('/api/rubrics', rubric_routes_1.default);
 exports.app.use('/api/agent-versions', agent_version_routes_1.default);
+exports.app.use('/api/models', model_config_routes_1.default);
 exports.app.use('/api/audit-logs', audit_routes_1.default);
 exports.app.use('/api/sessions', assessment_session_routes_1.default);
 exports.app.use('/api/evaluations', evaluation_routes_1.default);
 exports.app.use('/api/expert', expert_evaluation_routes_1.default);
 exports.app.use('/api/comparisons', comparison_routes_1.default);
+exports.app.use('/api/agreement-analysis', agreement_analysis_routes_1.default);
 exports.app.use('/api/refinements', refinement_routes_1.default);
 exports.app.use('/api/final-reviews', final_evaluation_routes_1.default);
 exports.app.use('/api/surveys', survey_routes_1.default);

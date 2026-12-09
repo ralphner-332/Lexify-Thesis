@@ -1,40 +1,503 @@
 /**
  * Lexify Mandatory Custom Rounding Rule & Scoring Calculations (Frontend)
  *
- * Rules:
- * 1. Rubric Criteria: Form (15%), Answer (15%), Rule (30%), Application (30%), Conclusion (10%).
+ * Scoring Methodology:
+ * A. Raw Weighted Scoring Criteria (Sum out of 100%):
+ *    - Form: 15% (max 15.00)
+ *    - Answer: 15% (max 15.00)
+ *    - Rule: 30% (max 30.00)
+ *    - Application: 30% (max 30.00)
+ *    - Conclusion: 10% (max 10.00)
+ *    - TOTAL: 100% (max 100.00)
+ *    Raw Weighted Percentage = Form + Answer + Rule + Application + Conclusion.
  *    Individual criteria retain decimal precision without premature rounding.
  *
- * 2. 5-Point Scale Total per Question:
- *    - Calculate all five weighted criteria first (sum out of 100).
- *    - Convert the final weighted percentage into the 5-point scale (score * 0.05).
- *    - Custom Rounding:
- *      - Decimal portion <= 0.50: ROUND DOWN
- *      - Decimal portion > 0.50: ROUND UP
- *      - At exactly .50, ALWAYS round down.
+ * B. Converted 5-Point Scale:
+ *    5-Point Score = (Weighted Percentage ÷ 100) × 5
+ *    (Examples: 100% -> 5.00, 95% -> 4.75, 90% -> 4.50, 85% -> 4.25, 80% -> 4.00,
+ *               75% -> 3.75, 70% -> 3.50, 68% -> 3.40, 60% -> 3.00, 50% -> 2.50,
+ *               40% -> 2.00, 20% -> 1.00, 10% -> 0.50, 0% -> 0.00)
  *
- *    Examples:
- *    - 5.00 -> 5
- *    - 4.55 -> 5
- *    - 4.51 -> 5
- *    - 4.50 -> 4
- *    - 3.55 -> 4
- *    - 3.50 -> 3
- *    - 2.55 -> 3
- *    - 2.50 -> 2
- *    - 2.45 -> 2
+ * C. Mandatory Custom Rounding Rule:
+ *    Applied ONLY to the final converted 5-point score for each question:
+ *    - Decimal portion <= 0.50: ROUND DOWN
+ *    - Decimal portion > 0.50: ROUND UP
+ *    (Examples: 5.00 -> 5, 4.51 -> 5, 4.50 -> 4, 4.49 -> 4, 4.00 -> 4, 3.51 -> 4,
+ *               3.50 -> 3, 3.49 -> 3, 2.51 -> 3, 2.50 -> 2, 2.49 -> 2, 1.51 -> 2,
+ *               1.50 -> 1, 1.49 -> 1, 0.50 -> 0)
  *
- * 3. Overall Weighted Score (/50):
- *    - SUM of the 10 rounded question Total scores (whole number out of 50).
- *    - Example: 5 + 4 + 4 + 3 + 3 + 2 + 4 + 5 + 3 + 4 = 37/50.
- *    - Evaluated independently per model (Llama 3.2, Phi-4 mini, Gemma 2).
+ * D. Weighted Score (Sum of Rounded scores across Test 1):
+ *    WEIGHTED SCORE = Rounded(Q01) + Rounded(Q02) + ... + Rounded(Q15)
+ *    Maximum for Test 1: 15 questions × 5 points = 75 points.
+ *    Display format: XX/75 (Denominator ALWAYS 75 for Test 1).
  */
 
+export interface RubricCriterionWeights {
+  form: number;
+  answer: number;
+  rule: number;
+  application: number;
+  conclusion: number;
+  [key: string]: number;
+}
+
+export const DEFAULT_RUBRIC_WEIGHTS: RubricCriterionWeights = {
+  form: 15,
+  answer: 15,
+  rule: 30,
+  application: 30,
+  conclusion: 10,
+};
+
 /**
- * Rounds a 5-point score (0.00 - 5.00) using Lexify custom rounding:
- * Decimal portion <= 0.50 -> ROUND DOWN
- * Decimal portion > 0.50 -> ROUND UP
- * At exactly .50 -> ALWAYS round down
+ * Attorney's Exact ARAC Decimal Point Allocation (5.00 Maximum Points)
+ * Form: 15% -> 0.75 max
+ * Answer: 15% -> 0.75 max
+ * Rule: 30% -> 1.50 max
+ * Application: 30% -> 1.50 max
+ * Conclusion: 10% -> 0.50 max
+ * Total: 100% -> 5.00 max
+ */
+export const ATTORNEY_DECIMAL_MAX_POINTS: RubricCriterionWeights = {
+  form: 0.75,
+  answer: 0.75,
+  rule: 1.50,
+  application: 1.50,
+  conclusion: 0.50,
+};
+
+export const ATTORNEY_DECIMAL_TOTAL_MAX = 5.00;
+export const ATTORNEY_DECIMAL_EXAM_TOTAL_MAX = 75.00;
+
+/**
+ * Attorney-approved fixed percentage allocations for every hypothetical question:
+ * - Form: 15% (0.15)
+ * - Answer: 15% (0.15)
+ * - Rule: 30% (0.30)
+ * - Application: 30% (0.30)
+ * - Conclusion: 10% (0.10)
+ * Total: 100% (1.00)
+ *
+ * NOTE FOR ATTORNEY CONFIRMATION (20-Point Questions):
+ * The attorney's example reference table displays Form as 2.00 for 20 points,
+ * which conflicts with the stated 15% weight (15% of 20 = 3.00). The mathematically
+ * consistent value is 3.00. This is flagged for attorney confirmation before evaluating
+ * any future 20-point questions.
+ */
+export const ATTORNEY_CRITERION_WEIGHTS_PERCENT = {
+  form: 15,
+  answer: 15,
+  rule: 30,
+  application: 30,
+  conclusion: 10,
+} as const;
+
+export const ATTORNEY_CRITERION_WEIGHTS_FRACTION = {
+  form: 0.15,
+  answer: 0.15,
+  rule: 0.30,
+  application: 0.30,
+  conclusion: 0.10,
+} as const;
+
+/**
+ * Calculates variable question criterion maximum points:
+ * Criterion Maximum = Question Maximum × Criterion Weight
+ * - 5-Point Question: Form 0.75, Answer 0.75, Rule 1.50, Application 1.50, Conclusion 0.50 (Total: 5.00)
+ * - 10-Point Question: Form 1.50, Answer 1.50, Rule 3.00, Application 3.00, Conclusion 1.00 (Total: 10.00)
+ * - 20-Point Question: Form 3.00, Answer 3.00, Rule 6.00, Application 6.00, Conclusion 2.00 (Total: 20.00)
+ */
+export function calculateCriterionMaxPoints(questionMaxScore: number = 5.00): RubricCriterionWeights {
+  return {
+    form: Math.round(questionMaxScore * ATTORNEY_CRITERION_WEIGHTS_FRACTION.form * 100) / 100,
+    answer: Math.round(questionMaxScore * ATTORNEY_CRITERION_WEIGHTS_FRACTION.answer * 100) / 100,
+    rule: Math.round(questionMaxScore * ATTORNEY_CRITERION_WEIGHTS_FRACTION.rule * 100) / 100,
+    application: Math.round(questionMaxScore * ATTORNEY_CRITERION_WEIGHTS_FRACTION.application * 100) / 100,
+    conclusion: Math.round(questionMaxScore * ATTORNEY_CRITERION_WEIGHTS_FRACTION.conclusion * 100) / 100,
+  };
+}
+
+export function isDecimalScoringRubric(criteriaOrMaxScore?: any): boolean {
+  if (criteriaOrMaxScore === null || criteriaOrMaxScore === undefined) return false;
+  if (typeof criteriaOrMaxScore === 'boolean') return criteriaOrMaxScore;
+  if (typeof criteriaOrMaxScore === 'number') {
+    return criteriaOrMaxScore > 0 && criteriaOrMaxScore <= 25;
+  }
+  if (Array.isArray(criteriaOrMaxScore)) {
+    if (criteriaOrMaxScore.length === 0) return false;
+    const totalMax = criteriaOrMaxScore.reduce((sum, c) => sum + Number(c.maxPoints ?? c.weightPercent ?? 0), 0);
+    const hasFractions = criteriaOrMaxScore.some((c) => {
+      const v = Number(c.maxPoints ?? c.weightPercent ?? 0);
+      return v > 0 && Math.floor(v) !== v;
+    });
+    return (totalMax > 0 && totalMax <= 25) || hasFractions;
+  }
+  if (typeof criteriaOrMaxScore === 'object') {
+    if (criteriaOrMaxScore.isDecimal !== undefined) {
+      return Boolean(criteriaOrMaxScore.isDecimal);
+    }
+    if (
+      criteriaOrMaxScore.rubricId === 'attorney-arac-v1-official' ||
+      criteriaOrMaxScore.rubricId === 'attorney-decimal-scoring-v1-1'
+    ) {
+      return true;
+    }
+    if (
+      criteriaOrMaxScore.datasetType === 'OFFICIAL_STUDENT_RETEST' ||
+      criteriaOrMaxScore.researchVersion === 'V1.0_RETEST'
+    ) {
+      return true;
+    }
+    if (criteriaOrMaxScore.maxScore !== undefined && criteriaOrMaxScore.maxScore !== null) {
+      const max = Number(criteriaOrMaxScore.maxScore);
+      if (max > 0 && max <= 25) return true;
+    }
+    if (Array.isArray(criteriaOrMaxScore.criteria)) {
+      return isDecimalScoringRubric(criteriaOrMaxScore.criteria);
+    }
+    if (Array.isArray(criteriaOrMaxScore.criterionScores)) {
+      return isDecimalScoringRubric(criteriaOrMaxScore.criterionScores);
+    }
+  }
+  return false;
+}
+
+export function extractCriterionMaxPoints(
+  criteria?: Array<{ name?: string; criterionName?: string; maxPoints?: number; weightPercent?: number }> | Record<string, number>,
+  questionMaxScore?: number
+): RubricCriterionWeights {
+  const isDecimal = isDecimalScoringRubric(criteria) || (questionMaxScore !== undefined && questionMaxScore <= 25);
+  const defaults = isDecimal
+    ? calculateCriterionMaxPoints(questionMaxScore ?? 5.00)
+    : DEFAULT_RUBRIC_WEIGHTS;
+
+  if (!criteria) return { ...defaults };
+
+  if (!Array.isArray(criteria)) {
+    const norm: any = {};
+    for (const k of CORE_RUBRIC_CRITERIA_KEYS) {
+      norm[k] = Number(criteria[k] ?? criteria[k.toUpperCase()] ?? defaults[k]);
+    }
+    return norm as RubricCriterionWeights;
+  }
+
+  const result: Record<string, number> = { ...defaults };
+  for (const item of criteria) {
+    const rawName = (item.name || item.criterionName || '').toLowerCase().trim();
+    for (const key of CORE_RUBRIC_CRITERIA_KEYS) {
+      if (rawName.includes(key)) {
+        const pt = item.maxPoints !== undefined && item.maxPoints !== null
+          ? Number(item.maxPoints)
+          : (isDecimal ? Number(((Number(item.weightPercent ?? defaults[key]) / 100) * (questionMaxScore ?? 5)).toFixed(2)) : Number(item.weightPercent ?? defaults[key]));
+        result[key] = pt;
+      }
+    }
+  }
+  return result as unknown as RubricCriterionWeights;
+}
+
+export interface ParsedEvaluationScores {
+  isDecimal: boolean;
+  form: number;
+  answer: number;
+  rule: number;
+  application: number;
+  conclusion: number;
+  finalScore: number;         // e.g. 4.59 (out of 5.00)
+  weightedPercentage: number; // e.g. 91.80 (%)
+  roundedScore: number;       // 4.59 for decimal (no rounding), or integer 0-5 for historical
+  maxScore: number;           // 5.00 for decimal, 100 for historical
+  criterionScores?: Array<{
+    criterionName: string;
+    score: number;
+    maxPoints: number;
+    deductionExplanation?: string;
+    deficiencies?: string;
+  }>;
+}
+
+export function calculateStandardEvaluationScores(evalRecordOrCriteria: any, maxScoreVal?: number): ParsedEvaluationScores {
+  let criteria: any[] = [];
+  let recordMaxScore = maxScoreVal;
+
+  if (Array.isArray(evalRecordOrCriteria)) {
+    criteria = evalRecordOrCriteria;
+  } else if (evalRecordOrCriteria && typeof evalRecordOrCriteria === 'object') {
+    if (Array.isArray(evalRecordOrCriteria.criterionScores)) {
+      criteria = evalRecordOrCriteria.criterionScores;
+    } else if (typeof evalRecordOrCriteria.criterionScores === 'string') {
+      try { criteria = JSON.parse(evalRecordOrCriteria.criterionScores); } catch { criteria = []; }
+    }
+    if (recordMaxScore === undefined && evalRecordOrCriteria.maxScore !== undefined) {
+      recordMaxScore = Number(evalRecordOrCriteria.maxScore);
+    }
+  }
+
+  const isDecimal = isDecimalScoringRubric(recordMaxScore !== undefined ? recordMaxScore : criteria);
+  const qMax = isDecimal ? (recordMaxScore && recordMaxScore > 0 ? recordMaxScore : 5.00) : 100.00;
+  const maxPts = isDecimal ? calculateCriterionMaxPoints(qMax) : DEFAULT_RUBRIC_WEIGHTS;
+
+  const getScore = (key: string): number => {
+    const item = criteria.find((c: any) => (c.criterionName || c.name || '').toLowerCase().includes(key));
+    return Number(item?.score ?? item?.rawScore ?? 0) || 0;
+  };
+
+  const getDeduction = (key: string, awardedScore: number, maxPoints: number): string => {
+    const item = criteria.find((c: any) => (c.criterionName || c.name || '').toLowerCase().includes(key));
+    const rawDeduction = item?.deductionExplanation ?? item?.deficiencies ?? '';
+    if (awardedScore >= maxPoints) {
+      return rawDeduction && rawDeduction.toLowerCase() !== 'none.' ? rawDeduction : 'None';
+    }
+    if (rawDeduction && rawDeduction.trim() !== '') {
+      return rawDeduction;
+    }
+    return `Points deducted: ${(maxPoints - awardedScore).toFixed(2)} pts below maximum.`;
+  };
+
+  const formMax = maxPts.form;
+  const answerMax = maxPts.answer;
+  const ruleMax = maxPts.rule;
+  const applicationMax = maxPts.application;
+  const conclusionMax = maxPts.conclusion;
+
+  const form = Math.max(0, Math.min(formMax, Math.round(getScore('form') * 100) / 100));
+  const answer = Math.max(0, Math.min(answerMax, Math.round(getScore('answer') * 100) / 100));
+  const rule = Math.max(0, Math.min(ruleMax, Math.round(getScore('rule') * 100) / 100));
+  const application = Math.max(0, Math.min(applicationMax, Math.round(getScore('app') * 100) / 100));
+  const conclusion = Math.max(0, Math.min(conclusionMax, Math.round(getScore('conc') * 100) / 100));
+
+  const sum = Math.round((form + answer + rule + application + conclusion) * 100) / 100;
+
+  const criterionScores = [
+    { criterionName: 'Form', score: form, maxPoints: formMax, deductionExplanation: getDeduction('form', form, formMax), deficiencies: getDeduction('form', form, formMax) },
+    { criterionName: 'Answer', score: answer, maxPoints: answerMax, deductionExplanation: getDeduction('answer', answer, answerMax), deficiencies: getDeduction('answer', answer, answerMax) },
+    { criterionName: 'Rule', score: rule, maxPoints: ruleMax, deductionExplanation: getDeduction('rule', rule, ruleMax), deficiencies: getDeduction('rule', rule, ruleMax) },
+    { criterionName: 'Application', score: application, maxPoints: applicationMax, deductionExplanation: getDeduction('app', application, applicationMax), deficiencies: getDeduction('app', application, applicationMax) },
+    { criterionName: 'Conclusion', score: conclusion, maxPoints: conclusionMax, deductionExplanation: getDeduction('conc', conclusion, conclusionMax), deficiencies: getDeduction('conc', conclusion, conclusionMax) },
+  ];
+
+  if (isDecimal) {
+    // Attorney Decimal Scoring System:
+    // Fixed percentages: Form 15%, Answer 15%, Rule 30%, Application 30%, Conclusion 10%
+    // Final Score = direct sum of 5 criteria (max qMax, e.g. 5.00)
+    // Weighted percentage = (Final Score / qMax) * 100
+    const finalScore = Math.min(qMax, Math.max(0, sum));
+    const weightedPercentage = Math.round(((finalScore / qMax) * 100) * 100) / 100;
+    return {
+      isDecimal: true,
+      form,
+      answer,
+      rule,
+      application,
+      conclusion,
+      criterionScores,
+      finalScore,
+      weightedPercentage,
+      roundedScore: finalScore, // NO INTEGER ROUNDING
+      maxScore: qMax,
+    };
+  } else {
+    // Historical 100-Point Baseline:
+    // Form: 0-15, Answer: 0-15, Rule: 0-30, Application: 0-30, Conclusion: 0-10
+    // Sum = raw percentage (0-100)
+    const rawPercentage = Math.min(100, Math.max(0, sum));
+    const finalScore = Number(((rawPercentage / 100) * 5).toFixed(4));
+    const roundedScore = roundToCustomFivePoint(finalScore);
+    return {
+      isDecimal: false,
+      form,
+      answer,
+      rule,
+      application,
+      conclusion,
+      criterionScores,
+      finalScore: Number(finalScore.toFixed(2)),
+      weightedPercentage: rawPercentage,
+      roundedScore,
+      maxScore: 100.00,
+    };
+  }
+}
+
+export function calculateTestOverallScore(
+  scores: Array<{ finalScore?: number; roundedScore?: number; isDecimal?: boolean } | number>,
+  forceDecimal?: boolean
+): {
+  score: number;
+  maxScore: number;
+  display: string;
+  isDecimal: boolean;
+} {
+  if (!scores || scores.length === 0) {
+    return { score: 0, maxScore: 75.0, display: '0.00/75.00', isDecimal: true };
+  }
+
+  const isDecimal = forceDecimal !== undefined
+    ? forceDecimal
+    : scores.some((s) => typeof s === 'object' && s !== null && (s as any).isDecimal);
+
+  if (isDecimal) {
+    const sum = scores.reduce<number>((acc: number, s) => {
+      const val = typeof s === 'number' ? s : Number((s as any).finalScore ?? (s as any).roundedScore ?? 0);
+      return acc + val;
+    }, 0);
+    const roundedTotal = Math.round(sum * 100) / 100;
+    return {
+      score: roundedTotal,
+      maxScore: 75.00,
+      display: `${roundedTotal.toFixed(2)}/75.00`,
+      isDecimal: true,
+    };
+  } else {
+    const sum = scores.reduce<number>((acc: number, s) => {
+      const val = typeof s === 'number' ? s : Number((s as any).roundedScore ?? (s as any).finalScore ?? 0);
+      return acc + Math.round(val);
+    }, 0);
+    return {
+      score: sum,
+      maxScore: 75,
+      display: `${sum}/75`,
+      isDecimal: false,
+    };
+  }
+}
+
+export const CORE_RUBRIC_CRITERIA_KEYS = ['form', 'answer', 'rule', 'application', 'conclusion'] as const;
+export type CoreRubricCriterionKey = typeof CORE_RUBRIC_CRITERIA_KEYS[number];
+
+export interface RubricValidationResult {
+  isValid: boolean;
+  totalWeight: number;
+  errors: string[];
+}
+
+/**
+ * Validates criterion weights according to Task 2 requirements:
+ * 1. All five criteria must remain present.
+ * 2. Each weight must be nonnegative (>= 0).
+ * 3. The five weights must total exactly 100%.
+ */
+export function validateRubricWeights(
+  weights: Partial<RubricCriterionWeights> | Record<string, number>
+): RubricValidationResult {
+  const errors: string[] = [];
+  const normalized: Record<string, number> = {};
+
+  for (const key of Object.keys(weights || {})) {
+    normalized[key.toLowerCase()] = Number(weights[key as keyof typeof weights]);
+  }
+
+  let totalWeight = 0;
+  for (const key of CORE_RUBRIC_CRITERIA_KEYS) {
+    const val = normalized[key];
+    if (val === undefined || isNaN(val)) {
+      errors.push(`Missing or non-numeric weight for criterion: ${key}`);
+    } else if (val < 0) {
+      errors.push(`Criterion ${key} weight must be non-negative (received ${val})`);
+    } else {
+      totalWeight += val;
+    }
+  }
+
+  // Check total equals exactly 100 (allowing tiny float precision 1e-4)
+  const roundedTotal = Math.round(totalWeight * 10000) / 10000;
+  if (Math.abs(roundedTotal - 100) > 0.0001) {
+    errors.push(`The five criterion weights must total exactly 100% (current total: ${roundedTotal}%)`);
+  }
+
+  return {
+    isValid: errors.length === 0,
+    totalWeight: roundedTotal,
+    errors,
+  };
+}
+
+/**
+ * Normalizes criterion weights from an array of RubricCriterion entities or weight map.
+ */
+export function extractCriterionWeights(
+  criteria?: Array<{ name?: string; criterionName?: string; weightPercent?: number; maxPoints?: number }> | Record<string, number> | RubricCriterionWeights
+): RubricCriterionWeights {
+  if (!criteria) return { ...DEFAULT_RUBRIC_WEIGHTS };
+
+  if (!Array.isArray(criteria)) {
+    const norm: any = {};
+    for (const k of CORE_RUBRIC_CRITERIA_KEYS) {
+      norm[k] = Number((criteria as any)[k] ?? (criteria as any)[k.toUpperCase()] ?? DEFAULT_RUBRIC_WEIGHTS[k]);
+    }
+    return norm as RubricCriterionWeights;
+  }
+
+  const result: Record<string, number> = { ...DEFAULT_RUBRIC_WEIGHTS };
+  for (const item of criteria) {
+    const rawName = (item.name || item.criterionName || '').toLowerCase().trim();
+    for (const key of CORE_RUBRIC_CRITERIA_KEYS) {
+      if (rawName.includes(key)) {
+        const wt = item.weightPercent ?? item.maxPoints ?? DEFAULT_RUBRIC_WEIGHTS[key];
+        result[key] = Number(wt);
+      }
+    }
+  }
+  return result as unknown as RubricCriterionWeights;
+}
+
+/**
+ * Calculates raw weighted percentage (0 - 100) from scores and active weights.
+ */
+export function calculateDynamicWeightedPercentage(
+  criterionScores: Record<string, number> | Array<{ name?: string; criterionName?: string; score?: number; rawScore?: number; maxPoints?: number; weightPercent?: number }>,
+  customWeights?: RubricCriterionWeights | Record<string, number>
+): number {
+  const weights = customWeights ? extractCriterionWeights(customWeights) : DEFAULT_RUBRIC_WEIGHTS;
+
+  if (Array.isArray(criterionScores)) {
+    let sum = 0;
+    for (const c of criterionScores) {
+      const name = (c.name || c.criterionName || '').toLowerCase();
+      const score = Number(c.score ?? c.rawScore ?? 0);
+      let matched = false;
+      for (const key of CORE_RUBRIC_CRITERIA_KEYS) {
+        if (name.includes(key)) {
+          sum += Math.min(score, weights[key]);
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        sum += score;
+      }
+    }
+    return Math.min(100, Math.max(0, Math.round(sum * 10000) / 10000));
+  }
+
+  const normScores: Record<string, number> = {};
+  for (const k of Object.keys(criterionScores || {})) {
+    normScores[k.toLowerCase()] = Number(criterionScores[k] || 0);
+  }
+
+  let total = 0;
+  for (const k of CORE_RUBRIC_CRITERIA_KEYS) {
+    const score = normScores[k] ?? 0;
+    total += Math.min(score, weights[k]);
+  }
+  return Math.min(100, Math.max(0, Math.round(total * 10000) / 10000));
+}
+
+/**
+ * Converts a raw weighted percentage (0 - 100) to the unrounded 5-point scale (0.00 - 5.00).
+ * Formula: (Weighted Percentage ÷ 100) × 5
+ */
+export function percentageToFivePoint(weightedPercentage: number): number {
+  if (!weightedPercentage || isNaN(weightedPercentage) || weightedPercentage <= 0) return 0;
+  return (weightedPercentage / 100) * 5;
+}
+
+/**
+ * Rounds a 5-point score (0.00 - 5.00) using the Lexify mandatory custom rounding rule:
+ * - Decimal portion <= 0.50: ROUND DOWN
+ * - Decimal portion > 0.50: ROUND UP
+ * - Exactly 0.50: ALWAYS round down (strictly greater than 0.50 to round up)
+ * Includes precision handling to avoid IEEE-754 floating-point errors.
  */
 export function roundToCustomFivePoint(scoreOutOfFive: number): number {
   if (!scoreOutOfFive || isNaN(scoreOutOfFive) || scoreOutOfFive <= 0) return 0;
@@ -52,11 +515,10 @@ export function roundToCustomFivePoint(scoreOutOfFive: number): number {
 }
 
 /**
- * Converts a raw weighted percentage (0 - 100) into a custom rounded 5-point whole number score (0 - 5).
+ * Converts a raw weighted percentage (0 - 100) directly into a custom-rounded 5-point whole number score (0 - 5).
  */
 export function percentageToCustomFivePoint(weightedPercentage: number): number {
-  if (!weightedPercentage || isNaN(weightedPercentage) || weightedPercentage <= 0) return 0;
-  const unroundedOutOfFive = weightedPercentage * 0.05;
+  const unroundedOutOfFive = percentageToFivePoint(weightedPercentage);
   return roundToCustomFivePoint(unroundedOutOfFive);
 }
 
@@ -71,7 +533,16 @@ export function criteriaToCustomFivePoint(
 }
 
 /**
- * Calculates the Overall Weighted Score out of 50 as the SUM of the rounded question scores.
+ * Formats a converted 5-point score for display with exactly 2 decimal places.
+ */
+export function formatFivePointScore(scoreOutOfFive: number): string {
+  if (!scoreOutOfFive || isNaN(scoreOutOfFive) || scoreOutOfFive <= 0) return '0.00';
+  return scoreOutOfFive.toFixed(2);
+}
+
+/**
+ * Calculates the Overall Weighted Score as the SUM of individual rounded question scores.
+ * For Test 1 (15 questions), maximum is 75 points.
  */
 export function calculateOverallWeightedScore(
   scores: number[],
@@ -86,4 +557,57 @@ export function calculateOverallWeightedScore(
     const rounded = isOutOfFive ? roundToCustomFivePoint(val) : percentageToCustomFivePoint(val);
     return sum + rounded;
   }, 0);
+}
+
+/**
+ * Calculates the Test 1 Weighted Score (sum of 15 rounded question scores) out of 75.
+ * DENOMINATOR IS ALWAYS 75 for Test 1 regardless of rubric percentage adjustments.
+ */
+export function calculateTest1WeightedScore(
+  roundedScores: number[]
+): { score: number; maxScore: number; display: string } {
+  const score = roundedScores.reduce((sum, s) => sum + Math.round(s), 0);
+  return {
+    score,
+    maxScore: 75,
+    display: `${score}/75`,
+  };
+}
+
+/**
+ * Safe Criterion Feedback Classification
+ *
+ * Avoids automatically labeling every saved deficiency-field value as a confirmed deduction.
+ * - Where a text field contains general, synthetic, or ambiguous evaluation notes (e.g. factual application
+ *   syntheses, conclusion alignment, duplicate of reasoning, or general essay guidelines), returns the neutral
+ *   heading "Criterion Evaluation Notes".
+ * - If a genuine deduction is explicitly documented (e.g. explicit statutory omission, inverted legal stance,
+ *   or explicit deduction tags), returns the accurate deduction label.
+ * - Preserves the exact saved feedback text without modification.
+ */
+export function getCriterionFeedbackMeta(deficienciesText?: string | null): {
+  hasFeedback: boolean;
+  isExplicitDeduction: boolean;
+  label: string;
+} {
+  const text = (deficienciesText || '').trim();
+  if (!text || text.toLowerCase() === 'none' || text.toLowerCase() === 'none.') {
+    return { hasFeedback: false, isExplicitDeduction: false, label: '' };
+  }
+
+  // Structural checks for explicitly documented legal deficiencies/deductions:
+  const isOmissionPrefix = text.startsWith('Omitted or contradicted statutory requisites:');
+  const isInvertedStancePrefix = text.startsWith('Stated legal stance is incorrect or inverted');
+  const isExplicitDeductionTag =
+    /^deduction(\s*explanation)?:/i.test(text) || /^deficiency(\s*explanation)?:/i.test(text);
+  const isMaterialOmission = text.startsWith('Evaluated with material omissions or deficiencies:');
+
+  const isExplicitDeduction =
+    isOmissionPrefix || isInvertedStancePrefix || isExplicitDeductionTag || isMaterialOmission;
+
+  return {
+    hasFeedback: true,
+    isExplicitDeduction,
+    label: isExplicitDeduction ? 'Documented Deduction / Deficiency:' : 'Criterion Evaluation Notes:',
+  };
 }

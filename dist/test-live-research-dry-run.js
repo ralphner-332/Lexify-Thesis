@@ -12,7 +12,7 @@ const evaluation_service_1 = require("./services/evaluation.service");
 const prisma_1 = require("./lib/prisma");
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 async function runLiveResearchDryRun() {
-    console.log('🧪 Starting YAWA Live Research-Mode End-to-End Dry Run...\n');
+    console.log('🧪 Starting Lexify Live Research-Mode End-to-End Dry Run...\n');
     // =========================================================================
     // STEP 1: CREATE CONTROLLED NON-DEMO RESEARCH PARTICIPANT
     // =========================================================================

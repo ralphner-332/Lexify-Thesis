@@ -1,0 +1,1250 @@
+{
+  "studentCode": "Student-01",
+  "questionCode": "TEST1-Q06",
+  "questionTitle": "Universal Partnership of All Present Property: Requisites and Effects",
+  "studentAnswer": "Yes, Hidilyn and Vico created a universal partnership of all property.\n\nUnder Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.\n\nHere, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.\n\nThus, they created a universal partnership of all present property under Article 1778.",
+  "expert": {
+    "score": 3.94,
+    "maxScore": 5,
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.66,
+        "maxPoints": 0.75,
+        "reasoning": "Standard form compliance."
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0.65,
+        "maxPoints": 0.75,
+        "reasoning": "Attorney answer evaluation: Affirmative answer is unqualified despite the unresolved validity formalities."
+      },
+      {
+        "criterionName": "Rule",
+        "score": 1.05,
+        "maxPoints": 1.5,
+        "reasoning": "Attorney rule evaluation: Omits Articles 1771 and 1773 on immovable-property contributions."
+      },
+      {
+        "criterionName": "Application",
+        "score": 1.18,
+        "maxPoints": 1.5,
+        "reasoning": "Attorney application evaluation: Does not address whether the formalities were complied with."
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0.4,
+        "maxPoints": 0.5,
+        "reasoning": "Attorney conclusion evaluation: States yes without conditioning validity on the required formalities."
+      }
+    ],
+    "scoringBasis": "Official Double-Blind Attorney Assessment for TEST1-Q06. Final Score: 3.94/5.00. Specific Attorney Deductions: Answer: Affirmative answer is unqualified despite the unresolved validity formalities. | Rule: Omits Articles 1771 and 1773 on immovable-property contributions. | Application: Does not address whether the formalities were complied with. | Conclusion: States yes without conditioning validity on the required formalities.",
+    "qualitativeComments": "Answer: Affirmative answer is unqualified despite the unresolved validity formalities. | Rule: Omits Articles 1771 and 1773 on immovable-property contributions. | Application: Does not address whether the formalities were complied with. | Conclusion: States yes without conditioning validity on the required formalities."
+  },
+  "v2": [
+    {
+      "slot": "MODEL_A",
+      "model": "Llama 3.2",
+      "exactModelId": "llama3.2:3b",
+      "score": 5,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "The student's answer and rule sections were well-organized and clearly articulated.",
+          "evidence": "Word Count: 103, Sentence Count: 4",
+          "rawEvidence": "Words: 103",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "The student's answer was clear and concise, but could have benefited from more nuance in its analysis.",
+          "evidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "rawEvidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Rule",
+          "score": 1.5,
+          "rawScore": 1.5,
+          "maxPoints": 1.5,
+          "reasoning": "The student's rule articulation was comprehensive and accurate.",
+          "evidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith. | Under the Civil Code...",
+          "rawEvidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith. | Under the Civil Code...",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Application",
+          "score": 1.5,
+          "rawScore": 1.5,
+          "maxPoints": 1.5,
+          "reasoning": "The student's application could have been more nuanced and detailed.",
+          "evidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "rawEvidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.5,
+          "rawScore": 0.5,
+          "maxPoints": 0.5,
+          "reasoning": "The student's conclusion was clear and concise, but could have benefited from more explanation.",
+          "evidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "rawEvidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        }
+      ],
+      "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing law and its application to the scenario facts. The student's answer and rule articulation were accurate and comprehensive, but the application could have been more nuanced. The conclusion was clear and concise.",
+      "strengths": [
+        "The student demonstrated a strong understanding of the governing law and its application to the scenario facts.",
+        "The student's answer and rule articulation were accurate and comprehensive."
+      ],
+      "missingElements": [
+        "The student omitted some statutory elements in their application."
+      ],
+      "areasForImprovement": [
+        "The student could benefit from more nuance in their analysis and more detailed explanation in their conclusion."
+      ],
+      "reviewFlags": [
+        "LIVE_LOCAL_MODEL"
+      ]
+    },
+    {
+      "slot": "MODEL_B",
+      "model": "Phi-4-mini",
+      "exactModelId": "phi4-mini:3.8b",
+      "score": 5,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "The student's submission was well-structured, with a clear introduction, body, and conclusion. The organization facilitated easy navigation and comprehension of the legal analysis presented.",
+          "evidence": "Word Count: 103, Sentence Count: 4",
+          "rawEvidence": "Words: 103",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "The student's answer clearly articulated a legal stance, directly addressing the question's call of the question. The answer was concise, to the point, and demonstrated a strong understanding of the legal issue at hand.",
+          "evidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "rawEvidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Rule",
+          "score": 1.5,
+          "rawScore": 1.5,
+          "maxPoints": 1.5,
+          "reasoning": "The student accurately stated the governing legal rules, including all essential statutory requisites. The explanation was in the student's own words, demonstrating a deep understanding of the legal doctrine and its application.",
+          "evidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.",
+          "rawEvidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Application",
+          "score": 1.5,
+          "rawScore": 1.5,
+          "maxPoints": 1.5,
+          "reasoning": "The student's reasoning demonstrated a clear understanding of how the governing rules applied to the specific facts of the scenario. The analysis was concise, direct, and logically sound, effectively connecting the legal doctrine to the material facts.",
+          "evidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "rawEvidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.5,
+          "rawScore": 0.5,
+          "maxPoints": 0.5,
+          "reasoning": "The student's conclusion resolved the ultimate call of the question, providing a definitive legal outcome based on the analysis presented. The conclusion was logically derived from the preceding legal reasoning and demonstrated a strong understanding of the legal issue.",
+          "evidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "rawEvidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        }
+      ],
+      "scoringBasis": "[Microsoft Phi-4-mini 3.8B (phi4-mini:3.8b)] The student's submission demonstrated excellent form organization, a clear and direct legal stance in the answer, accurate articulation of governing legal rules, precise fact-rule synthesis in application, and a definitive conclusion resolving the ultimate call of the question. The student met all scoring criteria with full credit across the board.",
+      "strengths": [
+        "Excellent form organization",
+        "Clear and direct legal stance",
+        "Accurate articulation of governing legal rules",
+        "Precise fact-rule synthesis",
+        "Definitive conclusion resolving the ultimate call of the question"
+      ],
+      "missingElements": [],
+      "areasForImprovement": [],
+      "reviewFlags": [
+        "LIVE_LOCAL_MODEL"
+      ]
+    },
+    {
+      "slot": "MODEL_C",
+      "model": "Gemma 2",
+      "exactModelId": "gemma2:2b",
+      "score": 3.5,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "The student's response is well-organized and follows a logical structure. The evidence is presented in a clear and concise manner, with each section clearly delineated.",
+          "evidence": "Word Count: 103, Sentence Count: 4",
+          "rawEvidence": "Words: 103",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "The student's response is clear and concise, demonstrating a strong understanding of the legal principles and their application to the scenario. The response effectively synthesizes the facts with the relevant legal rules to reach a well-supported conclusion.",
+          "evidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "rawEvidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Rule",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 1.5,
+          "reasoning": "The student accurately identifies and articulates the relevant legal rules, demonstrating a solid understanding of the legal framework. The response effectively connects the legal rules to the facts of the scenario, demonstrating a clear grasp of the legal principles.",
+          "evidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.",
+          "rawEvidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.",
+          "deficiencies": "The student accurately identifies and articulates the relevant legal rules, demonstrating a solid understanding of the legal framework. The response effectively connects the legal rules to the facts of the scenario, demonstrating a clear grasp of the legal principles.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Application",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 1.5,
+          "reasoning": "The student effectively applies the legal rules to the facts of the scenario, demonstrating a strong understanding of how legal principles are applied to real-world situations. The response effectively synthesizes the facts with the relevant legal rules to reach a well-supported conclusion.",
+          "evidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "rawEvidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "deficiencies": "The student effectively applies the legal rules to the facts of the scenario, demonstrating a strong understanding of how legal principles are applied to real-world situations. The response effectively synthesizes the facts with the relevant legal rules to reach a well-supported conclusion.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.5,
+          "rawScore": 0.75,
+          "maxPoints": 0.5,
+          "reasoning": "The student's conclusion is well-articulated and clearly states the legal outcome of the analysis. The response effectively synthesizes the facts with the relevant legal rules to reach a well-supported conclusion.",
+          "evidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "rawEvidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        }
+      ],
+      "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and their application to the scenario. The analysis is well-structured and logically sound, with clear articulation of legal concepts and accurate application of statutory requirements. The student's response effectively synthesizes the facts with the relevant legal rules to reach a well-supported conclusion. However, there is room for improvement in terms of conciseness and clarity in certain areas. The student's writing style is generally clear and concise, but there are opportunities to streamline the presentation and enhance the overall impact of the analysis.",
+      "strengths": [
+        "The student demonstrates a strong understanding of the legal principles and their application to the scenario."
+      ],
+      "missingElements": [
+        "None"
+      ],
+      "areasForImprovement": [
+        "While the analysis is generally well-structured and logically sound, there is room for improvement in terms of conciseness and clarity in certain areas. The student's writing style is generally clear and concise, but there are opportunities to streamline the presentation and enhance the overall impact of the analysis."
+      ],
+      "reviewFlags": [
+        "LIVE_LOCAL_MODEL"
+      ]
+    }
+  ],
+  "v3": [
+    {
+      "slot": "MODEL_A",
+      "model": "Llama 3.2",
+      "exactModelId": "llama3.2:3b",
+      "score": 0.7,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.2,
+          "rawScore": 0.2,
+          "maxPoints": 0.75,
+          "reasoning": "Disturbed (4 paragraphs, no clear ARAC structure)",
+          "evidence": "Word Count: 103, Sentence Count: 4",
+          "rawEvidence": "Words: 103",
+          "deficiencies": "Improve document organization and clarity.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.5,
+          "rawScore": 0.5,
+          "maxPoints": 0.75,
+          "reasoning": "PARTIALLY_CORRECT",
+          "evidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "rawEvidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "deficiencies": "Refine legal position.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Rule",
+          "score": 0,
+          "rawScore": 0,
+          "maxPoints": 1.5,
+          "reasoning": "INCORRECT_INVERTED (omitted public instrument and signed inventory)",
+          "evidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith. | Under the Civil Code...",
+          "rawEvidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith. | Under the Civil Code...",
+          "deficiencies": "Omitted or contradicted statutory requisites: public instrument; signed inventory",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Application",
+          "score": 0,
+          "rawScore": 0,
+          "maxPoints": 1.5,
+          "reasoning": "INCORRECT_INVERTED (superficial application of statutory elements)",
+          "evidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "rawEvidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "deficiencies": "Factual application assessment: The student failed to connect the decisive facts (execution of public instrument and signed inventory) to the statutory elements (Articles 1771 and 1773), which are necessary for the partnership's validity.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0,
+          "rawScore": 0,
+          "maxPoints": 0.5,
+          "reasoning": "INCORRECT_INVERTED (ambiguous conclusion)",
+          "evidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "rawEvidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "deficiencies": "Conclusion assessment: Partially CORRECT",
+          "isGroundingValid": true
+        }
+      ],
+      "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student's submission lacked clarity and completeness, and failed to establish the required formalities for the partnership's validity.",
+      "strengths": [
+        "Article 1778 of the New Civil Code",
+        "Articles 1771 and 1773"
+      ],
+      "missingElements": [
+        "public instrument",
+        "signed inventory"
+      ],
+      "areasForImprovement": [
+        "Clearly establish the execution of public instrument and signed inventory",
+        "Provide a clear and concise explanation of the partnership's validity"
+      ],
+      "reviewFlags": [
+        "LIVE_LOCAL_MODEL"
+      ],
+      "lexicalAnalysis": {
+        "wordCount": 103,
+        "characterCount": 647,
+        "sentenceCount": 4,
+        "averageSentenceLength": 25.8,
+        "legalTermCount": 16,
+        "uniqueLegalTerms": [
+          "partnership",
+          "partners",
+          "common fund",
+          "profits",
+          "universal partnership",
+          "universal partnership of all present property",
+          "article 1778",
+          "civil code"
+        ],
+        "vocabularyRichness": 0.5,
+        "method": "REGEX_WORD_BOUNDARY_MULTI_TOKEN_MATCHING",
+        "isCorrectnessProof": false,
+        "notes": "Lexical analysis detects terminology presence, density, and spans. Term presence does not establish substantive legal correctness.",
+        "identifiedTerms": [
+          {
+            "term": "partnership",
+            "count": 4,
+            "spans": [
+              {
+                "start": 42,
+                "end": 53,
+                "text": "partnership"
+              },
+              {
+                "start": 126,
+                "end": 137,
+                "text": "partnership"
+              },
+              {
+                "start": 253,
+                "end": 264,
+                "text": "partnership"
+              },
+              {
+                "start": 592,
+                "end": 603,
+                "text": "partnership"
+              }
+            ]
+          },
+          {
+            "term": "partners",
+            "count": 1,
+            "spans": [
+              {
+                "start": 206,
+                "end": 214,
+                "text": "partners"
+              }
+            ]
+          },
+          {
+            "term": "common fund",
+            "count": 1,
+            "spans": [
+              {
+                "start": 427,
+                "end": 438,
+                "text": "common fund"
+              }
+            ]
+          },
+          {
+            "term": "profits",
+            "count": 2,
+            "spans": [
+              {
+                "start": 311,
+                "end": 318,
+                "text": "profits"
+              },
+              {
+                "start": 520,
+                "end": 527,
+                "text": "profits"
+              }
+            ]
+          },
+          {
+            "term": "universal partnership",
+            "count": 3,
+            "spans": [
+              {
+                "start": 32,
+                "end": 53,
+                "text": "universal partnership"
+              },
+              {
+                "start": 116,
+                "end": 137,
+                "text": "universal partnership"
+              },
+              {
+                "start": 582,
+                "end": 603,
+                "text": "universal partnership"
+              }
+            ]
+          },
+          {
+            "term": "universal partnership of all present property",
+            "count": 2,
+            "spans": [
+              {
+                "start": 116,
+                "end": 161,
+                "text": "universal partnership of all present property"
+              },
+              {
+                "start": 582,
+                "end": 627,
+                "text": "universal partnership of all present property"
+              }
+            ]
+          },
+          {
+            "term": "article 1778",
+            "count": 2,
+            "spans": [
+              {
+                "start": 78,
+                "end": 90,
+                "text": "Article 1778"
+              },
+              {
+                "start": 634,
+                "end": 646,
+                "text": "Article 1778"
+              }
+            ]
+          },
+          {
+            "term": "civil code",
+            "count": 1,
+            "spans": [
+              {
+                "start": 102,
+                "end": 112,
+                "text": "Civil Code"
+              }
+            ]
+          }
+        ],
+        "detectedRequiredElements": [
+          {
+            "element": "Contribution of all presently owned property to a common fund",
+            "matchedConcept": "property",
+            "span": "property"
+          },
+          {
+            "element": "Intention to divide the contributed property and resulting profits",
+            "matchedConcept": "divide",
+            "span": "divide"
+          },
+          {
+            "element": "Required public instrument when immovable property is contributed",
+            "matchedConcept": "property",
+            "span": "property"
+          }
+        ],
+        "missingRequiredElements": [
+          "Required inventory signed by the parties and attached to the instrument",
+          "Legal consequence of the absence of the required inventory",
+          "Distinction between missing facts about compliance and established noncompliance"
+        ],
+        "wordingVariationsFound": []
+      },
+      "semanticAnalysis": {
+        "elementsIdentified": [
+          "Contribution of all presently owned property to a common fund",
+          "Intention to divide the contributed property and resulting profits"
+        ],
+        "missingElements": [
+          "Required public instrument when immovable property is contributed",
+          "Required inventory signed by the parties and attached to the instrument",
+          "Legal consequence of the absence of the required inventory",
+          "Distinction between missing facts about compliance and established noncompliance"
+        ],
+        "hasDirectStance": true,
+        "hasDoctrinalGrounding": true,
+        "hasFactSynthesis": true,
+        "hasExplicitConclusion": true,
+        "syllogismStructureScore": 10,
+        "legalProposition": "Student expresses categorical position: \"Identified stance\" with syllogism structure score 10/10.",
+        "evidenceSpans": [
+          {
+            "category": "DOCTRINE",
+            "span": "Article 1778"
+          },
+          {
+            "category": "APPLICATION",
+            "span": "Here,"
+          },
+          {
+            "category": "CONCLUSION",
+            "span": "Thus, they created a universal partnership of all present property under Article 1778"
+          }
+        ],
+        "alignmentWithElements": [
+          {
+            "element": "Contribution of all presently owned property to a common fund",
+            "status": "FULL",
+            "evidenceSpan": "property",
+            "reasoning": "Substantive concept articulated and matched under calibrated accuracy."
+          },
+          {
+            "element": "Intention to divide the contributed property and resulting profits",
+            "status": "FULL",
+            "evidenceSpan": "divide",
+            "reasoning": "Substantive concept articulated and matched under calibrated accuracy."
+          },
+          {
+            "element": "Required public instrument when immovable property is contributed",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Required inventory signed by the parties and attached to the instrument",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Legal consequence of the absence of the required inventory",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Distinction between missing facts about compliance and established noncompliance",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          }
+        ],
+        "contradictionsOrUnsupportedClaims": [],
+        "missingReasoning": [],
+        "method": "CONCEPT_EQUIVALENCE_CLUSTER_AND_SYLLOGISM_PARSER",
+        "isCorrectnessProof": false,
+        "notes": "Semantic feature analysis assesses conceptual completeness and propositional structure; full score determination is governed by the controlling ARAC rubric."
+      }
+    },
+    {
+      "slot": "MODEL_B",
+      "model": "Phi-4-mini",
+      "exactModelId": "phi4-mini:3.8b",
+      "score": 2.75,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "The student's submission is well-structured with distinct paragraphs. The grammar is generally correct.",
+          "evidence": "Word Count: 103, Sentence Count: 4",
+          "rawEvidence": "Words: 103",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.5,
+          "rawScore": 0.5,
+          "maxPoints": 0.75,
+          "reasoning": "The student's stance is partially correct as they correctly identify the characteristics of a universal partnership but fail to address the formal requirements for immovable property contributions.",
+          "evidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "rawEvidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "deficiencies": "Refine legal position.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Rule",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 1.5,
+          "reasoning": "The student's submission correctly identifies the relevant articles from the Civil Code but omits the requirements for public instrument and signed inventory for immovable property contributions.",
+          "evidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.",
+          "rawEvidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.",
+          "deficiencies": "Omitted or contradicted statutory requisites: Requirement of public instrument for contributions of immovable property; Requirement of signed inventory for immovable property contributions",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Application",
+          "score": 0.5,
+          "rawScore": 0.5,
+          "maxPoints": 1.5,
+          "reasoning": "The student correctly identifies the factual agreement between Hidilyn and Vico but fails to establish whether they met the formal requirements for a valid partnership.",
+          "evidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "rawEvidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "deficiencies": "Factual application assessment: The student correctly identifies that Hidilyn and Vico agreed to contribute all their existing properties to a common fund. However, the student does not establish whether they executed a public instrument or attached the required signed inventory, which is necessary for the validity of the partnership.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.25,
+          "rawScore": 0.25,
+          "maxPoints": 0.5,
+          "reasoning": "The student's conclusion is partially correct but does not follow logically from the rule and application due to the missing formal requirements.",
+          "evidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "rawEvidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "deficiencies": "Conclusion assessment: The student's conclusion that Hidilyn and Vico created a universal partnership is partially correct, but it does not follow logically from the rule and application due to the missing formal requirements.",
+          "isGroundingValid": true
+        }
+      ],
+      "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's submission is well-structured and correctly identifies the characteristics of a universal partnership. However, it fails to address the formal requirements for immovable property contributions, which are necessary for the validity of the partnership.",
+      "strengths": [
+        "Correct identification of universal partnership characteristics",
+        "Correct identification of relevant articles from the Civil Code",
+        "Article 1778 of the New Civil Code",
+        "Article 1771 of the Civil Code",
+        "Article 1773 of the Civil Code"
+      ],
+      "missingElements": [
+        "Requirement of public instrument for contributions of immovable property",
+        "Requirement of signed inventory for immovable property contributions"
+      ],
+      "areasForImprovement": [
+        "Address the formal requirements for immovable property contributions in a universal partnership",
+        "Establish whether Hidilyn and Vico met these formal requirements"
+      ],
+      "reviewFlags": [
+        "LIVE_LOCAL_MODEL"
+      ],
+      "lexicalAnalysis": {
+        "wordCount": 103,
+        "characterCount": 647,
+        "sentenceCount": 4,
+        "averageSentenceLength": 25.8,
+        "legalTermCount": 16,
+        "uniqueLegalTerms": [
+          "partnership",
+          "partners",
+          "common fund",
+          "profits",
+          "universal partnership",
+          "universal partnership of all present property",
+          "article 1778",
+          "civil code"
+        ],
+        "vocabularyRichness": 0.5,
+        "method": "REGEX_WORD_BOUNDARY_MULTI_TOKEN_MATCHING",
+        "isCorrectnessProof": false,
+        "notes": "Lexical analysis detects terminology presence, density, and spans. Term presence does not establish substantive legal correctness.",
+        "identifiedTerms": [
+          {
+            "term": "partnership",
+            "count": 4,
+            "spans": [
+              {
+                "start": 42,
+                "end": 53,
+                "text": "partnership"
+              },
+              {
+                "start": 126,
+                "end": 137,
+                "text": "partnership"
+              },
+              {
+                "start": 253,
+                "end": 264,
+                "text": "partnership"
+              },
+              {
+                "start": 592,
+                "end": 603,
+                "text": "partnership"
+              }
+            ]
+          },
+          {
+            "term": "partners",
+            "count": 1,
+            "spans": [
+              {
+                "start": 206,
+                "end": 214,
+                "text": "partners"
+              }
+            ]
+          },
+          {
+            "term": "common fund",
+            "count": 1,
+            "spans": [
+              {
+                "start": 427,
+                "end": 438,
+                "text": "common fund"
+              }
+            ]
+          },
+          {
+            "term": "profits",
+            "count": 2,
+            "spans": [
+              {
+                "start": 311,
+                "end": 318,
+                "text": "profits"
+              },
+              {
+                "start": 520,
+                "end": 527,
+                "text": "profits"
+              }
+            ]
+          },
+          {
+            "term": "universal partnership",
+            "count": 3,
+            "spans": [
+              {
+                "start": 32,
+                "end": 53,
+                "text": "universal partnership"
+              },
+              {
+                "start": 116,
+                "end": 137,
+                "text": "universal partnership"
+              },
+              {
+                "start": 582,
+                "end": 603,
+                "text": "universal partnership"
+              }
+            ]
+          },
+          {
+            "term": "universal partnership of all present property",
+            "count": 2,
+            "spans": [
+              {
+                "start": 116,
+                "end": 161,
+                "text": "universal partnership of all present property"
+              },
+              {
+                "start": 582,
+                "end": 627,
+                "text": "universal partnership of all present property"
+              }
+            ]
+          },
+          {
+            "term": "article 1778",
+            "count": 2,
+            "spans": [
+              {
+                "start": 78,
+                "end": 90,
+                "text": "Article 1778"
+              },
+              {
+                "start": 634,
+                "end": 646,
+                "text": "Article 1778"
+              }
+            ]
+          },
+          {
+            "term": "civil code",
+            "count": 1,
+            "spans": [
+              {
+                "start": 102,
+                "end": 112,
+                "text": "Civil Code"
+              }
+            ]
+          }
+        ],
+        "detectedRequiredElements": [
+          {
+            "element": "Contribution of all presently owned property to a common fund",
+            "matchedConcept": "property",
+            "span": "property"
+          },
+          {
+            "element": "Intention to divide the contributed property and resulting profits",
+            "matchedConcept": "divide",
+            "span": "divide"
+          },
+          {
+            "element": "Required public instrument when immovable property is contributed",
+            "matchedConcept": "property",
+            "span": "property"
+          }
+        ],
+        "missingRequiredElements": [
+          "Required inventory signed by the parties and attached to the instrument",
+          "Legal consequence of the absence of the required inventory",
+          "Distinction between missing facts about compliance and established noncompliance"
+        ],
+        "wordingVariationsFound": []
+      },
+      "semanticAnalysis": {
+        "elementsIdentified": [
+          "Contribution of all presently owned property to a common fund",
+          "Intention to divide the contributed property and resulting profits"
+        ],
+        "missingElements": [
+          "Required public instrument when immovable property is contributed",
+          "Required inventory signed by the parties and attached to the instrument",
+          "Legal consequence of the absence of the required inventory",
+          "Distinction between missing facts about compliance and established noncompliance"
+        ],
+        "hasDirectStance": true,
+        "hasDoctrinalGrounding": true,
+        "hasFactSynthesis": true,
+        "hasExplicitConclusion": true,
+        "syllogismStructureScore": 10,
+        "legalProposition": "Student expresses categorical position: \"Identified stance\" with syllogism structure score 10/10.",
+        "evidenceSpans": [
+          {
+            "category": "DOCTRINE",
+            "span": "Article 1778"
+          },
+          {
+            "category": "APPLICATION",
+            "span": "Here,"
+          },
+          {
+            "category": "CONCLUSION",
+            "span": "Thus, they created a universal partnership of all present property under Article 1778"
+          }
+        ],
+        "alignmentWithElements": [
+          {
+            "element": "Contribution of all presently owned property to a common fund",
+            "status": "FULL",
+            "evidenceSpan": "property",
+            "reasoning": "Substantive concept articulated and matched under calibrated accuracy."
+          },
+          {
+            "element": "Intention to divide the contributed property and resulting profits",
+            "status": "FULL",
+            "evidenceSpan": "divide",
+            "reasoning": "Substantive concept articulated and matched under calibrated accuracy."
+          },
+          {
+            "element": "Required public instrument when immovable property is contributed",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Required inventory signed by the parties and attached to the instrument",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Legal consequence of the absence of the required inventory",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Distinction between missing facts about compliance and established noncompliance",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          }
+        ],
+        "contradictionsOrUnsupportedClaims": [],
+        "missingReasoning": [],
+        "method": "CONCEPT_EQUIVALENCE_CLUSTER_AND_SYLLOGISM_PARSER",
+        "isCorrectnessProof": false,
+        "notes": "Semantic feature analysis assesses conceptual completeness and propositional structure; full score determination is governed by the controlling ARAC rubric."
+      }
+    },
+    {
+      "slot": "MODEL_C",
+      "model": "Gemma 2",
+      "exactModelId": "gemma2:2b",
+      "score": 3.5,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.75,
+          "rawScore": 0.85,
+          "maxPoints": 0.75,
+          "reasoning": "The student's submission is well-structured with clear paragraphs and a logical flow. The use of proper formatting and grammar is evident.",
+          "evidence": "Word Count: 103, Sentence Count: 4",
+          "rawEvidence": "Words: 103",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.75,
+          "rawScore": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "CORRECT",
+          "evidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "rawEvidence": "Yes, Hidilyn and Vico created a universal partnership of all property.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Rule",
+          "score": 0.9,
+          "rawScore": 0.9,
+          "maxPoints": 1.5,
+          "reasoning": "The student demonstrates a clear understanding of the governing legal doctrines and requirements.",
+          "evidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.",
+          "rawEvidence": "Under Article 1778 of the New Civil Code, a universal partnership of all present property comprises all the property belonging to the partners at thate time the constitution of the partnership which becomes common property, as well as the profits they may acquire therewith.",
+          "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Application",
+          "score": 0.6,
+          "rawScore": 0.6,
+          "maxPoints": 1.5,
+          "reasoning": "The student's application of the legal doctrines to the facts of the case is lacking. The student should connect the facts to the legal requirements for a valid universal partnership.",
+          "evidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "rawEvidence": "Here, Hidilyn and Vico agreed to contribute all their existing properties to a common fund, making all of them part of the common property and to divide the properties and profits generated from said properties.",
+          "deficiencies": "Factual application assessment: The student correctly identifies the facts of Hidilyn and Vico's agreement, but fails to connect the facts to the legal requirements for a valid universal partnership. The student should explicitly connect the facts to the legal requirements for a valid universal partnership.",
+          "isGroundingValid": true
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.5,
+          "rawScore": 0.75,
+          "maxPoints": 0.5,
+          "reasoning": "The student's conclusion aligns with the legal analysis, but could be strengthened by explicitly connecting the conclusion to the legal requirements.",
+          "evidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "rawEvidence": "Thus, they created a universal partnership of all present property under Article 1778.",
+          "deficiencies": "None",
+          "isGroundingValid": true
+        }
+      ],
+      "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a good understanding of the legal principles and concepts involved in the case. However, the student's analysis could be strengthened by connecting the facts to the legal requirements for a valid universal partnership. The student's application of the legal doctrines to the facts of the case is lacking. The student should connect the facts to the legal requirements for a valid universal partnership.",
+      "strengths": [
+        "The student demonstrates a good understanding of the legal principles and concepts involved in the case.",
+        "Article 1778 of the New Civil Code"
+      ],
+      "missingElements": [
+        "The student's analysis could be strengthened by explicitly connecting the facts to the legal requirements for a valid universal partnership."
+      ],
+      "areasForImprovement": [
+        "The student's application of the legal doctrines to the facts of the case is lacking. The student should connect the facts to the legal requirements for a valid universal partnership."
+      ],
+      "reviewFlags": [
+        "LIVE_LOCAL_MODEL"
+      ],
+      "lexicalAnalysis": {
+        "wordCount": 103,
+        "characterCount": 647,
+        "sentenceCount": 4,
+        "averageSentenceLength": 25.8,
+        "legalTermCount": 16,
+        "uniqueLegalTerms": [
+          "partnership",
+          "partners",
+          "common fund",
+          "profits",
+          "universal partnership",
+          "universal partnership of all present property",
+          "article 1778",
+          "civil code"
+        ],
+        "vocabularyRichness": 0.5,
+        "method": "REGEX_WORD_BOUNDARY_MULTI_TOKEN_MATCHING",
+        "isCorrectnessProof": false,
+        "notes": "Lexical analysis detects terminology presence, density, and spans. Term presence does not establish substantive legal correctness.",
+        "identifiedTerms": [
+          {
+            "term": "partnership",
+            "count": 4,
+            "spans": [
+              {
+                "start": 42,
+                "end": 53,
+                "text": "partnership"
+              },
+              {
+                "start": 126,
+                "end": 137,
+                "text": "partnership"
+              },
+              {
+                "start": 253,
+                "end": 264,
+                "text": "partnership"
+              },
+              {
+                "start": 592,
+                "end": 603,
+                "text": "partnership"
+              }
+            ]
+          },
+          {
+            "term": "partners",
+            "count": 1,
+            "spans": [
+              {
+                "start": 206,
+                "end": 214,
+                "text": "partners"
+              }
+            ]
+          },
+          {
+            "term": "common fund",
+            "count": 1,
+            "spans": [
+              {
+                "start": 427,
+                "end": 438,
+                "text": "common fund"
+              }
+            ]
+          },
+          {
+            "term": "profits",
+            "count": 2,
+            "spans": [
+              {
+                "start": 311,
+                "end": 318,
+                "text": "profits"
+              },
+              {
+                "start": 520,
+                "end": 527,
+                "text": "profits"
+              }
+            ]
+          },
+          {
+            "term": "universal partnership",
+            "count": 3,
+            "spans": [
+              {
+                "start": 32,
+                "end": 53,
+                "text": "universal partnership"
+              },
+              {
+                "start": 116,
+                "end": 137,
+                "text": "universal partnership"
+              },
+              {
+                "start": 582,
+                "end": 603,
+                "text": "universal partnership"
+              }
+            ]
+          },
+          {
+            "term": "universal partnership of all present property",
+            "count": 2,
+            "spans": [
+              {
+                "start": 116,
+                "end": 161,
+                "text": "universal partnership of all present property"
+              },
+              {
+                "start": 582,
+                "end": 627,
+                "text": "universal partnership of all present property"
+              }
+            ]
+          },
+          {
+            "term": "article 1778",
+            "count": 2,
+            "spans": [
+              {
+                "start": 78,
+                "end": 90,
+                "text": "Article 1778"
+              },
+              {
+                "start": 634,
+                "end": 646,
+                "text": "Article 1778"
+              }
+            ]
+          },
+          {
+            "term": "civil code",
+            "count": 1,
+            "spans": [
+              {
+                "start": 102,
+                "end": 112,
+                "text": "Civil Code"
+              }
+            ]
+          }
+        ],
+        "detectedRequiredElements": [
+          {
+            "element": "Contribution of all presently owned property to a common fund",
+            "matchedConcept": "property",
+            "span": "property"
+          },
+          {
+            "element": "Intention to divide the contributed property and resulting profits",
+            "matchedConcept": "divide",
+            "span": "divide"
+          },
+          {
+            "element": "Required public instrument when immovable property is contributed",
+            "matchedConcept": "property",
+            "span": "property"
+          }
+        ],
+        "missingRequiredElements": [
+          "Required inventory signed by the parties and attached to the instrument",
+          "Legal consequence of the absence of the required inventory",
+          "Distinction between missing facts about compliance and established noncompliance"
+        ],
+        "wordingVariationsFound": []
+      },
+      "semanticAnalysis": {
+        "elementsIdentified": [
+          "Contribution of all presently owned property to a common fund",
+          "Intention to divide the contributed property and resulting profits"
+        ],
+        "missingElements": [
+          "Required public instrument when immovable property is contributed",
+          "Required inventory signed by the parties and attached to the instrument",
+          "Legal consequence of the absence of the required inventory",
+          "Distinction between missing facts about compliance and established noncompliance"
+        ],
+        "hasDirectStance": true,
+        "hasDoctrinalGrounding": true,
+        "hasFactSynthesis": true,
+        "hasExplicitConclusion": true,
+        "syllogismStructureScore": 10,
+        "legalProposition": "Student expresses categorical position: \"Identified stance\" with syllogism structure score 10/10.",
+        "evidenceSpans": [
+          {
+            "category": "DOCTRINE",
+            "span": "Article 1778"
+          },
+          {
+            "category": "APPLICATION",
+            "span": "Here,"
+          },
+          {
+            "category": "CONCLUSION",
+            "span": "Thus, they created a universal partnership of all present property under Article 1778"
+          }
+        ],
+        "alignmentWithElements": [
+          {
+            "element": "Contribution of all presently owned property to a common fund",
+            "status": "FULL",
+            "evidenceSpan": "property",
+            "reasoning": "Substantive concept articulated and matched under calibrated accuracy."
+          },
+          {
+            "element": "Intention to divide the contributed property and resulting profits",
+            "status": "FULL",
+            "evidenceSpan": "divide",
+            "reasoning": "Substantive concept articulated and matched under calibrated accuracy."
+          },
+          {
+            "element": "Required public instrument when immovable property is contributed",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Required inventory signed by the parties and attached to the instrument",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Legal consequence of the absence of the required inventory",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          },
+          {
+            "element": "Distinction between missing facts about compliance and established noncompliance",
+            "status": "MISSING",
+            "reasoning": "Required statutory concept absent or insufficiently articulated."
+          }
+        ],
+        "contradictionsOrUnsupportedClaims": [],
+        "missingReasoning": [],
+        "method": "CONCEPT_EQUIVALENCE_CLUSTER_AND_SYLLOGISM_PARSER",
+        "isCorrectnessProof": false,
+        "notes": "Semantic feature analysis assesses conceptual completeness and propositional structure; full score determination is governed by the controlling ARAC rubric."
+      }
+    }
+  ]
+}

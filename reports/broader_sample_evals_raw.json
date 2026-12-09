@@ -1,0 +1,2450 @@
+[
+  {
+    "pair": {
+      "studentCode": "Student-01",
+      "qCode": "TEST1-Q01"
+    },
+    "questionTitle": "Partnership Formation: Lending Agreement vs. Capital Contribution",
+    "studentAnswer": "No, a partnership was not not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.\n\nUnder Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.\n\nHere, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.\n\nThus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+    "expert": {
+      "score": 4.59,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.64,
+          "maxPoints": 0.75,
+          "reasoning": "Attorney form evaluation: Duplicates \"not\" in the opening answer."
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "Clear legal stance resolving threshold issue."
+        },
+        {
+          "criterionName": "Rule",
+          "score": 1.36,
+          "maxPoints": 1.5,
+          "reasoning": "Attorney rule evaluation: Omits the Article 1769(4)(d) loan-interest exception."
+        },
+        {
+          "criterionName": "Application",
+          "score": 1.38,
+          "maxPoints": 1.5,
+          "reasoning": "Consistent fact-rule application."
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.46,
+          "maxPoints": 0.5,
+          "reasoning": "Sound ultimate conclusion."
+        }
+      ],
+      "scoringBasis": "Official Double-Blind Attorney Assessment for TEST1-Q01. Final Score: 4.59/5.00. Specific Attorney Deductions: Form: Duplicates \"not\" in the opening answer. | Rule: Omits the Article 1769(4)(d) loan-interest exception.",
+      "qualitativeComments": "Form: Duplicates \"not\" in the opening answer. | Rule: Omits the Article 1769(4)(d) loan-interest exception."
+    },
+    "v2": [
+      {
+        "slot": "MODEL_A",
+        "score": 4.45,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.8,
+            "maxPoints": 0.75,
+            "reasoning": "The student's document organization was clear and concise, making it easy to follow their reasoning.",
+            "evidence": "Word Count: 173, Sentence Count: 8",
+            "rawEvidence": "Words: 173",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.7,
+            "rawScore": 0.7,
+            "maxPoints": 0.75,
+            "reasoning": "The student's direct legal stance was clear, but could have been more nuanced.",
+            "evidence": "No, a partnership was not created",
+            "rawEvidence": "No, a partnership was not created",
+            "deficiencies": "The student's direct legal stance was clear, but could have been more nuanced.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.2,
+            "rawScore": 1.2,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately articulated the governing law and its application to the scenario facts.",
+            "evidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "rawEvidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "deficiencies": "The student accurately articulated the governing law and its application to the scenario facts.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.4,
+            "rawScore": 1.4,
+            "maxPoints": 1.5,
+            "reasoning": "The student's fact-rule synthesis was sound, and they effectively connected the governing law to the scenario facts.",
+            "evidence": "The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership. | Here, Alyssa merely lent 1Million to Bam to finance his lending business. | The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. | The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. | Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "rawEvidence": "The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership. | Here, Alyssa merely lent 1Million to Bam to finance his lending business. | The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. | The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. | Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "deficiencies": "The student's fact-rule synthesis was sound, and they effectively connected the governing law to the scenario facts.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.4,
+            "rawScore": 0.4,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion was brief and to the point, but could have been more detailed.",
+            "evidence": "Thus, no partnership was created between Alyssa and Bam.",
+            "rawEvidence": "Thus, no partnership was created between Alyssa and Bam.",
+            "deficiencies": "The student's conclusion was brief and to the point, but could have been more detailed.",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing law and its application to the scenario facts. The student's deductive reasoning was sound, and the conclusion was logically derived from the evidence. However, the student could have provided more detailed explanations and addressed potential counterarguments.",
+        "strengths": [
+          "The student demonstrated a strong understanding of the governing law and its application to the scenario facts.",
+          "The student's deductive reasoning was sound, and the conclusion was logically derived from the evidence."
+        ],
+        "missingElements": [
+          "The student could have provided more detailed explanations and addressed potential counterarguments."
+        ],
+        "areasForImprovement": [
+          "Consider providing more nuanced and detailed explanations in the future."
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's response was well-organized, with a clear introduction, body, and conclusion. The student used appropriate headings and subheadings to structure the response.",
+            "evidence": "Word Count: 173, Sentence Count: 8",
+            "rawEvidence": "Words: 173",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer clearly stated the legal stance and provided a concise summary of the relevant legal rules and their application to the scenario facts.",
+            "evidence": "No, a partnership was not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.",
+            "rawEvidence": "No, a partnership was not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately stated the governing legal rules, including all essential statutory requisites. The student demonstrated a thorough understanding of the relevant Civil Code articles and their application to the scenario.",
+            "evidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "rawEvidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrated excellent fact-rule synthesis by connecting the governing rules to the scenario facts. The student's reasoning was clear, concise, and logically sound.",
+            "evidence": "Here, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.",
+            "rawEvidence": "Here, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student provided a clear and definitive legal conclusion that resolved the ultimate call of the question. The conclusion was consistent with the student's analysis and reasoning.",
+            "evidence": "Thus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "rawEvidence": "Thus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini 3.8B (phi4-mini:3.8b)] The student's response demonstrated excellent organization, clear articulation of legal rules, accurate application to the facts, and a definitive conclusion. The student provided complete and accurate statutory rules, correctly applied them to the scenario facts, and reached a legally defensible conclusion.",
+        "strengths": [
+          "Excellent organization",
+          "Clear articulation of legal rules",
+          "Accurate application to scenario facts",
+          "Definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": []
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is well-organized and follows a logical structure. The answer is clear and concise, and the student has effectively used headings and subheadings to organize the information.",
+            "evidence": "Word Count: 173, Sentence Count: 8",
+            "rawEvidence": "Words: 173",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is clear and concise, and the student has effectively used legal terminology to explain the legal concepts. The answer is well-supported by the facts of the scenario.",
+            "evidence": "No, a partnership was not not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.",
+            "rawEvidence": "No, a partnership was not not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately identifies and explains the relevant legal rules and their application to the scenario. The student's analysis is thorough and well-supported by the legal principles.",
+            "evidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "rawEvidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "deficiencies": "The student accurately identifies and explains the relevant legal rules and their application to the scenario. The student's analysis is thorough and well-supported by the legal principles.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student effectively applies the legal rules to the facts of the scenario. The student's analysis is clear and concise, and the student has effectively used legal terminology to explain the legal concepts.",
+            "evidence": "Here, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.",
+            "rawEvidence": "Here, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.",
+            "deficiencies": "The student effectively applies the legal rules to the facts of the scenario. The student's analysis is clear and concise, and the student has effectively used legal terminology to explain the legal concepts.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is well-supported by the analysis and is a clear and concise statement of the legal outcome.",
+            "evidence": "Thus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "rawEvidence": "Thus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and their application to the scenario. The student's analysis is well-structured and logically sound, with clear explanations of the legal concepts and their relevance to the facts. The student's application of the legal rules to the facts is accurate and thorough, and the conclusion is well-supported by the analysis. The student's work shows a strong grasp of the legal principles and their application to the scenario.",
+        "strengths": [
+          "The student demonstrates a strong understanding of the legal principles and their application to the scenario."
+        ],
+        "missingElements": [],
+        "areasForImprovement": []
+      }
+    ],
+    "v3": [
+      {
+        "slot": "MODEL_A",
+        "score": 5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "Distinct ARAC paragraphs: YES (Distinct paragraphs separated by line breaks)",
+            "evidence": "Word Count: 173, Sentence Count: 8",
+            "rawEvidence": "Words: 173",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "answerScore: 0.75",
+            "evidence": "No, a partnership was not created",
+            "rawEvidence": "No, a partnership was not created",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "ruleScore: 1.50",
+            "evidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "rawEvidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "applicationScore: 1.50",
+            "evidence": "The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership. | Here, Alyssa merely lent 1Million to Bam to finance his lending business. | The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. | The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. | Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "rawEvidence": "The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership. | Here, Alyssa merely lent 1Million to Bam to finance his lending business. | The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. | The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. | Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "conclusionScore: 0.50",
+            "evidence": "Thus, no partnership was created between Alyssa and Bam.",
+            "rawEvidence": "Thus, no partnership was created between Alyssa and Bam.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student's submission demonstrates a strong understanding of the governing law and applies it correctly to the facts.",
+        "strengths": [
+          "Verified strengths present in student submission",
+          "Agreement to contribute money, property, or industry to a common fund",
+          "Intention of dividing profits among partners",
+          "Unmistakable intention to form a partnership",
+          "Mutual agency"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "Actionable suggestions for legal improvement"
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 4,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission is well-structured with clear paragraph breaks and an ARAC structure.",
+            "evidence": "Word Count: 173, Sentence Count: 8",
+            "rawEvidence": "Words: 173",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is correct as per the legal assessment.",
+            "evidence": "No, a partnership was not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.",
+            "rawEvidence": "No, a partnership was not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly identified the governing doctrines and statutory elements relevant to the case.",
+            "evidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "rawEvidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly applied the facts to the statutory elements, establishing that Alyssa's agreement with Bam was for a loan with fixed monthly interest and principal repayment, not a partnership.",
+            "evidence": "Here, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.",
+            "rawEvidence": "Here, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.",
+            "deficiencies": "Factual application assessment: The student correctly applied the facts to the statutory elements, establishing that Alyssa's agreement with Bam was for a loan with fixed monthly interest and principal repayment, not a partnership.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The conclusion that no partnership was created between Alyssa and Bam logically follows from the rule and application.",
+            "evidence": "Thus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "rawEvidence": "Thus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a correct and complete answer with a well-structured argument and factual application.",
+        "strengths": [
+          "Correct identification of the type of agreement",
+          "Correct application of statutory elements to the facts",
+          "Logical conclusion based on the rule and application",
+          "Agreement to contribute money, property, or industry to a common fund",
+          "Intention of dividing profits among partners",
+          "Unmistakable intention to form a partnership",
+          "Mutual agency"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.8,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.8,
+            "maxPoints": 0.75,
+            "reasoning": "The student's essay is well-structured, with clear paragraphs and a logical flow of arguments. The use of direct quotes from the rule and benchmark answer is appropriate.",
+            "evidence": "Word Count: 173, Sentence Count: 8",
+            "rawEvidence": "Words: 173",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "CORRECT",
+            "evidence": "No, a partnership was not not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.",
+            "rawEvidence": "No, a partnership was not not created between Alyssa and Bam as the kind of agreement made was that of a loan agreement and not a contract of partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The rule and benchmark answer accurately identify the legal elements of a partnership and the absence of these elements in the case.",
+            "evidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "rawEvidence": "Under Article 1767 of the New Civil Code, a partnership exists when two or more persons contribute money, property, or industry to a common fund with the intention of dividing the profits among themselves.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.8,
+            "rawScore": 0.8,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrates a good understanding of the factual application of the legal elements. The application of the facts to the legal elements is clear and concise.",
+            "evidence": "Here, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.",
+            "rawEvidence": "Here, Alyssa merely lent 1Million to Bam to finance his lending business. The written agreement required Bam to pay Alyssa a fixed monthly amount for the interest and return of principal upon demand. The facts established circumstances that Alyssa did not participate in managing the business, bind Bam on transactions or agree to share in its losses, which indicates a creditor-debtor relationship rather than a partnership. The fixed monthly amount as interest is a compensation for the loan and not a share of profits in partnership.",
+            "deficiencies": "Factual application assessment: The student accurately applies the facts of the case to the legal elements of a partnership. The fixed monthly interest payments and return of principal upon demand demonstrate a creditor-debtor relationship, not a partnership.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is well-reasoned and aligns with the legal analysis.",
+            "evidence": "Thus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "rawEvidence": "Thus, no partnership was created between Alyssa and Bam. Bam cannot characterize the loan as capital contribution and avoid his obligation to repay Alyssa.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and applies them correctly to the facts of the case. The essay is well-structured and presents a clear and concise argument. The student's analysis is accurate and well-supported by the relevant legal principles.",
+        "strengths": [
+          "The student demonstrates a clear understanding of the legal principles involved in the case.",
+          "The student's essay is well-structured and presents a clear and concise argument.",
+          "The student's analysis is accurate and well-supported by the relevant legal principles.",
+          "Article 1767 of the New Civil Code",
+          "absence of profit sharing and mutual agency"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "The student could further elaborate on the specific legal principles involved in the case, such as the concept of mutual agency and profit sharing. This would strengthen the argument and demonstrate a deeper understanding of the legal principles involved."
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      }
+    ]
+  },
+  {
+    "pair": {
+      "studentCode": "Student-02",
+      "qCode": "TEST1-Q04"
+    },
+    "questionTitle": "Delectus Personae: Transfer of Partnership Interest",
+    "studentAnswer": "No. Kiefer did not become a partner by virtue of the transfer.\n\nUnder the Civil Code, admitting an associate into partnership requires the consent of all the other partners. Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.\n\nHere, Erwan transferred his interest without Mikee's and Gretchen's consent.\n\nThus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+    "expert": {
+      "score": 4.54,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.68,
+          "maxPoints": 0.75,
+          "reasoning": "Standard form compliance."
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "Clear legal stance resolving threshold issue."
+        },
+        {
+          "criterionName": "Rule",
+          "score": 1.32,
+          "maxPoints": 1.5,
+          "reasoning": "Accurate statutory grounding and doctrine."
+        },
+        {
+          "criterionName": "Application",
+          "score": 1.32,
+          "maxPoints": 1.5,
+          "reasoning": "Consistent fact-rule application."
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.47,
+          "maxPoints": 0.5,
+          "reasoning": "Sound ultimate conclusion."
+        }
+      ],
+      "scoringBasis": "Official Double-Blind Attorney Assessment for TEST1-Q04. Final Score: 4.54/5.00. No specific deficiencies noted by expert evaluator.",
+      "qualitativeComments": "Full compliance across criteria."
+    },
+    "v2": [
+      {
+        "slot": "MODEL_A",
+        "score": 4.45,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.8,
+            "maxPoints": 0.75,
+            "reasoning": "The student's document organization was clear and concise, making it easy to follow their reasoning.",
+            "evidence": "Word Count: 77, Sentence Count: 6",
+            "rawEvidence": "Words: 77",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.7,
+            "rawScore": 0.7,
+            "maxPoints": 0.75,
+            "reasoning": "The student's direct legal stance was clear, but could have been more concise.",
+            "evidence": "No, Kiefer did not become a partner",
+            "rawEvidence": "No, Kiefer did not become a partner",
+            "deficiencies": "Minor omissions in direct legal stance",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.2,
+            "rawScore": 1.2,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately articulated the governing law and its relevant statutory provisions.",
+            "evidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners.",
+            "rawEvidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners.",
+            "deficiencies": "The student accurately articulated the governing law and its relevant statutory provisions.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.4,
+            "rawScore": 1.4,
+            "maxPoints": 1.5,
+            "reasoning": "The student's fact-rule synthesis was sound, and they effectively connected the governing law to the scenario facts.",
+            "evidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "rawEvidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "deficiencies": "The student's fact-rule synthesis was sound, and they effectively connected the governing law to the scenario facts.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.4,
+            "rawScore": 0.4,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion was somewhat ambiguous and could have been more clearly stated.",
+            "evidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "rawEvidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "deficiencies": "Minor ambiguity in conclusion",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing law and its application to the scenario facts. The student's deductive reasoning was sound, and the conclusion drawn from the evidence was logically consistent with the governing law.",
+        "strengths": [
+          "The student demonstrated a strong understanding of the governing law and its application to the scenario facts.",
+          "The student's deductive reasoning was sound, and the conclusion drawn from the evidence was logically consistent with the governing law."
+        ],
+        "missingElements": [
+          "The student did not address the issue of statutory interpretation in their analysis."
+        ],
+        "areasForImprovement": [
+          "The student could benefit from more concise language in their answer and conclusion.",
+          "The student should consider addressing potential counterarguments to their position."
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 4,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer was well-structured, clearly articulated, and demonstrated a strong understanding of the legal principles involved. The student accurately identified and explained the governing legal rules, statutory provisions, Civil Code articles, or legal requisites.",
+            "evidence": "Word Count: 77, Sentence Count: 6",
+            "rawEvidence": "Words: 77",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer was well-structured, clearly articulated, and demonstrated a strong understanding of the legal principles involved. The student accurately identified and explained the governing legal rules, statutory provisions, Civil Code articles, or legal requisites.",
+            "evidence": "No, Kiefer did not become a partner by virtue of the transfer.",
+            "rawEvidence": "No, Kiefer did not become a partner by virtue of the transfer.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately stated the governing legal doctrine and legal requisites applicable to this specific legal issue, as identified in the Authoritative Statutory Ground Truth. The student also recognized legally defensible alternative reasoning and arguments when supported by sound statutory doctrine.",
+            "evidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners.",
+            "rawEvidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners.",
+            "deficiencies": "The student accurately stated the governing legal doctrine and legal requisites applicable to this specific legal issue, as identified in the Authoritative Statutory Ground Truth. The student also recognized legally defensible alternative reasoning and arguments when supported by sound statutory doctrine.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student's reasoning demonstrated why the governing rule applies to these specific facts and transactions. The student also recognized legally defensible alternative reasoning and arguments when supported by sound statutory doctrine.",
+            "evidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "rawEvidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "deficiencies": "The student's reasoning demonstrated why the governing rule applies to these specific facts and transactions. The student also recognized legally defensible alternative reasoning and arguments when supported by sound statutory doctrine.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student stated a final legal resolution or outcome resolving the ultimate call of the question. The conclusion was also clear and defensible.",
+            "evidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "rawEvidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini 3.8B (phi4-mini:3.8b)] The student's answer was well-structured, clearly articulated, and demonstrated a strong understanding of the legal principles involved. The student accurately identified and explained the governing legal rules, statutory provisions, Civil Code articles, or legal requisites. The application of these rules to the given facts was logical and persuasive. The conclusion was also clear and defensible. However, there were minor omissions in the explanation of some statutory elements, which resulted in a deduction of 0.50 points.",
+        "strengths": [
+          "Clear articulation of legal principles",
+          "Logical application of rules to facts",
+          "Defensible alternative reasoning"
+        ],
+        "missingElements": [
+          "Minor omissions in explanation of some statutory elements"
+        ],
+        "areasForImprovement": [
+          "Provide more detailed explanation of some statutory elements"
+        ]
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is well-organized and presents a clear structure. The use of headings and subheadings effectively guides the reader through the analysis.",
+            "evidence": "Word Count: 77, Sentence Count: 6",
+            "rawEvidence": "Words: 77",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is clear and concise, providing a comprehensive analysis of the legal principles and their application to the scenario. The student's use of legal terminology is accurate and appropriate.",
+            "evidence": "No.",
+            "rawEvidence": "No.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately identifies and articulates the relevant legal rules and principles. The student's analysis of the rules is thorough and demonstrates a clear understanding of the legal concepts.",
+            "evidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners. Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "rawEvidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners. Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "deficiencies": "The student accurately identifies and articulates the relevant legal rules and principles. The student's analysis of the rules is thorough and demonstrates a clear understanding of the legal concepts.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrates a strong ability to apply the legal rules to the facts of the scenario. The student's analysis is clear and concise, and the student's reasoning is sound.",
+            "evidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Kiefer did not become a partner by virtue of the transfer. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "rawEvidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Kiefer did not become a partner by virtue of the transfer. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "deficiencies": "The student demonstrates a strong ability to apply the legal rules to the facts of the scenario. The student's analysis is clear and concise, and the student's reasoning is sound.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is well-reasoned and reflects a clear understanding of the legal outcome. The student's conclusion is logical and persuasive.",
+            "evidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "rawEvidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and their application to the scenario. The student's analysis is well-structured and exhibits a clear understanding of the legal framework. The student's application of the law to the facts is accurate and thorough. The student's conclusion is well-reasoned and reflects a clear understanding of the legal outcome. The student's work demonstrates a high level of legal acumen and analytical skills.",
+        "strengths": [
+          "The student demonstrates a strong understanding of the legal principles and their application to the scenario."
+        ],
+        "missingElements": [
+          "None"
+        ],
+        "areasForImprovement": [
+          "None"
+        ]
+      }
+    ],
+    "v3": [
+      {
+        "slot": "MODEL_A",
+        "score": 5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "Distinct ARAC paragraphs, clear paragraph breaks, and proper grammar.",
+            "evidence": "Word Count: 77, Sentence Count: 6",
+            "rawEvidence": "Words: 77",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "The student's stance is CORRECT, which is a full credit.",
+            "evidence": "No, Kiefer did not become a partner",
+            "rawEvidence": "No, Kiefer did not become a partner",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly applied the governing doctrines and omitted no required statutory elements.",
+            "evidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners.",
+            "rawEvidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly applied the factual syllogism, connecting the decisive facts to the statutory elements.",
+            "evidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "rawEvidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 1,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion logically follows from the rule and application.",
+            "evidence": "Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "rawEvidence": "Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a thorough understanding of the legal principles and correctly applied them to the scenario.",
+        "strengths": [
+          "Thorough understanding of delectus personae",
+          "Correct application of statutory requirements",
+          "Principle of delectus personae",
+          "Consent of all existing partners required for admission of new partner",
+          "Transfer of interest does not entitle transferee to participate in management"
+        ],
+        "missingElements": [
+          "None"
+        ],
+        "areasForImprovement": [
+          "None"
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 4,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission is well-structured with clear paragraph breaks and a distinct ARAC structure.",
+            "evidence": "Word Count: 77, Sentence Count: 6",
+            "rawEvidence": "Words: 77",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "The student's stance is correct as per the legal assessment.",
+            "evidence": "No, Kiefer did not become a partner by virtue of the transfer.",
+            "rawEvidence": "No, Kiefer did not become a partner by virtue of the transfer.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly identified the governing doctrines and their relevance to the scenario.",
+            "evidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners.",
+            "rawEvidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly applied the governing doctrines to the factual scenario.",
+            "evidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "rawEvidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "deficiencies": "Factual application assessment: The student correctly applied the principle of delectus personae to the scenario, stating that Kiefer could not become a partner without the consent of Mikee and Gretchen.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is logically consistent with the rule and application.",
+            "evidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "rawEvidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a correct and complete answer with a well-structured argument and factual application.",
+        "strengths": [
+          "Correct identification and application of the principle of delectus personae",
+          "Clear and concise argumentation",
+          "Principle of delectus personae",
+          "Consent of all existing partners required for admission of new partner"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "Consider providing more detailed explanation or examples to further strengthen the argument."
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 4,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.9,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission adheres to the required ARAC structure, with distinct paragraphs and clear organization. The writing is clear and concise.",
+            "evidence": "Word Count: 77, Sentence Count: 6",
+            "rawEvidence": "Words: 77",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "CORRECT",
+            "evidence": "No.",
+            "rawEvidence": "No.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The rule evidence accurately reflects the legal principles and statutory requirements.",
+            "evidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners. Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "rawEvidence": "Under the Civil Code, admitting an associate into partnership requires the consent of all the other partners. Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The application evidence accurately summarizes the factual elements and applies the legal principles to the facts.",
+            "evidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Kiefer did not become a partner by virtue of the transfer. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "rawEvidence": "Here, Erwan transferred his interest without Mikee's and Gretchen's consent. | Kiefer did not become a partner by virtue of the transfer. | Further, transferring a partnership interest does not automatically grant the transferee management rights or access to partnership books.",
+            "deficiencies": "Factual application assessment: The student correctly applies the factual elements to the legal principles. The student accurately identifies that Erwan's transfer of interest was not consented to by Mikee and Gretchen, and that this transfer does not automatically grant Kiefer management rights or access to partnership books.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.8,
+            "maxPoints": 0.5,
+            "reasoning": "The conclusion aligns with the legal analysis and provides a clear and concise summary of the student's reasoning.",
+            "evidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "rawEvidence": "Thus, Kiefer did not become a partner and is only entitled to receive the profits attributable to Erwans' transferred interest.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and applies them accurately to the facts of the case. The student's writing is clear, concise, and well-organized. The student's analysis is thorough and accurate. The student's conclusion is sound and well-reasoned.",
+        "strengths": [
+          "The student demonstrates a strong understanding of the legal principles and applies them accurately to the facts of the case.",
+          "principle of delectus personae",
+          "consent of all existing partners required for admission of new partner"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      }
+    ]
+  },
+  {
+    "pair": {
+      "studentCode": "Student-03",
+      "qCode": "TEST1-Q10"
+    },
+    "questionTitle": "Limited Partnership: General Partner Contravening Certificate",
+    "studentAnswer": "No, A did not have authority.\n\nUnder the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.\n\nHere, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.\n\nHence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+    "expert": {
+      "score": 4.45,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.65,
+          "maxPoints": 0.75,
+          "reasoning": "Standard form compliance."
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.73,
+          "maxPoints": 0.75,
+          "reasoning": "Clear legal stance resolving threshold issue."
+        },
+        {
+          "criterionName": "Rule",
+          "score": 1.32,
+          "maxPoints": 1.5,
+          "reasoning": "Accurate statutory grounding and doctrine."
+        },
+        {
+          "criterionName": "Application",
+          "score": 1.3,
+          "maxPoints": 1.5,
+          "reasoning": "Consistent fact-rule application."
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.45,
+          "maxPoints": 0.5,
+          "reasoning": "Sound ultimate conclusion."
+        }
+      ],
+      "scoringBasis": "Official Double-Blind Attorney Assessment for TEST1-Q10. Final Score: 4.45/5.00. No specific deficiencies noted by expert evaluator.",
+      "qualitativeComments": "Full compliance across criteria."
+    },
+    "v2": [
+      {
+        "slot": "MODEL_A",
+        "score": 4.5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.9,
+            "maxPoints": 0.75,
+            "reasoning": "The student's document organization was clear and concise, making it easy to follow their reasoning.",
+            "evidence": "Word Count: 118, Sentence Count: 6",
+            "rawEvidence": "Words: 118",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.8,
+            "maxPoints": 0.75,
+            "reasoning": "The student provided a clear and direct legal stance, but could have provided more detail in their explanation.",
+            "evidence": "No, A did not have authority.",
+            "rawEvidence": "No, A did not have authority.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.2,
+            "rawScore": 1.2,
+            "maxPoints": 1.5,
+            "reasoning": "The student articulated the governing rule accurately, but could have provided more detail in their explanation of the statutory requisites.",
+            "evidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. | However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners. | A general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "rawEvidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. | However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners. | A general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "deficiencies": "Minor omission of statutory element",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.4,
+            "rawScore": 1.4,
+            "maxPoints": 1.5,
+            "reasoning": "The student effectively connected the governing rule to the material facts, but could have provided more detail in their explanation of the fact-rule synthesis.",
+            "evidence": "Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority. | Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership.",
+            "rawEvidence": "Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority. | Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership.",
+            "deficiencies": "Minor omission of statutory element",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.4,
+            "rawScore": 0.4,
+            "maxPoints": 0.5,
+            "reasoning": "The student provided a clear and concise conclusion, but could have provided more detail in their explanation of the legal outcome.",
+            "evidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "rawEvidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "deficiencies": "Minor omission of statutory element",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing law and its application to the scenario facts. The student's deductive reasoning was sound, and they effectively connected the governing rule to the material facts. However, the student could have provided more detail in their explanation of the statutory rule and its application. Overall, the student's performance was strong, but there is room for improvement in terms of detail and clarity.",
+        "strengths": [
+          "The student demonstrated a strong understanding of the governing law and its application to the scenario facts.",
+          "The student's deductive reasoning was sound and effective in connecting the governing rule to the material facts."
+        ],
+        "missingElements": [
+          "The student omitted the statutory element of 'good faith' in their explanation of the governing rule."
+        ],
+        "areasForImprovement": [
+          "The student could benefit from providing more detail in their explanations of the statutory requisites and the fact-rule synthesis.",
+          "The student could also benefit from providing more clarity in their conclusion."
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 4,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student demonstrated excellent organization in the form of the document, with a clear and direct legal stance in the answer. The student accurately identified and explained the governing legal rules, statutory provisions, Civil Code articles, or legal requisites in Rule Evidence. The student effectively synthesized facts and applied the governing rule to the scenario facts in Application Evidence. The student concluded with a clear and definitive legal outcome in Conclusion Evidence.",
+            "evidence": "Word Count: 118, Sentence Count: 6",
+            "rawEvidence": "Words: 118",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student demonstrated excellent organization in the form of the document, with a clear and direct legal stance in the answer. The student accurately identified and explained the governing legal rules, statutory provisions, Civil Code articles, or legal requisites in Rule Evidence. The student effectively synthesized facts and applied the governing rule to the scenario facts in Application Evidence. The student concluded with a clear and definitive legal outcome in Conclusion Evidence.",
+            "evidence": "No, A did not have authority.",
+            "rawEvidence": "No, A did not have authority.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately stated the governing legal doctrine, legal requisites, and legal consequences, even if the exact 'Article XXXX' citation number was omitted. The student recognized legally defensible alternative reasoning and arguments when supported by sound statutory doctrine. The student did not award credit for merely dropping legal jargon or doctrine names without explaining their operative meaning. The student deducted points from Rule and/or Application proportionally to the severity of the contradiction according to the rubric descriptors.",
+            "evidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "rawEvidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "deficiencies": "The student accurately stated the governing legal doctrine, legal requisites, and legal consequences, even if the exact 'Article XXXX' citation number was omitted. The student recognized legally defensible alternative reasoning and arguments when supported by sound statutory doctrine. The student did not award credit for merely dropping legal jargon or doctrine names without explaining their operative meaning. The student deducted points from Rule and/or Application proportionally to the severity of the contradiction according to the rubric descriptors.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student effectively synthesized facts and applied the governing rule to the scenario facts in Application Evidence. The student demonstrated how the governing rule applies to these specific facts and transactions. The student did not automatically receive high Application credit for reasoning based on an inapplicable legal rule. The student connected the governing law to the material facts.",
+            "evidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "rawEvidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "deficiencies": "The student effectively synthesized facts and applied the governing rule to the scenario facts in Application Evidence. The student demonstrated how the governing rule applies to these specific facts and transactions. The student did not automatically receive high Application credit for reasoning based on an inapplicable legal rule. The student connected the governing law to the material facts.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student concluded with a clear and definitive legal outcome in Conclusion Evidence. The student recognized defensible alternative legal conclusions if derived logically from sound legal analysis. The student did not resolve the dispute in direct contradiction to governing law without defensible legal basis. The student did not state a final legal resolution or outcome resolving the ultimate call of the question.",
+            "evidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "rawEvidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini 3.8B (phi4-mini:3.8b)] The student demonstrated excellent organization in the form of the document, with a clear and direct legal stance in the answer. The student accurately identified and explained the governing legal rules, statutory provisions, Civil Code articles, or legal requisites in Rule Evidence. The student effectively synthesized facts and applied the governing rule to the scenario facts in Application Evidence. The student concluded with a clear and definitive legal outcome in Conclusion Evidence. Overall, the student's analysis was well-structured, accurate, and logically sound.",
+        "strengths": [
+          "Excellent organization in the form of the document",
+          "Clear and direct legal stance in the answer",
+          "Accurately identified and explained governing legal rules",
+          "Effectively synthesized facts and applied the governing rule to the scenario facts",
+          "Concluded with a clear and definitive legal outcome"
+        ],
+        "missingElements": [
+          "Omitted statutory elements",
+          "Missing element",
+          "Flawed syllogism",
+          "Inapplicable rule",
+          "Contradictory conclusion"
+        ],
+        "areasForImprovement": [
+          "Consider including specific statutory requisites in Rule Evidence",
+          "Provide more detailed explanation of operative meaning in Rule Evidence",
+          "State a final legal resolution or outcome resolving the ultimate call of the question in Conclusion Evidence"
+        ]
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The answer is well-organized and presents a clear structure.",
+            "evidence": "Word Count: 118, Sentence Count: 6",
+            "rawEvidence": "Words: 118",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The answer provides a clear legal stance and demonstrates a strong understanding of the legal principles.",
+            "evidence": "No, A did not have authority.",
+            "rawEvidence": "No, A did not have authority.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately identifies and articulates the relevant legal rules.",
+            "evidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners. | Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "rawEvidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners. | Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "deficiencies": "The student accurately identifies and articulates the relevant legal rules.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrates a clear understanding of how to apply the rules to the facts of the case.",
+            "evidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. | Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "rawEvidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. | Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "deficiencies": "The student demonstrates a clear understanding of how to apply the rules to the facts of the case.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The conclusion is well-articulated and reflects a clear understanding of the legal outcome.",
+            "evidence": "A did not have authority",
+            "rawEvidence": "A did not have authority",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and their application to the scenario. The analysis is well-structured, logical, and exhibits a clear understanding of the governing legal rules. The student effectively connects the legal rules to the facts of the case, demonstrating a solid grasp of legal reasoning. The application of the rules to the facts is accurate and demonstrates a clear understanding of the legal principles. The conclusion is well-articulated and reflects a clear understanding of the legal outcome.",
+        "strengths": [
+          "The student demonstrates a strong understanding of the legal principles and their application to the scenario."
+        ],
+        "missingElements": [
+          "None"
+        ],
+        "areasForImprovement": [
+          "None"
+        ]
+      }
+    ],
+    "v3": [
+      {
+        "slot": "MODEL_A",
+        "score": 5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "DISTINCT PARAGRAPHS, PROPER PARAGRAPH BREAKS, AND GRADE-APPROVED STRUCTURE",
+            "evidence": "Word Count: 118, Sentence Count: 6",
+            "rawEvidence": "Words: 118",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "STANCE CORRECTNESS: CORRECT",
+            "evidence": "No, A did not have authority.",
+            "rawEvidence": "No, A did not have authority.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "DOCTRINAL ACCURACY: COMPLETE DOCTRINE, MISSING ELEMENTS NONE",
+            "evidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. | However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "rawEvidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. | However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "FACTUAL SYLOGISM DEPTH: SOUND APPLICATION",
+            "evidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. | Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "rawEvidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. | Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 1,
+            "maxPoints": 0.5,
+            "reasoning": "FINAL RESOLUTION LOGICALLY FOLLOWS",
+            "evidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "rawEvidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student's submission demonstrates a thorough understanding of the governing law and its application to the scenario.",
+        "strengths": [
+          "Clear and concise writing",
+          "Thorough understanding of the governing law",
+          "Article 1850(1) of the Civil Code"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 4,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission is well-structured with clear paragraph breaks and a logical flow of argumentation.",
+            "evidence": "Word Count: 118, Sentence Count: 6",
+            "rawEvidence": "Words: 118",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is correct as per the legal assessment.",
+            "evidence": "No, A did not have authority.",
+            "rawEvidence": "No, A did not have authority.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly cited the relevant statutory doctrine from the Civil Code.",
+            "evidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "rawEvidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student effectively applied the statutory doctrine to the given scenario, demonstrating a clear understanding of the legal principles involved.",
+            "evidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "rawEvidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "deficiencies": "Factual application assessment: The student correctly connected the facts of A's actions with the statutory elements, demonstrating an understanding of the legal principles involved.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion logically follows from the rule and application.",
+            "evidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "rawEvidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's submission demonstrates a strong understanding of the legal principles involved and effectively applies them to the given scenario.",
+        "strengths": [
+          "Clear understanding of the legal principles involved",
+          "Effective application of the statutory doctrine to the given scenario",
+          "General partner in limited partnership",
+          "No authority without written consent or ratification of all limited partners",
+          "Act in contravention of the certificate"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.8,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.9,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission is well-structured, with clear paragraphs and ARAC structure. The writing is clear and concise.",
+            "evidence": "Word Count: 118, Sentence Count: 6",
+            "rawEvidence": "Words: 118",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "CORRECT",
+            "evidence": "No, A did not have authority.",
+            "rawEvidence": "No, A did not have authority.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly identifies the relevant legal doctrines and elements.",
+            "evidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "rawEvidence": "Under the law, a general partner in a limited partnership possesses all the rights and powers of a general partner. However, a general partner has no authority to do any act in contravention of the certificate without the written consent or ratification of all the limited partners.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.8,
+            "rawScore": 0.8,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrates a good understanding of the factual application of the legal principles.",
+            "evidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "rawEvidence": "Here, the acts of A in acquiring land and executing contracts for a real-estate project directly violated the express prohibitions of the partnership. Because A failed to secure the required written consent or subsequent ratification from B, the sole limited partner, A acted beyond his legal authority.",
+            "deficiencies": "Factual application assessment: The student correctly identifies the factual elements of the case, including the general partner's lack of authority to act in contravention of the certificate and the limited partner's requirement for consent. The student also demonstrates an understanding of the legal consequences of these actions.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is logically sound and aligns with the legal analysis.",
+            "evidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "rawEvidence": "Hence, A did not have authority to undertake the real-estate development project on behalf of the limited partnership.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and applies them correctly to the specific scenario. The student's writing is clear, concise, and well-structured. The student's analysis is thorough and accurate.",
+        "strengths": [
+          "The student demonstrates a strong understanding of the legal principles and applies them correctly to the specific scenario.",
+          "Article 1850(1) of the Civil Code"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "The student could further strengthen their analysis by explicitly addressing the potential consequences of A's actions, such as the potential for financial loss or legal action."
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      }
+    ]
+  },
+  {
+    "pair": {
+      "studentCode": "Student-05",
+      "qCode": "TEST1-Q11"
+    },
+    "questionTitle": "Industrial Partner Engaging in Separate Business: Remedies of Capitalist Partners",
+    "studentAnswer": "Yes. A and B's proposed election is authorized under the Civil Code.\n\nUnder the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case.\n\nHere, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.\n\nHence, A and B's proposed election is authorized under the Civil Code.",
+    "expert": {
+      "score": 4.61,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.67,
+          "maxPoints": 0.75,
+          "reasoning": "Attorney form evaluation: Typographical error: \"may no establish.\""
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.74,
+          "maxPoints": 0.75,
+          "reasoning": "Clear legal stance resolving threshold issue."
+        },
+        {
+          "criterionName": "Rule",
+          "score": 1.38,
+          "maxPoints": 1.5,
+          "reasoning": "Accurate statutory grounding and doctrine."
+        },
+        {
+          "criterionName": "Application",
+          "score": 1.35,
+          "maxPoints": 1.5,
+          "reasoning": "Consistent fact-rule application."
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.47,
+          "maxPoints": 0.5,
+          "reasoning": "Sound ultimate conclusion."
+        }
+      ],
+      "scoringBasis": "Official Double-Blind Attorney Assessment for TEST1-Q11. Final Score: 4.61/5.00. Specific Attorney Deductions: Form: Typographical error: \"may no establish.\"",
+      "qualitativeComments": "Form: Typographical error: \"may no establish.\""
+    },
+    "v2": [
+      {
+        "slot": "MODEL_A",
+        "score": 4.45,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.8,
+            "maxPoints": 0.75,
+            "reasoning": "The student's document organization was clear and easy to follow.",
+            "evidence": "Word Count: 146, Sentence Count: 6",
+            "rawEvidence": "Words: 146",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.7,
+            "rawScore": 0.7,
+            "maxPoints": 0.75,
+            "reasoning": "The student's direct legal stance was clear, but could have been more concise.",
+            "evidence": "Yes",
+            "rawEvidence": "Yes",
+            "deficiencies": "Minor omissions in supporting evidence",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.4,
+            "rawScore": 1.4,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately articulated the governing law and its relevant statutory provisions.",
+            "evidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case.",
+            "rawEvidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case.",
+            "deficiencies": "The student accurately articulated the governing law and its relevant statutory provisions.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.2,
+            "rawScore": 1.2,
+            "maxPoints": 1.5,
+            "reasoning": "The student's fact-rule synthesis was clear, but could have been more concise.",
+            "evidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. | A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "rawEvidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. | A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "deficiencies": "Minor omissions in supporting evidence",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.4,
+            "rawScore": 0.4,
+            "maxPoints": 0.5,
+            "reasoning": "The student's concluding resolution was unclear and did not effectively resolve the call of the question.",
+            "evidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "Self-contradictory conclusion",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing law and its application to the scenario facts. The student's answer and application sections were well-organized and clearly explained. However, the student's conclusion could have been more definitive.",
+        "strengths": [
+          "The student demonstrated a strong understanding of the governing law and its application to the scenario facts.",
+          "The student's answer and application sections were well-organized and clearly explained."
+        ],
+        "missingElements": [
+          "The student omitted the statutory provision governing the specific issue at hand."
+        ],
+        "areasForImprovement": [
+          "The student could improve their conclusion by making it more definitive and clearly resolving the call of the question."
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student provided a clear and concise introduction, background information, and a conclusion, demonstrating excellent document organization.",
+            "evidence": "Word Count: 146, Sentence Count: 6",
+            "rawEvidence": "Words: 146",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student provided a direct and accurate legal stance, demonstrating excellent understanding of the legal principles involved.",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately stated the governing legal rule, including all essential statutory requisites, demonstrating excellent understanding of the legal doctrine involved.",
+            "evidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case. | A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case. | A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrated excellent fact-rule synthesis, connecting the governing rule to the specific facts of the scenario in a clear and concise manner.",
+            "evidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "rawEvidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student provided a clear and definitive conclusion, resolving the ultimate call of the question in a logical and legally defensible manner.",
+            "evidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini 3.8B (phi4-mini:3.8b)] The student provided a well-structured document with clear organization, accurate legal rules, precise factual analysis, and a definitive conclusion. The student demonstrated excellent understanding and application of the legal principles involved.",
+        "strengths": [
+          "Excellent document organization",
+          "Accurate legal rules",
+          "Precise factual analysis",
+          "Definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": []
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's document is well-organized and follows a logical structure. The use of clear headings and subheadings makes the document easy to follow. The student has effectively used formatting to highlight key points.",
+            "evidence": "Word Count: 146, Sentence Count: 6",
+            "rawEvidence": "Words: 146",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is clear and concise. The student has effectively used legal terminology and concepts to explain the legal principles involved in the case. The student's answer demonstrates a strong understanding of the legal principles involved in the case.",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately identifies and articulates the relevant legal rules and principles. The student's explanation of the legal rules and principles is clear and concise. The student's work demonstrates a strong understanding of the legal principles involved in the case.",
+            "evidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case. | A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case. | A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case. | A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case. | A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "The student accurately identifies and articulates the relevant legal rules and principles. The student's explanation of the legal rules and principles is clear and concise. The student's work demonstrates a strong understanding of the legal principles involved in the case.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrates a strong ability to apply the legal rules and principles to the specific facts of the case. The student's application of the legal rules and principles is clear and concise. The student's work demonstrates a strong understanding of the legal principles involved in the case.",
+            "evidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. | A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "rawEvidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. | A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "deficiencies": "The student demonstrates a strong ability to apply the legal rules and principles to the specific facts of the case. The student's application of the legal rules and principles is clear and concise. The student's work demonstrates a strong understanding of the legal principles involved in the case.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is well-reasoned and reflects a clear understanding of the legal outcome. The student's conclusion is clear and concise. The student's work demonstrates a strong grasp of the legal principles involved in the case.",
+            "evidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and concepts relevant to the case. The student's analysis is well-structured and logically sound. The student's application of the legal principles to the specific facts is accurate and thorough. The student's conclusion is well-reasoned and reflects a clear understanding of the legal outcome. The student's work demonstrates a strong grasp of the legal principles and concepts involved in the case.",
+        "strengths": [
+          "The student demonstrates a strong understanding of the legal principles and concepts relevant to the case."
+        ],
+        "missingElements": [
+          "None"
+        ],
+        "areasForImprovement": [
+          "None"
+        ]
+      }
+    ],
+    "v3": [
+      {
+        "slot": "MODEL_A",
+        "score": 5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "Distinct ARAC paragraphs, clear paragraph breaks, and proper grammar",
+            "evidence": "Word Count: 146, Sentence Count: 6",
+            "rawEvidence": "Words: 146",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "The student's stance is CORRECT, with no errors in legal stance.",
+            "evidence": "Yes",
+            "rawEvidence": "Yes",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly applied the governing doctrines (Article 1789 of the Civil Code) and omitted no relevant statutory elements.",
+            "evidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case.",
+            "rawEvidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student applied a logical syllogism to reach the correct conclusion, with no errors in factual application.",
+            "evidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. | A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "rawEvidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. | A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 1,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion logically follows from the rule and application.",
+            "evidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a thorough understanding of the governing law and applied it correctly to the scenario.",
+        "strengths": [
+          "Clear and concise writing",
+          "Thorough understanding of the governing law",
+          "Under Article 1789 of the Civil Code",
+          "An industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case."
+        ],
+        "missingElements": [
+          "None"
+        ],
+        "areasForImprovement": [
+          "None"
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 4,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission is well-structured, with clear paragraph breaks and a logical flow of argumentation.",
+            "evidence": "Word Count: 146, Sentence Count: 6",
+            "rawEvidence": "Words: 146",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is correct as per the legal assessment.",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly cited the relevant provision from the Civil Code, demonstrating an accurate understanding of the governing doctrine.",
+            "evidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case. | A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case. | A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly applied the factual scenario to the governing law, demonstrating a sound understanding of the legal principles involved.",
+            "evidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission.",
+            "rawEvidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission.",
+            "deficiencies": "Factual application assessment: The student correctly applied the factual scenario to the governing law, correctly identifying C's violation of Article 1789 and the resulting remedies available to A and B.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion logically follows from the rule and application.",
+            "evidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student demonstrated a strong understanding of the relevant legal principles and correctly applied them to the factual scenario.",
+        "strengths": [
+          "Clear understanding of the Civil Code and its application to the given scenario.",
+          "Industrial partner prohibited from engaging in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case."
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "None identified."
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.8,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.9,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission is well-structured with clear paragraphs and distinct ARAC paragraphs. The writing is clear and concise, adhering to the required format.",
+            "evidence": "Word Count: 146, Sentence Count: 6",
+            "rawEvidence": "Words: 146",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "CORRECT",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The rule evidence accurately reflects the legal principles and statutory requirements. The student correctly identifies the relevant legal doctrines and elements.",
+            "evidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case. | A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Under the Law on Partnerships, an industrial partner cannot engage in business for himself, unless the partnership expressly permits him to do so; and if he should do so, the capitalist partners may either exclude him from the firm or avail themselves of the benefits which he may have obtained in violation of this provision, with a right to damages in either case. | A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.8,
+            "rawScore": 0.8,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrates a good understanding of the application of the legal principles to the specific scenario. They correctly identify the relevant legal provisions and apply them to the facts.",
+            "evidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "rawEvidence": "Here, C as an industrial partner, may no establish another retail pharmacy for his own account since this constitutes as engagement in business for himself without the partnership's express permission. A and B may either exclude C from the partnership or appropriate the profits he earned from his unauthorized pharmacy business, with the right to damages in either case.",
+            "deficiencies": "Factual application assessment: The student correctly applies the factual elements to the legal principles. They demonstrate a clear understanding of the prohibition on industrial partners engaging in business for themselves without express permission and the consequences of such actions.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is accurate and aligns with the legal analysis. It correctly summarizes the legal outcome.",
+            "evidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "rawEvidence": "Hence, A and B's proposed election is authorized under the Civil Code.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and applies them correctly to the scenario. The student's submission is well-structured, clear, and concise. The student's analysis is thorough and accurate, demonstrating a clear grasp of the legal concepts.",
+        "strengths": [
+          "Clear understanding of the legal principles and their application to the scenario",
+          "Well-structured and organized submission",
+          "Accurate and concise writing",
+          "Law on Partnerships",
+          "Article 1789 of the Civil Code"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "Further elaboration on the specific consequences of the industrial partner's actions, such as the potential for damages or exclusion from the partnership"
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      }
+    ]
+  },
+  {
+    "pair": {
+      "studentCode": "Student-07",
+      "qCode": "TEST1-Q15"
+    },
+    "questionTitle": "Mutual Agency: Undisclosed Internal Credit Restriction",
+    "studentAnswer": "Yes. The partnership was bound by A’s credit agreement with C.\n\nUnder the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith.\n\nHere, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract.\n\nThus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+    "expert": {
+      "score": 4.71,
+      "criterionScores": [
+        {
+          "criterionName": "Form",
+          "score": 0.68,
+          "maxPoints": 0.75,
+          "reasoning": "Standard form compliance."
+        },
+        {
+          "criterionName": "Answer",
+          "score": 0.75,
+          "maxPoints": 0.75,
+          "reasoning": "Clear legal stance resolving threshold issue."
+        },
+        {
+          "criterionName": "Rule",
+          "score": 1.4,
+          "maxPoints": 1.5,
+          "reasoning": "Accurate statutory grounding and doctrine."
+        },
+        {
+          "criterionName": "Application",
+          "score": 1.4,
+          "maxPoints": 1.5,
+          "reasoning": "Consistent fact-rule application."
+        },
+        {
+          "criterionName": "Conclusion",
+          "score": 0.48,
+          "maxPoints": 0.5,
+          "reasoning": "Sound ultimate conclusion."
+        }
+      ],
+      "scoringBasis": "Official Double-Blind Attorney Assessment for TEST1-Q15. Final Score: 4.71/5.00. No specific deficiencies noted by expert evaluator.",
+      "qualitativeComments": "Full compliance across criteria."
+    },
+    "v2": [
+      {
+        "slot": "MODEL_A",
+        "score": 4.45,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.8,
+            "maxPoints": 0.75,
+            "reasoning": "The student's document organization was clear and concise, making it easy to follow their reasoning.",
+            "evidence": "Word Count: 125, Sentence Count: 7",
+            "rawEvidence": "Words: 125",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.7,
+            "rawScore": 0.7,
+            "maxPoints": 0.75,
+            "reasoning": "The student's direct legal stance was clear, but could have been more concise.",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "Minor omissions in explanation",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.2,
+            "rawScore": 1.2,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately articulated the governing statutory rule, including all essential legal requisites.",
+            "evidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. | Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "rawEvidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. | Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "deficiencies": "The student accurately articulated the governing statutory rule, including all essential legal requisites.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.4,
+            "rawScore": 1.4,
+            "maxPoints": 1.5,
+            "reasoning": "The student's fact-rule synthesis was strong, but could have been more concise.",
+            "evidence": "Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract. | Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business.",
+            "rawEvidence": "Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract. | Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business.",
+            "deficiencies": "Minor omissions in explanation",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.4,
+            "rawScore": 0.4,
+            "maxPoints": 0.5,
+            "reasoning": "The student's concluding resolution was somewhat ambiguous and did not clearly resolve the call of the question.",
+            "evidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "rawEvidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "deficiencies": "Self-contradictory language",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing legal doctrine and accurately articulated the statutory rule. However, the student's application of the rule to the scenario facts was not as strong, and the conclusion was somewhat ambiguous.",
+        "strengths": [
+          "The student demonstrated a strong understanding of the governing legal doctrine.",
+          "The student's document organization was clear and concise."
+        ],
+        "missingElements": [
+          "The student omitted some essential statutory elements in their application."
+        ],
+        "areasForImprovement": [
+          "The student's application of the rule to the scenario facts could be more concise.",
+          "The student's concluding resolution could be clearer and more definitive."
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission was well-organized, with a clear introduction, body, and conclusion. The student used appropriate headings and subheadings to guide the reader through the analysis.",
+            "evidence": "Word Count: 125, Sentence Count: 7",
+            "rawEvidence": "Words: 125",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer was accurate and well-articulated. The student clearly stated the legal rule and explained its application to the scenario.",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately stated the governing legal rule and explained its statutory doctrine and requisites. The student also provided a correct citation to the Civil Code article.",
+            "evidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "rawEvidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student's reasoning demonstrated a clear understanding of how the governing rule applied to the scenario. The student provided a concise, direct syllogistic application of the rule to the material facts.",
+            "evidence": "Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract.",
+            "rawEvidence": "Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion was a clear, definitive legal outcome resolving the ultimate call of the question. The conclusion was well-supported by the analysis presented in the previous sections.",
+            "evidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "rawEvidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini 3.8B (phi4-mini:3.8b)] The student's submission demonstrated excellent organization, accurate legal analysis, and a clear conclusion. The student correctly identified and explained the governing legal rules, statutory provisions, Civil Code articles, or legal requisites in RULE EVIDENCE. The student also provided a well-written reasoning connecting the facts to the statutory elements in APPLICATION EVIDENCE. The conclusion was a clear, definitive legal outcome resolving the ultimate call of the question in CONCLUSION EVIDENCE.",
+        "strengths": [
+          "Excellent organization",
+          "Accurate legal analysis",
+          "Clear conclusion",
+          "Well-articulated answer",
+          "Direct syllogistic application of the rule to the material facts"
+        ],
+        "missingElements": [],
+        "areasForImprovement": []
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is well-organized and presented in a clear and concise manner. The structure of the document is logical and easy to follow.",
+            "evidence": "Word Count: 125, Sentence Count: 7",
+            "rawEvidence": "Words: 125",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is clear and concise, and the legal arguments are well-supported. The student's answer demonstrates a strong understanding of the legal principles involved in the case.",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student accurately identifies and explains the relevant legal rules and principles. The student's analysis of the rules is thorough and well-reasoned.",
+            "evidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "rawEvidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "deficiencies": "The student accurately identifies and explains the relevant legal rules and principles. The student's analysis of the rules is thorough and well-reasoned.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrates a strong understanding of the application of the legal rules to the specific facts of the case. The student's analysis is clear and concise, and the legal reasoning is sound.",
+            "evidence": "Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract. | Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business.",
+            "rawEvidence": "Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract. | Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business.",
+            "deficiencies": "The student demonstrates a strong understanding of the application of the legal rules to the specific facts of the case. The student's analysis is clear and concise, and the legal reasoning is sound.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is well-reasoned and provides a clear legal resolution. The conclusion is logical and consistent with the student's analysis.",
+            "evidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "rawEvidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and concepts involved in the case. The student's analysis is well-structured and logically sound, with clear connections between facts and legal rules. The student's application of the law to the specific facts is accurate and thorough. The conclusion is well-reasoned and provides a clear legal resolution. The student's work demonstrates a high level of legal competence and analytical skills.",
+        "strengths": [
+          "The student demonstrates a strong understanding of the legal principles and concepts involved in the case."
+        ],
+        "missingElements": [
+          "None"
+        ],
+        "areasForImprovement": [
+          "None"
+        ]
+      }
+    ],
+    "v3": [
+      {
+        "slot": "MODEL_A",
+        "score": 5,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.9,
+            "maxPoints": 0.75,
+            "reasoning": "Distinct ARAC paragraphs, clear paragraph breaks, and proper grammar",
+            "evidence": "Word Count: 125, Sentence Count: 7",
+            "rawEvidence": "Words: 125",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.9,
+            "maxPoints": 0.75,
+            "reasoning": "The student’s stance is CORRECT, with a clear and concise answer that directly addresses the legal issue.",
+            "evidence": "Yes",
+            "rawEvidence": "Yes",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student has presented a complete and accurate statement of the governing law (Article 1818) and its application to the facts.",
+            "evidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. | Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "rawEvidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. | Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1.5,
+            "rawScore": 1.5,
+            "maxPoints": 1.5,
+            "reasoning": "The student has applied the rule to the facts in a logical and sound manner, connecting decisive facts to statutory elements.",
+            "evidence": "Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract. | Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business.",
+            "rawEvidence": "Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract. | Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The student’s conclusion logically follows from the rule and application, with a clear and concise resolution to the legal issue.",
+            "evidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "rawEvidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student has presented a strong and well-supported answer that demonstrates a clear understanding of the governing law and its application to the facts.",
+        "strengths": [
+          "Clear and concise answer",
+          "Strong factual syllogism",
+          "Every partner is an agent of the partnership",
+          "An act of a partner for carrying on in the usual way the business of the partnership binds the firm"
+        ],
+        "missingElements": [
+          "Uncommunicated internal limitations",
+          "Uncommunicated internal limitations cannot prejudice third parties acting in good faith"
+        ],
+        "areasForImprovement": [
+          "Further elaboration on the application of the rule",
+          "More detailed analysis of the factual syllogism"
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_B",
+        "score": 4,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "The student's submission is well-structured with clear paragraph breaks and follows the ARAC structure. The grammar is correct.",
+            "evidence": "Word Count: 125, Sentence Count: 7",
+            "rawEvidence": "Words: 125",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 1,
+            "maxPoints": 0.75,
+            "reasoning": "The student's answer is correct as per the legal assessment.",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The rule is complete and accurately reflects the governing doctrines as per the Civil Code.",
+            "evidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "rawEvidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student applied the factual circumstances correctly to the governing doctrines, demonstrating a logical syllogism.",
+            "evidence": "Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract.",
+            "rawEvidence": "Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract.",
+            "deficiencies": "Factual application assessment: The student correctly identified that purchasing office supplies for resale fell within the regular and ordinary course of the partnership’s business and that C had no knowledge of the internal spending limit, thus A possessed apparent authority to bind the partnership to the credit contract.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.5,
+            "maxPoints": 0.5,
+            "reasoning": "The conclusion drawn by the student is sound and logically follows from the rule and application.",
+            "evidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "rawEvidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's submission is well-structured, with a correct legal stance, complete and accurate rule, and a logical application leading to a sound conclusion.",
+        "strengths": [
+          "Correct application of legal principles",
+          "Logical reasoning in factual application",
+          "Clear and structured argumentation",
+          "Every partner is an agent of the partnership",
+          "An act of a partner that apparently carries on the partnership business in the usual way binds the partnership unless the partner had no authority to act and the person dealing with the partner knew that the partner lacked authority"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      },
+      {
+        "slot": "MODEL_C",
+        "score": 3.8,
+        "criterionScores": [
+          {
+            "criterionName": "Form",
+            "score": 0.75,
+            "rawScore": 0.9,
+            "maxPoints": 0.75,
+            "reasoning": "The student's essay is well-structured with clear paragraphs and a logical flow of argument. The use of ARAC format is appropriate and easy to follow.",
+            "evidence": "Word Count: 125, Sentence Count: 7",
+            "rawEvidence": "Words: 125",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Answer",
+            "score": 0.75,
+            "rawScore": 0.75,
+            "maxPoints": 0.75,
+            "reasoning": "CORRECT",
+            "evidence": "Yes.",
+            "rawEvidence": "Yes.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Rule",
+            "score": 1,
+            "rawScore": 1,
+            "maxPoints": 1.5,
+            "reasoning": "The student correctly identifies the relevant legal doctrines and elements.",
+            "evidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "rawEvidence": "Under the Civil Code of the Philippines, an act of a partner for carrying on in the usual way the business of the partnership binds the firm, unless the partner has no authority to act and the third person has knowledge of the restriction. Uncommunicated internal limitations cannot prejudice third parties acting in good faith. | The partnership was bound by A’s credit agreement with C.",
+            "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Application",
+            "score": 0.8,
+            "rawScore": 0.8,
+            "maxPoints": 1.5,
+            "reasoning": "The student demonstrates a good understanding of the factual application of the legal principle.",
+            "evidence": "Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract. | Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business.",
+            "rawEvidence": "Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business. Because C had no knowledge of the secret internal spending limit, A possessed apparent authority to bind the partnership to the credit contract. | Here, Purchasing office supplies for resale fell directly within the regular and ordinary course of the partnership’s business.",
+            "deficiencies": "Factual application assessment: The student correctly applies the factual elements to the legal principle. The student correctly identifies that A's act of entering into the credit agreement in the partnership's name for the usual business of purchasing office supplies falls within the usual course of business, and C had no knowledge of the internal limitation on credit purchases.",
+            "isGroundingValid": true
+          },
+          {
+            "criterionName": "Conclusion",
+            "score": 0.5,
+            "rawScore": 0.75,
+            "maxPoints": 0.5,
+            "reasoning": "The student's conclusion is logically sound and aligns with the legal principle and factual application.",
+            "evidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "rawEvidence": "Thus, the partnership is bound by the agreement, and B’s defense of internal limitation is invalid against C.",
+            "deficiencies": "None",
+            "isGroundingValid": true
+          }
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principle and its application to the factual scenario. The student's essay is well-structured, clear, and concise. The student's analysis is accurate and logical.",
+        "strengths": [
+          "The student demonstrates a strong understanding of the legal principle and its application to the factual scenario.",
+          "Article 1818 of the Civil Code"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "The student could further elaborate on the reasoning behind their conclusion, particularly in relation to the specific legal principle and its application to the facts of the case."
+        ],
+        "reviewFlags": [
+          "LIVE_LOCAL_MODEL"
+        ]
+      }
+    ]
+  }
+]

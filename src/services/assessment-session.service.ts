@@ -25,6 +25,12 @@ export class AssessmentSessionService {
       where: {
         studentId,
         status: 'IN_PROGRESS',
+        datasetType: { not: 'PRELIMINARY_CALIBRATION' },
+        answerSource: { not: 'ATTORNEY_REFERENCE' },
+        testSet: { not: 'TEST_0' },
+        testNumber: { gt: 0 },
+        researchVersion: { not: 'V0' },
+        id: { not: '04dfe4e4-0dc9-42f1-b97b-b412378ae243' },
       },
       include: {
         drafts: true,
@@ -33,6 +39,7 @@ export class AssessmentSessionService {
     });
 
     const inProgress = inProgressSessions.find((sess) => {
+      if (sess.testSet === currentActiveTestSet) return true;
       const qSnap: any[] = safeParseJson(sess.questionsSnapshot, []);
       const sessTestSet = qSnap[0]?.testSet ||
         (qSnap[0]?.code?.startsWith('TEST2') ? 'TEST_2' :
@@ -63,18 +70,7 @@ export class AssessmentSessionService {
         });
 
         if (freshQuestions.length > 0) {
-          const freshSnapshot = freshQuestions.map((q) => ({
-            id: q.id,
-            code: q.code,
-            title: q.title,
-            scenario: q.scenario,
-            modelAnswer: q.modelAnswer,
-            testSet: q.testSet || currentActiveTestSet,
-            statutoryElements: safeParseJson(q.statutoryElements, []),
-            relevantProvisions: safeParseJson(q.relevantProvisions, []),
-            conceptVariations: safeParseJson(q.conceptVariations, []),
-            orderIndex: q.orderIndex,
-          }));
+          const freshSnapshot = freshQuestions.map((q) => formatQuestionSnapshot(q, currentActiveTestSet));
 
           await prisma.assessmentSession.update({
             where: { id: inProgress.id },
@@ -92,6 +88,12 @@ export class AssessmentSessionService {
       where: {
         studentId,
         status: 'SUBMITTED',
+        datasetType: { not: 'PRELIMINARY_CALIBRATION' },
+        answerSource: { not: 'ATTORNEY_REFERENCE' },
+        testSet: { not: 'TEST_0' },
+        testNumber: { gt: 0 },
+        researchVersion: { not: 'V0' },
+        id: { not: '04dfe4e4-0dc9-42f1-b97b-b412378ae243' },
       },
       orderBy: { submittedAt: 'desc' },
       include: {
@@ -100,6 +102,7 @@ export class AssessmentSessionService {
     });
 
     const submittedForActiveSet = submittedSessions.find((sess) => {
+      if (sess.testSet === currentActiveTestSet) return true;
       const qSnap: any[] = safeParseJson(sess.questionsSnapshot, []);
       const sessTestSet = qSnap[0]?.testSet ||
         (qSnap[0]?.code?.startsWith('TEST2') ? 'TEST_2' :
@@ -176,18 +179,7 @@ export class AssessmentSessionService {
         });
 
         if (freshQuestions.length > 0) {
-          const freshSnapshot = freshQuestions.map((q) => ({
-            id: q.id,
-            code: q.code,
-            title: q.title,
-            scenario: q.scenario,
-            modelAnswer: q.modelAnswer,
-            testSet: q.testSet || targetTestSet,
-            statutoryElements: safeParseJson(q.statutoryElements, []),
-            relevantProvisions: safeParseJson(q.relevantProvisions, []),
-            conceptVariations: safeParseJson(q.conceptVariations, []),
-            orderIndex: q.orderIndex,
-          }));
+          const freshSnapshot = freshQuestions.map((q) => formatQuestionSnapshot(q, targetTestSet));
 
           await prisma.assessmentSession.update({
             where: { id: existingInProgress.id },
@@ -248,25 +240,32 @@ export class AssessmentSessionService {
       throw new Error('No active Commercial Law questions available for assessment.');
     }
 
-    const fullQuestionsSnapshot = activeQuestions.map((q) => ({
-      id: q.id,
-      code: q.code,
-      title: q.title,
-      scenario: q.scenario,
-      modelAnswer: q.modelAnswer,
-      testSet: q.testSet || targetTestSet,
-      statutoryElements: safeParseJson(q.statutoryElements, []),
-      relevantProvisions: safeParseJson(q.relevantProvisions, []),
-      conceptVariations: safeParseJson(q.conceptVariations, []),
-      orderIndex: q.orderIndex,
-    }));
+    const fullQuestionsSnapshot = activeQuestions.map((q) => formatQuestionSnapshot(q, targetTestSet));
 
+    const studentUser = await prisma.user.findUnique({ where: { id: studentId } });
+    const isOfficialConfigured =
+      !isDemo &&
+      Boolean(studentUser && studentUser.role === 'STUDENT' && !studentUser.isDemo) &&
+      ['TEST_1', 'TEST_2', 'TEST_3'].includes(targetTestSet) &&
+      (systemSettings.testSetStatuses as Record<string, string>)?.[targetTestSet] === 'ACTIVE' &&
+      studentId !== '9126578c-0d0e-478d-a1ce-c2efcf02481c';
+
+    const testNum = targetTestSet === 'TEST_1' ? 1 : targetTestSet === 'TEST_2' ? 2 : targetTestSet === 'TEST_3' ? 3 : 1;
     const session = await prisma.assessmentSession.create({
       data: {
         studentId,
         status: 'IN_PROGRESS',
         questionsSnapshot: JSON.stringify(fullQuestionsSnapshot),
         isDemo,
+        testNumber: testNum,
+        testSet: targetTestSet,
+        researchVersion: 'V1',
+        datasetType: isDemo
+          ? 'DEMO_TESTING'
+          : (isOfficialConfigured ? 'OFFICIAL_STUDENT_EVALUATION' : 'PRELIMINARY_TESTING'),
+        answerSource: isDemo
+          ? 'DEMO_STUDENT'
+          : (isOfficialConfigured ? 'STUDENT_SUBMISSION' : 'TESTING_PARTICIPANT'),
       },
       include: {
         drafts: true,
@@ -287,10 +286,19 @@ export class AssessmentSessionService {
 
   /**
    * Retrieves all assessment sessions for a student.
+   * Strictly excludes preliminary calibration sessions from student-facing history.
    */
   static async getStudentSessionHistory(studentId: string) {
     const sessions = await prisma.assessmentSession.findMany({
-      where: { studentId },
+      where: {
+        studentId,
+        datasetType: { not: 'PRELIMINARY_CALIBRATION' },
+        answerSource: { not: 'ATTORNEY_REFERENCE' },
+        testSet: { not: 'TEST_0' },
+        testNumber: { gt: 0 },
+        researchVersion: { not: 'V0' },
+        id: { not: '04dfe4e4-0dc9-42f1-b97b-b412378ae243' },
+      },
       orderBy: { createdAt: 'desc' },
       include: { drafts: true },
     });
@@ -321,6 +329,17 @@ export class AssessmentSessionService {
       throw new Error('Unauthorized: Session does not belong to the requesting student');
     }
 
+    if (
+      session.datasetType === 'PRELIMINARY_CALIBRATION' ||
+      session.answerSource === 'ATTORNEY_REFERENCE' ||
+      session.testSet === 'TEST_0' ||
+      session.testNumber === 0 ||
+      session.researchVersion === 'V0' ||
+      session.id === '04dfe4e4-0dc9-42f1-b97b-b412378ae243'
+    ) {
+      throw new Error('This preliminary calibration session is not an active student assessment.');
+    }
+
     const draftsMap: Record<string, string> = {};
     let hasNonEmptyAnswers = false;
     for (const d of session.drafts) {
@@ -347,18 +366,7 @@ export class AssessmentSessionService {
       });
 
       if (freshQuestions.length > 0) {
-        const freshSnapshot = freshQuestions.map((q) => ({
-          id: q.id,
-          code: q.code,
-          title: q.title,
-          scenario: q.scenario,
-          modelAnswer: q.modelAnswer,
-          testSet: q.testSet || sessionTestSet,
-          statutoryElements: safeParseJson(q.statutoryElements, []),
-          relevantProvisions: safeParseJson(q.relevantProvisions, []),
-          conceptVariations: safeParseJson(q.conceptVariations, []),
-          orderIndex: q.orderIndex,
-        }));
+        const freshSnapshot = freshQuestions.map((q) => formatQuestionSnapshot(q, sessionTestSet));
 
         await prisma.assessmentSession.update({
           where: { id: session.id },
@@ -475,7 +483,12 @@ export class AssessmentSessionService {
     }
 
     if (session.status === 'SUBMITTED') {
-      throw new Error('Assessment session has already been submitted.');
+      return {
+        success: true,
+        message: 'Assessment session has already been submitted.',
+        sessionId: session.id,
+        submittedAt: session.submittedAt,
+      };
     }
 
     // Parse full questions snapshot to verify all questions have non-empty answers
@@ -496,12 +509,27 @@ export class AssessmentSessionService {
       );
     }
 
+    const systemSettings = await ModelConfigService.getSystemSettings();
+    const studentUser = await prisma.user.findUnique({ where: { id: studentId } });
+    const targetSet = session.testSet || 'TEST_1';
+    const isOfficialConfigured =
+      !session.isDemo &&
+      Boolean(studentUser && studentUser.role === 'STUDENT' && !studentUser.isDemo) &&
+      ['TEST_1', 'TEST_2', 'TEST_3'].includes(targetSet) &&
+      (systemSettings.testSetStatuses as Record<string, string>)?.[targetSet] === 'ACTIVE' &&
+      studentId !== '9126578c-0d0e-478d-a1ce-c2efcf02481c' &&
+      sessionId !== '04dfe4e4-0dc9-42f1-b97b-b412378ae243';
+
     // Lock session as SUBMITTED
     const updatedSession = await prisma.assessmentSession.update({
       where: { id: sessionId },
       data: {
         status: 'SUBMITTED',
         submittedAt: new Date(),
+        ...(isOfficialConfigured && {
+          datasetType: 'OFFICIAL_STUDENT_EVALUATION',
+          answerSource: 'STUDENT_SUBMISSION',
+        }),
       },
       include: { drafts: true },
     });
@@ -515,12 +543,15 @@ export class AssessmentSessionService {
       isDemo: session.isDemo,
     });
 
-    // Trigger AI evaluation pipeline using the session snapshot directly
-    await EvaluationService.evaluateSessionSubmissions(updatedSession);
+    // Trigger AI evaluation pipeline asynchronously without blocking the HTTP request
+    // This prevents browser / proxy timeouts (Unexpected end of JSON input) during long Ollama batch evaluations
+    EvaluationService.evaluateSessionSubmissions(updatedSession).catch((err) => {
+      console.error(`[BACKGROUND EVALUATION FAILED] Session ${sessionId}:`, err);
+    });
 
     return {
       success: true,
-      message: 'Assessment session submitted successfully. AI evaluation complete.',
+      message: 'Assessment session submitted successfully. AI evaluation in progress.',
       sessionId: updatedSession.id,
       submittedAt: updatedSession.submittedAt,
     };
@@ -766,6 +797,11 @@ export class AssessmentSessionService {
         status: 'IN_PROGRESS',
         questionsSnapshot: sourceSession.questionsSnapshot,
         isDemo: true, // Strictly marked as demonstration
+        testNumber: sourceSession.testNumber || 1,
+        testSet: sourceSession.testSet || 'TEST_1',
+        researchVersion: 'V2',
+        datasetType: 'DEMO_TESTING',
+        answerSource: 'DEMO_STUDENT',
       },
     });
 
@@ -1008,4 +1044,25 @@ function safeParseJson(str: any, fallback: any): any {
   } catch {
     return fallback;
   }
+}
+
+function formatQuestionSnapshot(q: any, defaultTestSet?: string | null) {
+  return {
+    id: q.id,
+    code: q.code,
+    title: q.title,
+    scenario: q.scenario,
+    modelAnswer: q.modelAnswer,
+    answerComponent: q.answerComponent || '',
+    ruleComponent: q.ruleComponent || '',
+    applicationComponent: q.applicationComponent || '',
+    conclusionComponent: q.conclusionComponent || '',
+    testSet: q.testSet || defaultTestSet,
+    statutoryElements: safeParseJson(q.statutoryElements, []),
+    relevantProvisions: safeParseJson(q.relevantProvisions, []),
+    legalSources: safeParseJson(q.legalSources, []),
+    caseCitations: safeParseJson(q.caseCitations, []),
+    conceptVariations: safeParseJson(q.conceptVariations, []),
+    orderIndex: q.orderIndex,
+  };
 }

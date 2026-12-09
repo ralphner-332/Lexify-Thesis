@@ -300,6 +300,10 @@ export const RegisterPage: React.FC = () => {
               )}
             </div>
 
+            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-500 leading-relaxed">
+              By creating an account, you acknowledge that submitted written answers and evaluation results will be securely processed for authorized academic research.
+            </div>
+
             <div className="pt-2">
               <button
                 type="submit"

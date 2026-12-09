@@ -7,6 +7,7 @@ export const ModelConfigConsole: React.FC = () => {
   const [models, setModels] = useState<ModelConfigSetting[]>([]);
   const [settings, setSettings] = useState<SystemSettings>({
     studentDisplayModel: 'MODEL_A',
+    studentDisplayIteration: 'V3',
     accuracyLevel: 'STANDARD',
   });
   const [loading, setLoading] = useState(true);
@@ -54,17 +55,11 @@ export const ModelConfigConsole: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto py-2">
       {/* Header */}
-      <div className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div>
-          <div className="text-xs text-slate-500 font-medium mb-1">
-            Three-Model Research Environment
-          </div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">
             Model & Assessment Configuration
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Configure student-facing evaluation display, legal accuracy calibration, and inspect research model slots.
-          </p>
         </div>
       </div>
 
@@ -81,17 +76,14 @@ export const ModelConfigConsole: React.FC = () => {
         </div>
       )}
 
-      {/* Section 1: Global Evaluation & Student Display Settings */}
-      <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+      {/* Section 1: Student Display Model Selection */}
+      <div className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-5 shadow-xs">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
               <Settings className="w-4 h-4 text-slate-600" />
               <span>Assessment & Display Controls</span>
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Control the active student-facing score source and legal grading accuracy calibration.
-            </p>
           </div>
 
           <button
@@ -104,89 +96,83 @@ export const ModelConfigConsole: React.FC = () => {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Student Display Model Selector */}
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
-            <div>
-              <label className="text-xs font-bold text-slate-800 block">
-                Student Display Model
-              </label>
-              <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                Select which LLM evaluation is displayed to students. All three models remain stored for research comparison.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 pt-1">
-              {(['MODEL_A', 'MODEL_B', 'MODEL_C'] as const).map((slot) => {
-                const modelInfo = models.find((m) => m.modelSlot === slot);
-                const isSelected = settings.studentDisplayModel === slot;
-
-                return (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => setSettings((prev) => ({ ...prev, studentDisplayModel: slot }))}
-                    className={`p-3 rounded-md text-left transition border ${
-                      isSelected
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                        : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    <div className="font-bold text-xs">{slot}</div>
-                    <div className={`text-[10px] truncate mt-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
-                      {modelInfo?.researchName || (slot === 'MODEL_A' ? 'Llama 3.2 3B' : slot === 'MODEL_B' ? 'Phi-4-mini' : 'Gemma 2 2B')}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-            <p className="text-[10px] text-slate-400">
-              Students see their results labeled purely as "Lexify Assessment" without model identity exposure.
+        {/* Student Display Model Selector */}
+        <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
+          <div>
+            <label className="text-xs font-bold text-slate-800 block">
+              Student Display Model
+            </label>
+            <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+              Select which LLM evaluation is displayed to students. All three models remain stored for research comparison.
             </p>
           </div>
 
-          {/* Accuracy Level Calibration */}
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
-            <div>
-              <label className="text-xs font-bold text-slate-800 block">
-                Legal Evaluation Accuracy Level
-              </label>
-              <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                Controls semantic tolerance and required statutory precision against the approved Model Answer.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 max-w-2xl">
+            {(['MODEL_A', 'MODEL_B', 'MODEL_C'] as const).map((slot) => {
+              const modelInfo = models.find((m) => m.modelSlot === slot);
+              const isSelected = settings.studentDisplayModel === slot;
 
-            <div className="grid grid-cols-3 gap-2 pt-1">
-              {[
-                { level: 'STRICT', label: 'Strict', desc: 'High Precision' },
-                { level: 'STANDARD', label: 'Standard', desc: 'Balanced' },
-                { level: 'LENIENT', label: 'Lenient', desc: 'Substantive Core' },
-              ].map(({ level, label, desc }) => {
-                const isSelected = settings.accuracyLevel === level;
+              return (
+                <button
+                  key={slot}
+                  type="button"
+                  onClick={() => setSettings((prev) => ({ ...prev, studentDisplayModel: slot }))}
+                  className={`p-3 rounded-md text-left transition border ${
+                    isSelected
+                      ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                      : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  <div className="font-bold text-xs">{slot}</div>
+                  <div className={`text-[10px] truncate mt-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
+                    {modelInfo?.researchName || (slot === 'MODEL_A' ? 'Llama 3.2 3B' : slot === 'MODEL_B' ? 'Phi-4-mini' : 'Gemma 2 2B')}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[10px] text-slate-400">
+            Students see their results labeled purely as "Lexify Assessment" without model identity exposure.
+          </p>
+        </div>
 
-                return (
-                  <button
-                    key={level}
-                    type="button"
-                    onClick={() => setSettings((prev) => ({ ...prev, accuracyLevel: level as any }))}
-                    className={`p-3 rounded-md text-left transition border ${
-                      isSelected
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                        : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    <div className="font-bold text-xs">{label}</div>
-                    <div className={`text-[10px] truncate mt-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
-                      {desc}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-            <p className="text-[10px] text-slate-400">
-              Maintains full compatibility with ARAC analysis, lexical, semantic metrics, and legal syllogisms.
+        {/* Student Display Research Iteration Selector */}
+        <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
+          <div>
+            <label className="text-xs font-bold text-slate-800 block">
+              Student Display Research Iteration
+            </label>
+            <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+              Select which official research iteration evaluation is displayed to students. Defaults to V3 (Official Final Refined).
             </p>
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 max-w-2xl">
+            {(['V3', 'V2', 'V1'] as const).map((iter) => {
+              const isSelected = (settings.studentDisplayIteration || 'V3') === iter;
+
+              return (
+                <button
+                  key={iter}
+                  type="button"
+                  onClick={() => setSettings((prev) => ({ ...prev, studentDisplayIteration: iter }))}
+                  className={`p-3 rounded-md text-left transition border ${
+                    isSelected
+                      ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                      : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  <div className="font-bold text-xs">Iteration {iter}</div>
+                  <div className={`text-[10px] truncate mt-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
+                    {iter === 'V3' ? 'Official Final (Refined)' : iter === 'V2' ? 'Official V2' : 'Baseline V1'}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[10px] text-slate-400">
+            Controls the research iteration dataset surfaced in the Student Portal.
+          </p>
         </div>
       </div>
 

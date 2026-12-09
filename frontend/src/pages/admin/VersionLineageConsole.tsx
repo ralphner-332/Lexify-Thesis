@@ -28,7 +28,7 @@ export const VersionLineageConsole: React.FC = () => {
   const [newVersionTag, setNewVersionTag] = useState<string>('V2');
   const [branchLabel, setBranchLabel] = useState<string>('Agent Version 2 — First Empirical Refinement');
   const [branchDescription, setBranchDescription] = useState<string>(
-    'Refined evaluation patterns based on double-blind expert feedback for Criminal Law I justification elements.'
+    'Refined evaluation patterns based on double-blind expert feedback for Philippine Partnership Law elements.'
   );
   const [modifiedInstructions, setModifiedInstructions] = useState<string>('');
   const [changelogComponent, setChangelogComponent] = useState<string>('EVALUATION_PATTERNS');
@@ -155,7 +155,7 @@ export const VersionLineageConsole: React.FC = () => {
             Agent Version Lineage & Progression Console
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Empirical evolutionary progression of the Criminal Law I AI Agent across iterative evaluation cycles.
+            Empirical evolutionary progression of the Philippine Partnership Law AI Agent across iterative evaluation cycles.
           </p>
         </div>
 

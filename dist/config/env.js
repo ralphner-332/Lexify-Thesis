@@ -10,7 +10,7 @@ dotenv_1.default.config();
 const envSchema = zod_1.z.object({
     PORT: zod_1.z.string().default('5000').transform((val) => parseInt(val, 10)),
     NODE_ENV: zod_1.z.enum(['development', 'test', 'production']).default('development'),
-    JWT_SECRET: zod_1.z.string().default('yawa_research_secret_key_development_only_min_32_characters'),
+    JWT_SECRET: zod_1.z.string().default('lexify_research_secret_key_development_only_min_32_characters'),
     DATABASE_URL: zod_1.z.string().default('file:./dev.db'),
     ALLOW_QUICK_LOGIN: zod_1.z
         .string()

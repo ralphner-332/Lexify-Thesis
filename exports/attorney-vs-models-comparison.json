@@ -1,0 +1,2516 @@
+{
+  "summary": {
+    "metadata": {
+      "generatedAt": "2026-10-20T20:54:16.085Z",
+      "sampleCount": 45,
+      "isReferenceBaseline": true,
+      "source": "Reference Expert Legal Baseline"
+    },
+    "models": {
+      "MODEL_A": {
+        "modelName": "Meta Llama 3.2 3B",
+        "totalSamples": 45,
+        "overallMAE": 10.56,
+        "overallRMSE": 13.38,
+        "pearsonCorrelation": 0.9072,
+        "agreementRates": {
+          "within5Pct": 31.1,
+          "within10Pct": 53.3,
+          "divergentOver20Pct": 15.6
+        },
+        "categoryMAE": {
+          "CORRECT": 10.27,
+          "PARTIALLY_CORRECT": 16.6,
+          "INCORRECT": 4.8
+        },
+        "criterionMAE": {
+          "formMAE": 0.76,
+          "answerMAE": 1.67,
+          "ruleMAE": 6.91,
+          "applicationMAE": 6.47,
+          "conclusionMAE": 1.64
+        }
+      },
+      "MODEL_B": {
+        "modelName": "Microsoft Phi-4-mini 3.8B",
+        "totalSamples": 45,
+        "overallMAE": 7.49,
+        "overallRMSE": 11.03,
+        "pearsonCorrelation": 0.9286,
+        "agreementRates": {
+          "within5Pct": 66.7,
+          "within10Pct": 77.8,
+          "divergentOver20Pct": 20
+        },
+        "categoryMAE": {
+          "CORRECT": 4.2,
+          "PARTIALLY_CORRECT": 13.2,
+          "INCORRECT": 5.07
+        },
+        "criterionMAE": {
+          "formMAE": 0.78,
+          "answerMAE": 1,
+          "ruleMAE": 6.69,
+          "applicationMAE": 6.84,
+          "conclusionMAE": 0.98
+        }
+      },
+      "MODEL_C": {
+        "modelName": "Google Gemma 2 2B",
+        "totalSamples": 45,
+        "overallMAE": 14.09,
+        "overallRMSE": 16.88,
+        "pearsonCorrelation": 0.8528,
+        "agreementRates": {
+          "within5Pct": 28.9,
+          "within10Pct": 37.8,
+          "divergentOver20Pct": 26.7
+        },
+        "categoryMAE": {
+          "CORRECT": 19.53,
+          "PARTIALLY_CORRECT": 17.6,
+          "INCORRECT": 5.13
+        },
+        "criterionMAE": {
+          "formMAE": 1.33,
+          "answerMAE": 1,
+          "ruleMAE": 6.84,
+          "applicationMAE": 8.67,
+          "conclusionMAE": 1.18
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "blindId": "TEST1-Q01-BLIND-A",
+      "blindLabel": "TEST1-Q01 — Sample Alpha",
+      "questionCode": "TEST1-Q01",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 57,
+          "grade5": 2.85,
+          "delta": 0,
+          "absDelta": 0,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 60,
+          "grade5": 3,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": 16,
+          "absDelta": 16,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q01-BLIND-B",
+      "blindLabel": "TEST1-Q01 — Sample Beta",
+      "questionCode": "TEST1-Q01",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 77,
+          "grade5": 3.85,
+          "delta": -11,
+          "absDelta": 11,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 65,
+          "grade5": 3.25,
+          "delta": -23,
+          "absDelta": 23,
+          "form": 10,
+          "answer": 12,
+          "rule": 20,
+          "application": 15,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q01-BLIND-C",
+      "blindLabel": "TEST1-Q01 — Sample Gamma",
+      "questionCode": "TEST1-Q01",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 27,
+          "grade5": 1.35,
+          "delta": 8,
+          "absDelta": 8,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 27,
+          "grade5": 1.35,
+          "delta": 8,
+          "absDelta": 8,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 25,
+          "grade5": 1.25,
+          "delta": 6,
+          "absDelta": 6,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q02-BLIND-A",
+      "blindLabel": "TEST1-Q02 — Sample Alpha",
+      "questionCode": "TEST1-Q02",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 15,
+          "grade5": 0.75,
+          "delta": -4,
+          "absDelta": 4,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q02-BLIND-B",
+      "blindLabel": "TEST1-Q02 — Sample Beta",
+      "questionCode": "TEST1-Q02",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 32,
+          "grade5": 1.6,
+          "delta": -25,
+          "absDelta": 25,
+          "form": 12,
+          "answer": 0,
+          "rule": 0,
+          "application": 20,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 36,
+          "grade5": 1.8,
+          "delta": -21,
+          "absDelta": 21,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 30,
+          "grade5": 1.5,
+          "delta": -27,
+          "absDelta": 27,
+          "form": 10,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q02-BLIND-C",
+      "blindLabel": "TEST1-Q02 — Sample Gamma",
+      "questionCode": "TEST1-Q02",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 82,
+          "grade5": 4.1,
+          "delta": -6,
+          "absDelta": 6,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 25,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q03-BLIND-A",
+      "blindLabel": "TEST1-Q03 — Sample Alpha",
+      "questionCode": "TEST1-Q03",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 77,
+          "grade5": 3.85,
+          "delta": -11,
+          "absDelta": 11,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 87,
+          "grade5": 4.35,
+          "delta": -1,
+          "absDelta": 1,
+          "form": 12,
+          "answer": 15,
+          "rule": 27,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q03-BLIND-B",
+      "blindLabel": "TEST1-Q03 — Sample Beta",
+      "questionCode": "TEST1-Q03",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 15,
+          "grade5": 0.75,
+          "delta": -4,
+          "absDelta": 4,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q03-BLIND-C",
+      "blindLabel": "TEST1-Q03 — Sample Gamma",
+      "questionCode": "TEST1-Q03",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 80,
+          "grade5": 4,
+          "delta": 23,
+          "absDelta": 23,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 28,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 36,
+          "grade5": 1.8,
+          "delta": -21,
+          "absDelta": 21,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 55,
+          "grade5": 2.75,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q04-BLIND-A",
+      "blindLabel": "TEST1-Q04 — Sample Alpha",
+      "questionCode": "TEST1-Q04",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 77,
+          "grade5": 3.85,
+          "delta": 20,
+          "absDelta": 20,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 60,
+          "grade5": 3,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": 16,
+          "absDelta": 16,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q04-BLIND-B",
+      "blindLabel": "TEST1-Q04 — Sample Beta",
+      "questionCode": "TEST1-Q04",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 22,
+          "grade5": 1.1,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 0,
+          "rule": 0,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 22,
+          "grade5": 1.1,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 0,
+          "rule": 0,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 20,
+          "grade5": 1,
+          "delta": 1,
+          "absDelta": 1,
+          "form": 10,
+          "answer": 0,
+          "rule": 0,
+          "application": 10,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q04-BLIND-C",
+      "blindLabel": "TEST1-Q04 — Sample Gamma",
+      "questionCode": "TEST1-Q04",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 75,
+          "grade5": 3.75,
+          "delta": -13,
+          "absDelta": 13,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q05-BLIND-A",
+      "blindLabel": "TEST1-Q05 — Sample Alpha",
+      "questionCode": "TEST1-Q05",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 75,
+          "grade5": 3.75,
+          "delta": -13,
+          "absDelta": 13,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 55,
+          "grade5": 2.75,
+          "delta": -33,
+          "absDelta": 33,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q05-BLIND-B",
+      "blindLabel": "TEST1-Q05 — Sample Beta",
+      "questionCode": "TEST1-Q05",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 32,
+          "grade5": 1.6,
+          "delta": -25,
+          "absDelta": 25,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 60,
+          "grade5": 3,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 30,
+          "grade5": 1.5,
+          "delta": -27,
+          "absDelta": 27,
+          "form": 10,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q05-BLIND-C",
+      "blindLabel": "TEST1-Q05 — Sample Gamma",
+      "questionCode": "TEST1-Q05",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 27,
+          "grade5": 1.35,
+          "delta": 8,
+          "absDelta": 8,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 27,
+          "grade5": 1.35,
+          "delta": 8,
+          "absDelta": 8,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 25,
+          "grade5": 1.25,
+          "delta": 6,
+          "absDelta": 6,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q06-BLIND-A",
+      "blindLabel": "TEST1-Q06 — Sample Alpha",
+      "questionCode": "TEST1-Q06",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 47,
+          "grade5": 2.35,
+          "delta": -10,
+          "absDelta": 10,
+          "form": 12,
+          "answer": 12,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 36,
+          "grade5": 1.8,
+          "delta": -21,
+          "absDelta": 21,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 30,
+          "grade5": 1.5,
+          "delta": -27,
+          "absDelta": 27,
+          "form": 10,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q06-BLIND-B",
+      "blindLabel": "TEST1-Q06 — Sample Beta",
+      "questionCode": "TEST1-Q06",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 15,
+          "grade5": 0.75,
+          "delta": -4,
+          "absDelta": 4,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q06-BLIND-C",
+      "blindLabel": "TEST1-Q06 — Sample Gamma",
+      "questionCode": "TEST1-Q06",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 82,
+          "grade5": 4.1,
+          "delta": -6,
+          "absDelta": 6,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 25,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q07-BLIND-A",
+      "blindLabel": "TEST1-Q07 — Sample Alpha",
+      "questionCode": "TEST1-Q07",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 15,
+          "grade5": 0.75,
+          "delta": -4,
+          "absDelta": 4,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q07-BLIND-B",
+      "blindLabel": "TEST1-Q07 — Sample Beta",
+      "questionCode": "TEST1-Q07",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 32,
+          "grade5": 1.6,
+          "delta": -25,
+          "absDelta": 25,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 35,
+          "grade5": 1.75,
+          "delta": -22,
+          "absDelta": 22,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 30,
+          "grade5": 1.5,
+          "delta": -27,
+          "absDelta": 27,
+          "form": 10,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q07-BLIND-C",
+      "blindLabel": "TEST1-Q07 — Sample Gamma",
+      "questionCode": "TEST1-Q07",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 82,
+          "grade5": 4.1,
+          "delta": -6,
+          "absDelta": 6,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 25,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 90,
+          "grade5": 4.5,
+          "delta": 2,
+          "absDelta": 2,
+          "form": 14,
+          "answer": 15,
+          "rule": 27,
+          "application": 25,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 55,
+          "grade5": 2.75,
+          "delta": -33,
+          "absDelta": 33,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q08-BLIND-A",
+      "blindLabel": "TEST1-Q08 — Sample Alpha",
+      "questionCode": "TEST1-Q08",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 15,
+          "grade5": 0.75,
+          "delta": -4,
+          "absDelta": 4,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q08-BLIND-B",
+      "blindLabel": "TEST1-Q08 — Sample Beta",
+      "questionCode": "TEST1-Q08",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 27,
+          "grade5": 1.35,
+          "delta": -30,
+          "absDelta": 30,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 36,
+          "grade5": 1.8,
+          "delta": -21,
+          "absDelta": 21,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 55,
+          "grade5": 2.75,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q08-BLIND-C",
+      "blindLabel": "TEST1-Q08 — Sample Gamma",
+      "questionCode": "TEST1-Q08",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 69,
+          "grade5": 3.45,
+          "delta": -19,
+          "absDelta": 19,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 61,
+          "grade5": 3.05,
+          "delta": -27,
+          "absDelta": 27,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 65,
+          "grade5": 3.25,
+          "delta": -23,
+          "absDelta": 23,
+          "form": 10,
+          "answer": 12,
+          "rule": 20,
+          "application": 15,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q09-BLIND-A",
+      "blindLabel": "TEST1-Q09 — Sample Alpha",
+      "questionCode": "TEST1-Q09",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 75,
+          "grade5": 3.75,
+          "delta": -13,
+          "absDelta": 13,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q09-BLIND-B",
+      "blindLabel": "TEST1-Q09 — Sample Beta",
+      "questionCode": "TEST1-Q09",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 27,
+          "grade5": 1.35,
+          "delta": 8,
+          "absDelta": 8,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 22,
+          "grade5": 1.1,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 0,
+          "rule": 0,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 20,
+          "grade5": 1,
+          "delta": 1,
+          "absDelta": 1,
+          "form": 10,
+          "answer": 0,
+          "rule": 0,
+          "application": 10,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q09-BLIND-C",
+      "blindLabel": "TEST1-Q09 — Sample Gamma",
+      "questionCode": "TEST1-Q09",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 32,
+          "grade5": 1.6,
+          "delta": -25,
+          "absDelta": 25,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 36,
+          "grade5": 1.8,
+          "delta": -21,
+          "absDelta": 21,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 30,
+          "grade5": 1.5,
+          "delta": -27,
+          "absDelta": 27,
+          "form": 10,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q10-BLIND-A",
+      "blindLabel": "TEST1-Q10 — Sample Alpha",
+      "questionCode": "TEST1-Q10",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 37,
+          "grade5": 1.85,
+          "delta": -20,
+          "absDelta": 20,
+          "form": 12,
+          "answer": 0,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 61,
+          "grade5": 3.05,
+          "delta": 4,
+          "absDelta": 4,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 55,
+          "grade5": 2.75,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q10-BLIND-B",
+      "blindLabel": "TEST1-Q10 — Sample Beta",
+      "questionCode": "TEST1-Q10",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 22,
+          "grade5": 1.1,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 0,
+          "rule": 0,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 12,
+          "grade5": 0.6,
+          "delta": -7,
+          "absDelta": 7,
+          "form": 12,
+          "answer": 0,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 10,
+          "grade5": 0.5,
+          "delta": -9,
+          "absDelta": 9,
+          "form": 10,
+          "answer": 0,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q10-BLIND-C",
+      "blindLabel": "TEST1-Q10 — Sample Gamma",
+      "questionCode": "TEST1-Q10",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 77,
+          "grade5": 3.85,
+          "delta": -11,
+          "absDelta": 11,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q11-BLIND-A",
+      "blindLabel": "TEST1-Q11 — Sample Alpha",
+      "questionCode": "TEST1-Q11",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 37,
+          "grade5": 1.85,
+          "delta": 18,
+          "absDelta": 18,
+          "form": 12,
+          "answer": 0,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 37,
+          "grade5": 1.85,
+          "delta": 18,
+          "absDelta": 18,
+          "form": 12,
+          "answer": 0,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 35,
+          "grade5": 1.75,
+          "delta": 16,
+          "absDelta": 16,
+          "form": 10,
+          "answer": 0,
+          "rule": 25,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q11-BLIND-B",
+      "blindLabel": "TEST1-Q11 — Sample Beta",
+      "questionCode": "TEST1-Q11",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 77,
+          "grade5": 3.85,
+          "delta": -11,
+          "absDelta": 11,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 90,
+          "grade5": 4.5,
+          "delta": 2,
+          "absDelta": 2,
+          "form": 14,
+          "answer": 15,
+          "rule": 27,
+          "application": 25,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q11-BLIND-C",
+      "blindLabel": "TEST1-Q11 — Sample Gamma",
+      "questionCode": "TEST1-Q11",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 44,
+          "grade5": 2.2,
+          "delta": -13,
+          "absDelta": 13,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 20,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": 28,
+          "absDelta": 28,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": 16,
+          "absDelta": 16,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q12-BLIND-A",
+      "blindLabel": "TEST1-Q12 — Sample Alpha",
+      "questionCode": "TEST1-Q12",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 82,
+          "grade5": 4.1,
+          "delta": -6,
+          "absDelta": 6,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 25,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 89,
+          "grade5": 4.45,
+          "delta": 1,
+          "absDelta": 1,
+          "form": 13,
+          "answer": 15,
+          "rule": 27,
+          "application": 25,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q12-BLIND-B",
+      "blindLabel": "TEST1-Q12 — Sample Beta",
+      "questionCode": "TEST1-Q12",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 57,
+          "grade5": 2.85,
+          "delta": 0,
+          "absDelta": 0,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 25,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 60,
+          "grade5": 3,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": 16,
+          "absDelta": 16,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q12-BLIND-C",
+      "blindLabel": "TEST1-Q12 — Sample Gamma",
+      "questionCode": "TEST1-Q12",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 15,
+          "grade5": 0.75,
+          "delta": -4,
+          "absDelta": 4,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q13-BLIND-A",
+      "blindLabel": "TEST1-Q13 — Sample Alpha",
+      "questionCode": "TEST1-Q13",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 52,
+          "grade5": 2.6,
+          "delta": -5,
+          "absDelta": 5,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 60,
+          "grade5": 3,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 30,
+          "grade5": 1.5,
+          "delta": -27,
+          "absDelta": 27,
+          "form": 10,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q13-BLIND-B",
+      "blindLabel": "TEST1-Q13 — Sample Beta",
+      "questionCode": "TEST1-Q13",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 77,
+          "grade5": 3.85,
+          "delta": -11,
+          "absDelta": 11,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 65,
+          "grade5": 3.25,
+          "delta": -23,
+          "absDelta": 23,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q13-BLIND-C",
+      "blindLabel": "TEST1-Q13 — Sample Gamma",
+      "questionCode": "TEST1-Q13",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 12,
+          "grade5": 0.6,
+          "delta": -7,
+          "absDelta": 7,
+          "form": 12,
+          "answer": 0,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 15,
+          "grade5": 0.75,
+          "delta": -4,
+          "absDelta": 4,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q14-BLIND-A",
+      "blindLabel": "TEST1-Q14 — Sample Alpha",
+      "questionCode": "TEST1-Q14",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 17,
+          "grade5": 0.85,
+          "delta": -2,
+          "absDelta": 2,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 15,
+          "grade5": 0.75,
+          "delta": -4,
+          "absDelta": 4,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 0,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q14-BLIND-B",
+      "blindLabel": "TEST1-Q14 — Sample Beta",
+      "questionCode": "TEST1-Q14",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 32,
+          "grade5": 1.6,
+          "delta": -25,
+          "absDelta": 25,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 36,
+          "grade5": 1.8,
+          "delta": -21,
+          "absDelta": 21,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 0,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": 16,
+          "absDelta": 16,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q14-BLIND-C",
+      "blindLabel": "TEST1-Q14 — Sample Gamma",
+      "questionCode": "TEST1-Q14",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 82,
+          "grade5": 4.1,
+          "delta": -6,
+          "absDelta": 6,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 25,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 65,
+          "grade5": 3.25,
+          "delta": -23,
+          "absDelta": 23,
+          "form": 10,
+          "answer": 12,
+          "rule": 20,
+          "application": 15,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q15-BLIND-A",
+      "blindLabel": "TEST1-Q15 — Sample Alpha",
+      "questionCode": "TEST1-Q15",
+      "category": "CORRECT",
+      "attorney": {
+        "total": 88,
+        "grade5": 4.4,
+        "form": 12,
+        "answer": 15,
+        "rule": 27,
+        "application": 25,
+        "conclusion": 9,
+        "notes": "Reference Expert Baseline for CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 77,
+          "grade5": 3.85,
+          "delta": -11,
+          "absDelta": 11,
+          "form": 12,
+          "answer": 12,
+          "rule": 25,
+          "application": 20,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 85,
+          "grade5": 4.25,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 25,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": -15,
+          "absDelta": 15,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q15-BLIND-B",
+      "blindLabel": "TEST1-Q15 — Sample Beta",
+      "questionCode": "TEST1-Q15",
+      "category": "INCORRECT",
+      "attorney": {
+        "total": 19,
+        "grade5": 0.95,
+        "form": 11,
+        "answer": 0,
+        "rule": 0,
+        "application": 8,
+        "conclusion": 0,
+        "notes": "Reference Expert Baseline for INCORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 27,
+          "grade5": 1.35,
+          "delta": 8,
+          "absDelta": 8,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 27,
+          "grade5": 1.35,
+          "delta": 8,
+          "absDelta": 8,
+          "form": 12,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 25,
+          "grade5": 1.25,
+          "delta": 6,
+          "absDelta": 6,
+          "form": 10,
+          "answer": 0,
+          "rule": 5,
+          "application": 10,
+          "conclusion": 0
+        }
+      }
+    },
+    {
+      "blindId": "TEST1-Q15-BLIND-C",
+      "blindLabel": "TEST1-Q15 — Sample Gamma",
+      "questionCode": "TEST1-Q15",
+      "category": "PARTIALLY_CORRECT",
+      "attorney": {
+        "total": 57,
+        "grade5": 2.85,
+        "form": 11,
+        "answer": 12,
+        "rule": 14,
+        "application": 14,
+        "conclusion": 6,
+        "notes": "Reference Expert Baseline for PARTIALLY_CORRECT"
+      },
+      "models": {
+        "MODEL_A": {
+          "name": "Meta Llama 3.2 3B",
+          "total": 54,
+          "grade5": 2.7,
+          "delta": -3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 12,
+          "rule": 0,
+          "application": 22,
+          "conclusion": 8
+        },
+        "MODEL_B": {
+          "name": "Microsoft Phi-4-mini",
+          "total": 60,
+          "grade5": 3,
+          "delta": 3,
+          "absDelta": 3,
+          "form": 12,
+          "answer": 15,
+          "rule": 0,
+          "application": 24,
+          "conclusion": 9
+        },
+        "MODEL_C": {
+          "name": "Google Gemma 2 2B",
+          "total": 73,
+          "grade5": 3.65,
+          "delta": 16,
+          "absDelta": 16,
+          "form": 10,
+          "answer": 12,
+          "rule": 25,
+          "application": 18,
+          "conclusion": 8
+        }
+      }
+    }
+  ]
+}

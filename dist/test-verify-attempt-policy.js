@@ -5,7 +5,7 @@ const assessment_session_service_1 = require("./services/assessment-session.serv
 const evaluation_service_1 = require("./services/evaluation.service");
 const prisma_1 = require("./lib/prisma");
 async function runAttemptPolicyTests() {
-    console.log('🧪 Starting YAWA Research-Safe Assessment Attempt Policy Verification Suite...\n');
+    console.log('🧪 Starting Lexify Research-Safe Assessment Attempt Policy Verification Suite...\n');
     // Step 0: Auth Demo Student
     const demoAuth = await auth_service_1.AuthService.quickLogin('STUDENT');
     const demoStudentId = demoAuth.user.id;

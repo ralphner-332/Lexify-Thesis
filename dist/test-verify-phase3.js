@@ -157,7 +157,7 @@ async function verifyPhase3Behavior() {
             rationale: 'Double-blind expert feedback indicated overly rigid keyword penalty on sound IRAC analysis.',
             linkedRefinementIds: [refinementLog.gapId],
         },
-    }, { id: adminId, email: 'admin@yawa.local' });
+    }, { id: adminId, email: 'admin@lexify.local' });
     console.assert(v2Draft.versionTag === 'V2', 'Must create V2');
     console.assert(v2Draft.parentVersionId === v1.id, `V2 parentVersionId must equal V1 ID (${v1.id})`);
     console.assert(v2Draft.changelog.length === 1, 'V2 must contain changelog entry');

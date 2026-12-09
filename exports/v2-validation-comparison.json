@@ -1,0 +1,86 @@
+{
+  "meanComparison": {
+    "correct": {
+      "round1": {
+        "llama": "78.2",
+        "phi": "89.5",
+        "gemma": "76.4",
+        "combined": "81.4"
+      },
+      "round2": {
+        "llama": "77.7",
+        "phi": "84.5",
+        "gemma": "68.5",
+        "combined": "76.9"
+      }
+    },
+    "partiallyCorrect": {
+      "round1": {
+        "llama": "48.1",
+        "phi": "56.6",
+        "gemma": "50.9",
+        "combined": "51.9"
+      },
+      "round2": {
+        "llama": "46.1",
+        "phi": "50.5",
+        "gemma": "52.2",
+        "combined": "49.6"
+      }
+    },
+    "incorrect": {
+      "round1": {
+        "llama": "42.7",
+        "phi": "57.9",
+        "gemma": "53.3",
+        "combined": "51.3"
+      },
+      "round2": {
+        "llama": "21.7",
+        "phi": "20.3",
+        "gemma": "18.7",
+        "combined": "20.2"
+      }
+    }
+  },
+  "problemAudits": {
+    "problem1_incorrectRulesInflation": {
+      "highScoreOnIncorrectFlags": {
+        "round1": 31,
+        "round2": 0
+      },
+      "legalCreditOnIncorrectFlags": {
+        "round1": 36,
+        "round2": 3
+      },
+      "avgRuleScoreOnIncorrect": {
+        "round1": 20.5,
+        "round2": 5.3
+      },
+      "avgAppScoreOnIncorrect": {
+        "round1": 6.1,
+        "round2": 3.6
+      }
+    },
+    "problem2_correctConclusionsZeroed": {
+      "correctZeroConclusionFlags": {
+        "round1": 12,
+        "round2": 2
+      },
+      "avgConclusionScoreOnCorrect": {
+        "round1": 6.4,
+        "round2": 8
+      }
+    },
+    "problem3_partiallyCorrectDiscrepancy": {
+      "largeModelDiscrepancyFlags": {
+        "round1": 9,
+        "round2": 6
+      },
+      "avgDiscrepancyDeltaPartial": {
+        "round1": 28.5,
+        "round2": 22.7
+      }
+    }
+  }
+}

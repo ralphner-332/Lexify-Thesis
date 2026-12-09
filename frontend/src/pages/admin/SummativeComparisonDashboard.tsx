@@ -70,11 +70,10 @@ interface SummativeData {
 export const SummativeComparisonDashboard: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const testSetParam = searchParams.get('testSet') || 'ALL';
-  const isDemoParam = searchParams.get('isDemo') === 'true' || searchParams.get('version') === 'V2';
-
+  const isDemoParam = searchParams.get('isDemo') === 'true';
   const [selectedTestSet, setSelectedTestSet] = useState<string>(testSetParam);
   const [isDemo, setIsDemo] = useState<boolean>(isDemoParam);
-  const selectedVersion = isDemo ? 'V2' : 'V1';
+  const selectedVersion = 'V1';
 
   const [data, setData] = useState<SummativeData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -146,7 +145,7 @@ export const SummativeComparisonDashboard: React.FC = () => {
                   setIsDemo(false);
                   setSearchParams({
                     testSet: selectedTestSet,
-                    version: 'V1',
+                    version: selectedVersion,
                     isDemo: 'false',
                   });
                 }}
@@ -156,7 +155,7 @@ export const SummativeComparisonDashboard: React.FC = () => {
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
                 }`}
               >
-                Research Study (V1)
+                Research Study
               </button>
               <button
                 type="button"
@@ -164,7 +163,7 @@ export const SummativeComparisonDashboard: React.FC = () => {
                   setIsDemo(true);
                   setSearchParams({
                     testSet: selectedTestSet,
-                    version: 'V2',
+                    version: selectedVersion,
                     isDemo: 'true',
                   });
                 }}
@@ -174,8 +173,14 @@ export const SummativeComparisonDashboard: React.FC = () => {
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
                 }`}
               >
-                Official Retest (V2)
+                Official Retest
               </button>
+            </div>
+
+            {/* Official Agent Version Badge */}
+            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-lg text-xs font-semibold shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <span>V1 (Official Evaluator)</span>
             </div>
 
             {/* Test Set Selector */}
@@ -244,7 +249,7 @@ export const SummativeComparisonDashboard: React.FC = () => {
                     Master Summative Evaluation Comparison Across Three Independent LLMs
                   </h2>
                   <p className="text-xs text-slate-500">
-                    Scope: {selectedTestSet === 'ALL' ? 'All Test Sets' : selectedTestSet} · Agent Version: {selectedVersion} · {isDemo ? 'Demonstration Retest Dataset (V2 Official)' : 'Research Dataset (Demo Excluded)'}
+                    Scope: {selectedTestSet === 'ALL' ? 'All Test Sets' : selectedTestSet} · Agent Version: V1 (Official Evaluator) · {isDemo ? 'Official Retest Dataset' : 'Research Dataset (Demo Excluded)'}
                   </p>
                 </div>
               </div>
@@ -372,21 +377,21 @@ export const SummativeComparisonDashboard: React.FC = () => {
                       </td>
                     </tr>
 
-                    {/* Mean Overall Score /50 */}
+                    {/* Mean Overall Score */}
                     <tr className="bg-indigo-50/60 font-extrabold text-sm border-t-2 border-indigo-300">
                       <td className="py-3.5 px-4 text-indigo-950 flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4 text-indigo-600" />
-                        Mean Overall Score (/50.00)
+                        Mean Overall Score (/{selectedTestSet === 'TEST_1' ? '75.00' : '50.00'})
                       </td>
-                      <td className="py-3.5 px-4 text-center text-indigo-900 font-bold">50.00</td>
+                      <td className="py-3.5 px-4 text-center text-indigo-900 font-bold">{selectedTestSet === 'TEST_1' ? '75.00' : '50.00'}</td>
                       <td className="py-3.5 px-4 text-center text-indigo-950 bg-indigo-200/70 border-l border-r border-indigo-300">
-                        {data.models.MODEL_A.meanOverallScore50?.toFixed(2) ?? '0.00'} / 50
+                        {data.models.MODEL_A.meanOverallScore50?.toFixed(2) ?? '0.00'} / {selectedTestSet === 'TEST_1' ? 75 : 50}
                       </td>
                       <td className="py-3.5 px-4 text-center text-emerald-950 bg-emerald-200/70 border-r border-emerald-300">
-                        {data.models.MODEL_B.meanOverallScore50?.toFixed(2) ?? '0.00'} / 50
+                        {data.models.MODEL_B.meanOverallScore50?.toFixed(2) ?? '0.00'} / {selectedTestSet === 'TEST_1' ? 75 : 50}
                       </td>
                       <td className="py-3.5 px-4 text-center text-amber-950 bg-amber-200/70">
-                        {data.models.MODEL_C.meanOverallScore50?.toFixed(2) ?? '0.00'} / 50
+                        {data.models.MODEL_C.meanOverallScore50?.toFixed(2) ?? '0.00'} / {selectedTestSet === 'TEST_1' ? 75 : 50}
                       </td>
                     </tr>
 

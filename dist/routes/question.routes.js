@@ -11,5 +11,9 @@ router.get('/:id', auth_1.authenticateToken, question_controller_1.QuestionContr
 // Admin-only mutation routes
 router.post('/', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), question_controller_1.QuestionController.create);
 router.put('/:id', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), question_controller_1.QuestionController.update);
+router.post('/:id/duplicate', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), question_controller_1.QuestionController.duplicate);
+router.post('/:id/assign', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), question_controller_1.QuestionController.assignToTest);
+router.post('/:id/remove-from-test', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), question_controller_1.QuestionController.removeFromTest);
+router.post('/:id/archive', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), question_controller_1.QuestionController.archive);
 router.delete('/:id', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), question_controller_1.QuestionController.delete);
 exports.default = router;

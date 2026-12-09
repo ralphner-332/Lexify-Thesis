@@ -1,0 +1,119 @@
+{
+  "timestamp": "2026-11-21T19:50:16.571Z",
+  "total": 16,
+  "passed": 16,
+  "results": [
+    {
+      "testId": 1,
+      "testName": "Correct Legal Refutations (Q04 Delectus Personae)",
+      "passed": true,
+      "expected": "0 contradictions flagged (Refutation recognized)",
+      "observed": "0 contradictions flagged: []"
+    },
+    {
+      "testId": 2,
+      "testName": "Genuine Statutory Contradictions (Affirmative Error Detection)",
+      "passed": true,
+      "expected": "Flagged contradiction against Article 1804 & 1813",
+      "observed": "Contradicts Article 1804 & 1813: Transfer of interest entitles assignee only to profits, not to become a partner or manage without consent of all partners."
+    },
+    {
+      "testId": 3,
+      "testName": "Complex and Double Negation (Opposition Refutation)",
+      "passed": true,
+      "expected": "0 contradictions flagged (Refutation of erroneous defense)",
+      "observed": "0 contradictions flagged: []"
+    },
+    {
+      "testId": 4,
+      "testName": "Multi-Sentence Rule Extraction Instructions",
+      "passed": true,
+      "expected": "Pass 1 prompt contains embedded and compound rule extraction directives",
+      "observed": "Directives verified present"
+    },
+    {
+      "testId": 5,
+      "testName": "Shared Prompt Symmetrical Parity (REF-04)",
+      "passed": true,
+      "expected": "Byte-for-byte identical prompt payload across models",
+      "observed": "Payloads 100% identical"
+    },
+    {
+      "testId": 6,
+      "testName": "Missing Evidence Grounding Isolation (REF-02)",
+      "passed": true,
+      "expected": "Identifies complete absence of legal stance, doctrinal grounding, and factual synthesis",
+      "observed": "hasDirectStance=false, hasDoctrinalGrounding=false, hasFactSynthesis=false"
+    },
+    {
+      "testId": 7,
+      "testName": "Independent ARAC Evaluation Directive (REF-03)",
+      "passed": true,
+      "expected": "Prompt instructs independent evaluation of Rule and Application",
+      "observed": "Verified present"
+    },
+    {
+      "testId": 8,
+      "testName": "Flexible Scoring Guidance & Cap Removal (REF-03)",
+      "passed": true,
+      "expected": "No rigid 0.25 cap mandate; flexible proportional guidance present",
+      "observed": "Rigid caps removed; proportional guidance verified"
+    },
+    {
+      "testId": 9,
+      "testName": "Legal Attribution Recognition Without Article Numbers (REF-06)",
+      "passed": true,
+      "expected": "Prompt instructs substantial credit for correct doctrine without article number",
+      "observed": "Attribution guidance verified present"
+    },
+    {
+      "testId": 10,
+      "testName": "Defensible Alternative Reasoning Directive (REF-06)",
+      "passed": true,
+      "expected": "Prompt explicitly instructs recognition of defensible alternative reasoning",
+      "observed": "Verified present"
+    },
+    {
+      "testId": 11,
+      "testName": "Score-Feedback Consistency & Deduction Explanations (REF-05)",
+      "passed": true,
+      "expected": "Prompt enforces mandatory specific factual/legal explanations for deductions",
+      "observed": "Verified present"
+    },
+    {
+      "testId": 12,
+      "testName": "Removal of Discrete Numerical Anchoring Examples (REF-04)",
+      "passed": true,
+      "expected": "Discrete fractional examples removed; continuous decimal instruction present",
+      "observed": "Anchors removed; continuous guidance confirmed"
+    },
+    {
+      "testId": 13,
+      "testName": "ARAC Decimal Criteria Maxima (5.00 Maximum Points)",
+      "passed": true,
+      "expected": "Form: 0.75, Answer: 0.75, Rule: 1.50, App: 1.50, Conc: 0.50, Total: 5.00",
+      "observed": "Form: 0.75, Answer: 0.75, Rule: 1.5, App: 1.5, Conc: 0.5, Total: 5"
+    },
+    {
+      "testId": 14,
+      "testName": "Strict JSON Schema Output Contract Enforcement",
+      "passed": true,
+      "expected": "Pass 2 prompt mandates valid JSON output with criterion scores and justifications",
+      "observed": "JSON contract verified"
+    },
+    {
+      "testId": 15,
+      "testName": "Multi-Model Local Inference Provider Configuration",
+      "passed": true,
+      "expected": "All 3 models configured under Ollama local provider",
+      "observed": "Verified across 3 configured models"
+    },
+    {
+      "testId": 16,
+      "testName": "Historical V1 Data Preservation & Zero V2 Contamination",
+      "passed": true,
+      "expected": "V1 Retests = 336 (315 net + 21 superseded), Expert = 105, Baseline = 315, V2 = 0",
+      "observed": "V1 Retests = 336, Expert = 105, Baseline = 315, Official V2 = 0"
+    }
+  ]
+}

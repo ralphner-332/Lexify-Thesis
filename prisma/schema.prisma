@@ -28,47 +28,85 @@ model User {
 }
 
 model Question {
-  id                 String   @id @default(uuid())
-  code               String   @unique
-  title              String
-  scenario           String
-  modelAnswer        String
-  statutoryElements  String   @default("[]") // JSON string of required elements
-  relevantProvisions String   @default("[]") // JSON string of legal citations
-  conceptVariations  String   @default("[]") // JSON string of acceptable phrasing
-  testSet            String?  @default("TEST_1") // "TEST_1" | "TEST_2" | "TEST_3" | "TEST_4"
-  isActive           Boolean  @default(true)
-  orderIndex         Int      @default(0)
-  isDemo             Boolean  @default(true)
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  id                   String   @id @default(uuid())
+  code                 String   @unique
+  title                String
+  scenario             String
+  modelAnswer          String
+  subject              String?  @default("Philippine Partnership Law")
+  topic                String?  @default("Partnership")
+  answerComponent      String?  @default("")
+  ruleComponent        String?  @default("")
+  applicationComponent String?  @default("")
+  conclusionComponent  String?  @default("")
+  caseCitations        String?  @default("[]") // JSON string of case citations
+  statutoryElements    String   @default("[]") // JSON string of required elements
+  relevantProvisions   String   @default("[]") // JSON string of legal citations
+  legalSources         String?  @default("[]") // JSON string of structured statutory sources with text, URL, and verification status
+  conceptVariations    String   @default("[]") // JSON string of acceptable phrasing
+  approvalStatus       String   @default("APPROVED") // "APPROVED" | "PENDING" | "DRAFT" | "ARCHIVED"
+  testSet              String?  // "TEST_1" | "TEST_2" | "TEST_3" | null for unassigned bank questions
+  isActive             Boolean  @default(true)
+  isArchived           Boolean  @default(false)
+  orderIndex           Int      @default(0)
+  isDemo               Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
   @@map("questions")
 }
 
 model Rubric {
-  id          String            @id @default(uuid())
-  name        String
-  description String
-  isDefault   Boolean           @default(false)
-  isDemo      Boolean           @default(true)
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
-  criteria    RubricCriterion[]
+  id                  String            @id @default(uuid())
+  name                String
+  customLabel         String?           @default("")
+  description         String
+  version             String            @default("1.0")
+  targetModel         String            @default("ALL") // "ALL" | "MODEL_A" | "MODEL_B" | "MODEL_C" | exactModelId
+  targetIteration     String            @default("V1") // "V1" | "V2" | "V3"
+  status              String            @default("DRAFT") // "DRAFT" | "APPROVED" | "ACTIVE" | "LOCKED" | "ARCHIVED"
+  parentRubricId      String?           // Lineage tracking to parent rubric version
+  changeJustification String?           @default("")
+  configHash          String?           @default("") // SHA-256 hash of criteria & weights for tamper evidence
+  isLocked            Boolean           @default(false)
+  lockedAt            DateTime?
+  comparisonMode      String            @default("BASELINE") // "BASELINE" | "MODEL_SPECIFIC"
+  scoringInstructions String?           @default("")
+  legalDomain         String?           @default("Philippine Partnership Law")
+  creator             String?           @default("System Administrator")
+  category            String?           @default("ADMIN_SHARED") // "ORIGINAL_BASELINE" | "ADMIN_SHARED" | "LEGACY_MODEL_SPECIFIC" | "TEST_FIXTURE" | "ATTORNEY_REFERENCE"
+  isExperimental      Boolean           @default(false)
+  isResearchApproved  Boolean           @default(false)
+  isActive            Boolean           @default(false)
+  isDefault           Boolean           @default(false)
+  isDemo              Boolean           @default(true)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  criteria            RubricCriterion[]
+  evaluations         Evaluation[]
+  assignments         RubricAssignment[]
 
   @@map("rubrics")
 }
 
 model RubricCriterion {
-  id            String   @id @default(uuid())
-  rubricId      String
-  rubric        Rubric   @relation(fields: [rubricId], references: [id], onDelete: Cascade)
-  name          String
-  description   String
-  weightPercent Float    @default(20.0)
-  maxPoints     Float    @default(20.0)
-  orderIndex    Int      @default(0)
-  createdAt     DateTime @default(now())
+  id                    String   @id @default(uuid())
+  rubricId              String
+  rubric                Rubric   @relation(fields: [rubricId], references: [id], onDelete: Cascade)
+  name                  String
+  description           String
+  detailedInstructions  String?  @default("")
+  fullCreditReq         String?  @default("")
+  partialCreditReq      String?  @default("")
+  zeroCreditCond        String?  @default("")
+  acceptableVariations  String?  @default("")
+  examples              String?  @default("")
+  acceptableExamples    String?  @default("")
+  incorrectExamples     String?  @default("")
+  weightPercent         Float    @default(20.0)
+  maxPoints             Float    @default(20.0)
+  orderIndex            Int      @default(0)
+  createdAt             DateTime @default(now())
 
   @@map("rubric_criteria")
 }
@@ -102,6 +140,11 @@ model AssessmentSession {
   questionsSnapshot String               @default("[]") // Authoritative JSON snapshot of full question objects
   startedAt         DateTime             @default(now())
   submittedAt       DateTime?
+  testNumber        Int?                 @default(0)
+  testSet           String?              @default("TEST_0")
+  researchVersion   String?              @default("V0")
+  datasetType       String?              @default("PRELIMINARY_CALIBRATION")
+  answerSource      String?              @default("ATTORNEY_REFERENCE")
   isDemo            Boolean              @default(true)
   createdAt         DateTime             @default(now())
   updatedAt         DateTime             @updatedAt
@@ -134,6 +177,8 @@ model Evaluation {
   questionId          String
   agentVersionId      String
   agentVersion        AgentVersion           @relation(fields: [agentVersionId], references: [id])
+  rubricId            String?
+  rubric              Rubric?                @relation(fields: [rubricId], references: [id])
   modelSlot           String                 @default("MODEL_A") // "MODEL_A" | "MODEL_B" | "MODEL_C"
   modelFamily         String                 @default("Llama 3.1") // "Llama 3.1" | "Mistral" | "Gemma 2"
   exactModelId        String                 @default("meta-llama/llama-3.1-8b-instruct")
@@ -152,7 +197,17 @@ model Evaluation {
   semanticAnalysis    String                 @default("{}") // JSON string of semantic metrics
   confidenceScore     Float                  @default(1.0)
   reviewFlags         String                 @default("[]") // JSON array of review flags
+  rubricVersion       String?                @default("1.0")
+  comparisonMode      String?                @default("BASELINE") // "BASELINE" | "MODEL_SPECIFIC"
+  testNumber          Int?                   @default(0)
+  testSet             String?                @default("TEST_0")
+  researchVersion     String?                @default("V0")
+  datasetType         String?                @default("PRELIMINARY_CALIBRATION")
+  answerSource        String?                @default("ATTORNEY_REFERENCE")
   isDemo              Boolean                @default(true)
+  regradedFromEvaluationId String?
+  regradedFrom        Evaluation?            @relation("EvaluationRegrades", fields: [regradedFromEvaluationId], references: [id])
+  regrades            Evaluation[]           @relation("EvaluationRegrades")
   createdAt           DateTime               @default(now())
   finalReviews        FinalEvaluationReview[]
   // Strictly NO updatedAt — append-only immutable evidence!
@@ -350,5 +405,39 @@ model SystemSetting {
   updatedAt           DateTime @updatedAt
 
   @@map("system_settings")
+}
+
+model EvaluationJob {
+  id                   String    @id
+  sourceSessionId      String
+  targetSessionId      String
+  status               String    @default("PENDING")
+  totalEvaluations     Int       @default(30)
+  completedEvaluations Int       @default(0)
+  currentModel         String?
+  currentQuestionCode  String?
+  errorMessage         String?
+  isDemo               Int       @default(1)
+  createdAt            String
+  updatedAt            String
+  completedAt          String?
+
+  @@map("evaluation_jobs")
+}
+
+model RubricAssignment {
+  id             String   @id @default(uuid())
+  iterationTag   String   // "V1", "V2", "V3"
+  modelSlot      String   // "MODEL_A", "MODEL_B", "MODEL_C"
+  rubricId       String
+  rubric         Rubric   @relation(fields: [rubricId], references: [id], onDelete: Cascade)
+  comparisonMode String   @default("COMMON") // "COMMON" | "MODEL_SPECIFIC"
+  assignedBy     String?  @default("System Administrator")
+  notes          String?  @default("")
+  assignedAt     DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([iterationTag, modelSlot])
+  @@map("rubric_assignments")
 }
 

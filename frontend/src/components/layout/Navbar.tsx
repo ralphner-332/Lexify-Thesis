@@ -99,7 +99,7 @@ export const Navbar: React.FC = () => {
                   </Link>
                   <Link to="/admin/rubrics" className={navLinkClass('/admin/rubrics')}>
                     <Sliders className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Rubric</span>
+                    <span>Rubrics</span>
                   </Link>
                   <Link to="/admin/models" className={navLinkClass('/admin/models')}>
                     <Cpu className="w-3.5 h-3.5 text-slate-400" />
@@ -183,7 +183,7 @@ export const Navbar: React.FC = () => {
                 </Link>
                 <Link to="/admin/rubrics" className={navLinkClass('/admin/rubrics')}>
                   <Sliders className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Rubric</span>
+                  <span>Rubrics</span>
                 </Link>
                 <Link to="/admin/models" className={navLinkClass('/admin/models')}>
                   <Cpu className="w-3.5 h-3.5 text-slate-400" />

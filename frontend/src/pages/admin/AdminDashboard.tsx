@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../api/client';
 import { AdminEvaluation } from '../../types';
-import { percentageToCustomFivePoint } from '../../utils/scoring';
+import { percentageToCustomFivePoint, isDecimalScoringRubric } from '../../utils/scoring';
 import { LoadingSkeleton } from '../../components/common/LoadingSkeleton';
 import { ErrorAlert } from '../../components/common/ErrorAlert';
 import {
@@ -14,6 +14,8 @@ import {
   Sliders,
   CheckCircle,
 } from 'lucide-react';
+
+import { isOfficialStudentSubmission } from './SubmissionsExplorer';
 
 export const AdminDashboard: React.FC = () => {
   const [stats, setStats] = useState({
@@ -32,19 +34,28 @@ export const AdminDashboard: React.FC = () => {
         setLoading(true);
         setError(null);
         const [qRes, rRes, mRes, evalRes] = await Promise.all([
-          api.questions.list(true),
+          api.questions.list({ activeOnly: true, testSet: 'TEST_1' }),
           api.rubrics.list(),
           api.models.list(),
-          api.evaluations.getAdminList({ limit: 10 }),
+          api.evaluations.getAdminList({ dataset: 'RESEARCH', limit: 2000 }),
         ]);
 
-        const evals: AdminEvaluation[] = evalRes.data?.evaluations || [];
+        const rawEvals: AdminEvaluation[] = evalRes.data?.evaluations || [];
+        const evals = rawEvals.filter(isOfficialStudentSubmission);
         setRecentEvaluations(evals.slice(0, 5));
 
+        // Count unique official submitted student assessment sessions
+        const uniqueSubmissions = new Set(evals.map((e) => e.sessionId)).size;
+
+        // Filter active questions assigned to the official test set (excluding unassigned question bank entries)
+        const assignedQuestions = (qRes.data || []).filter(
+          (q) => q.testSet === 'TEST_1' && !q.isArchived && q.isActive !== false
+        );
+
         setStats({
-          questionsCount: qRes.data?.length || 0,
+          questionsCount: assignedQuestions.length,
           rubricsCount: rRes.data?.length || 0,
-          submissionsCount: evalRes.data?.total || evals.length,
+          submissionsCount: uniqueSubmissions,
           modelsCount: mRes.data?.length || 3,
         });
       } catch (err: any) {
@@ -151,10 +162,12 @@ export const AdminDashboard: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {recentEvaluations.map((e) => {
-                  const scoreVal =
-                    e.roundedScore !== undefined
-                      ? e.roundedScore
-                      : percentageToCustomFivePoint(e.numericalScore);
+                  const isDecimal = isDecimalScoringRubric(e);
+                  const scoreVal = isDecimal
+                    ? Number(e.finalScore ?? e.roundedScore ?? (e.numericalScore / 100) * 5).toFixed(2)
+                    : (e.roundedScore !== undefined
+                        ? e.roundedScore
+                        : percentageToCustomFivePoint(e.numericalScore));
                   const dateStr = new Date(e.createdAt).toLocaleDateString('en-US', {
                     month: 'short',
                     day: 'numeric',
@@ -195,7 +208,7 @@ export const AdminDashboard: React.FC = () => {
                       </td>
                       <td className="py-3 px-4 text-slate-500">{dateStr}</td>
                       <td className="py-3 px-4 font-mono font-semibold text-slate-900">
-                        {scoreVal} / 5
+                        {scoreVal} / {isDecimal ? '5.00' : '5'}
                       </td>
                       <td className="py-3 px-4">
                         <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
@@ -205,7 +218,7 @@ export const AdminDashboard: React.FC = () => {
                       </td>
                       <td className="py-3 px-6 text-right">
                         <Link
-                          to={`/admin/submissions?evalId=${e.id}&sessionId=${e.sessionId}&questionId=${e.questionId}&slot=${slotTag}`}
+                          to={`/admin/submissions?evalId=${e.id}&sessionId=${e.sessionId}&questionId=${e.questionId}&slot=${slotTag}&version=${e.researchVersion || 'V3'}`}
                           className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded text-xs transition shadow-2xs"
                         >
                           <span>Inspect</span>

@@ -1,0 +1,150 @@
+{
+  "title": "Lexify Official Iteration 2 (V2) Research Evaluation Summary",
+  "researchTopic": "Development and Evaluation of an AI Agent for Commercial Law I Text-Based Responses among FSUU College of Law Students Using Lexical and Semantic Analysis",
+  "legalDomain": "Philippine Partnership Law (Republic Act No. 386)",
+  "exportTimestamp": "2026-11-21T23:43:37.833Z",
+  "datasetScope": {
+    "canonicalParticipants": 7,
+    "questions": 15,
+    "studentResponsesEvaluated": 105,
+    "models": 3,
+    "totalOfficialV2Evaluations": 315
+  },
+  "agentConfiguration": {
+    "agentVersion": "V2",
+    "agentVersionId": "2f254b86-9a95-4042-a3a0-19b9d2d3346a",
+    "rubricId": "attorney-arac-v2-official",
+    "scoringScale": "0.00 to 5.00 decimal points",
+    "criteriaWeighting": {
+      "form": {
+        "maxPoints": 0.75,
+        "weightPercent": 15
+      },
+      "answer": {
+        "maxPoints": 0.75,
+        "weightPercent": 15
+      },
+      "rule": {
+        "maxPoints": 1.5,
+        "weightPercent": 30
+      },
+      "application": {
+        "maxPoints": 1.5,
+        "weightPercent": 30
+      },
+      "conclusion": {
+        "maxPoints": 0.5,
+        "weightPercent": 10
+      }
+    }
+  },
+  "modelConfigurations": {
+    "MODEL_A": {
+      "name": "Meta Llama 3.2 3B",
+      "exactModelId": "llama3.2:3b",
+      "temperature": 0.2,
+      "topP": 0.95,
+      "maxTokens": 2048
+    },
+    "MODEL_B": {
+      "name": "Microsoft Phi-4-mini 3.8B",
+      "exactModelId": "phi4-mini:3.8b",
+      "temperature": 0.2,
+      "topP": 0.95,
+      "maxTokens": 2048
+    },
+    "MODEL_C": {
+      "name": "Google Gemma 2 2B",
+      "exactModelId": "gemma2:2b",
+      "temperature": 0.2,
+      "topP": 0.95,
+      "maxTokens": 2048
+    }
+  },
+  "descriptiveStatistics": {
+    "MODEL_A_Llama_3_2": {
+      "n": 105,
+      "min": 3.5,
+      "max": 5,
+      "mean": 4.48,
+      "stdDev": 0.23,
+      "totalScore": 470.62,
+      "maxPossibleTotal": 525
+    },
+    "MODEL_B_Phi_4_mini": {
+      "n": 105,
+      "min": 3.5,
+      "max": 5,
+      "mean": 4.61,
+      "stdDev": 0.5,
+      "totalScore": 484.5,
+      "maxPossibleTotal": 525
+    },
+    "MODEL_C_Gemma_2": {
+      "n": 105,
+      "min": 3.45,
+      "max": 3.6,
+      "mean": 3.5,
+      "stdDev": 0.01,
+      "totalScore": 367.55,
+      "maxPossibleTotal": 525
+    }
+  },
+  "participantTotals": [
+    {
+      "studentCode": "Student-01",
+      "llamaTotal": 68.35,
+      "phiTotal": 69,
+      "gemmaTotal": 52.5,
+      "expertTotal": 67.36
+    },
+    {
+      "studentCode": "Student-02",
+      "llamaTotal": 67.4,
+      "phiTotal": 70,
+      "gemmaTotal": 52.5,
+      "expertTotal": 67.66
+    },
+    {
+      "studentCode": "Student-03",
+      "llamaTotal": 66.35,
+      "phiTotal": 70,
+      "gemmaTotal": 52.5,
+      "expertTotal": 64.66
+    },
+    {
+      "studentCode": "Student-04",
+      "llamaTotal": 68.95,
+      "phiTotal": 66,
+      "gemmaTotal": 52.5,
+      "expertTotal": 67.75
+    },
+    {
+      "studentCode": "Student-05",
+      "llamaTotal": 67.4,
+      "phiTotal": 69,
+      "gemmaTotal": 52.6,
+      "expertTotal": 68.86
+    },
+    {
+      "studentCode": "Student-06",
+      "llamaTotal": 65.4,
+      "phiTotal": 69.5,
+      "gemmaTotal": 52.45,
+      "expertTotal": 55.16
+    },
+    {
+      "studentCode": "Student-07",
+      "llamaTotal": 66.77,
+      "phiTotal": 71,
+      "gemmaTotal": 52.5,
+      "expertTotal": 69.48
+    }
+  ],
+  "historicalPreservationStatus": {
+    "activeOfficialV1Evaluations": 315,
+    "supersededHistoricalV1Records": 21,
+    "independentAttorneyEvaluations": 105,
+    "preservedWithoutModification": true
+  }
+}

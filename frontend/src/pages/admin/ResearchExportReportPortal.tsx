@@ -1,32 +1,34 @@
 import React, { useState } from 'react';
 import { api } from '../../api/client';
+import { CANONICAL_STUDENT_REGISTRY } from '../../utils/studentMapping';
 import {
   Download,
   AlertCircle,
   CheckCircle,
   FileSpreadsheet,
-  FileText,
+  Users,
 } from 'lucide-react';
 
 export const ResearchExportReportPortal: React.FC = () => {
   const [downloadStatus, setDownloadStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selectedTest, setSelectedTest] = useState<'TEST_1' | 'TEST_2' | 'TEST_3' | 'TEST_4' | 'ALL'>('TEST_1');
-  const [selectedExpertTest, setSelectedExpertTest] = useState<'TEST_1' | 'TEST_2' | 'TEST_3' | 'TEST_4' | 'ALL'>('TEST_1');
+  const [selectedIteration, setSelectedIteration] = useState<'V1' | 'V2' | 'V3'>('V3');
+  const [selectedStudentForPdf, setSelectedStudentForPdf] = useState<string>('ALL');
+  const [isExportingStudentPdf, setIsExportingStudentPdf] = useState<boolean>(false);
 
   const handleDownloadClassRecordExcel = async () => {
     try {
       setError(null);
-      const testLabel = selectedTest === 'ALL' ? 'All Tests' : selectedTest.replace('_', ' ');
-      setDownloadStatus(`Generating Class Record Excel export (${testLabel})...`);
-      const blob = await api.exports.getClassRecordExcel({ testSet: selectedTest });
+      setDownloadStatus(`Generating Class Record Excel export (Test 1 · Iteration ${selectedIteration})...`);
+      const blob = await api.exports.getClassRecordExcel({ testSet: 'TEST_1', iteration: selectedIteration });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Lexify_CLASS_RECORD_${selectedTest}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.download = `Lexify_CLASS_RECORD_TEST_1_${selectedIteration}_${dateStr}.xlsx`;
       link.click();
       URL.revokeObjectURL(url);
-      setDownloadStatus(`Class Record Excel (${testLabel}) downloaded successfully.`);
+      setDownloadStatus(`Class Record Excel (Test 1 · ${selectedIteration}) downloaded successfully.`);
       setTimeout(() => setDownloadStatus(null), 3500);
     } catch (err: any) {
       setError('Failed to download Class Record Excel: ' + (err.message || 'Unknown error'));
@@ -37,78 +39,63 @@ export const ResearchExportReportPortal: React.FC = () => {
   const handleDownloadClassRecordCSV = async () => {
     try {
       setError(null);
-      setDownloadStatus('Generating Class Record CSV export...');
-      const csvContent = await api.exports.getClassRecordCSV();
+      setDownloadStatus(`Generating Class Record CSV export (Test 1 · Iteration ${selectedIteration})...`);
+      const csvContent = await api.exports.getClassRecordCSV({ testSet: 'TEST_1', iteration: selectedIteration });
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Lexify_CLASS_RECORD_${new Date().toISOString().slice(0, 10)}.csv`;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.download = `Lexify_CLASS_RECORD_TEST_1_${selectedIteration}_${dateStr}.csv`;
       link.click();
       URL.revokeObjectURL(url);
-      setDownloadStatus('Class Record CSV downloaded successfully.');
+      setDownloadStatus(`Class Record CSV (Test 1 · ${selectedIteration}) downloaded successfully.`);
       setTimeout(() => setDownloadStatus(null), 3000);
     } catch (err: any) {
-      setError('Failed to download Class Record: ' + (err.message || 'Unknown error'));
+      setError('Failed to download Class Record CSV: ' + (err.message || 'Unknown error'));
       setDownloadStatus(null);
     }
   };
 
-  const handleDownloadExpertQnAPDF = async () => {
+  const handleDownloadStudentAnswersPDF = async () => {
     try {
       setError(null);
-      const testLabel = selectedExpertTest === 'ALL' ? 'All Tests' : selectedExpertTest.replace('_', ' ');
-      setDownloadStatus(`Generating Student Questions, Model Answer & Response PDF (${testLabel})...`);
-      const blob = await api.exports.getStudentQnAPDF({ testSet: selectedExpertTest });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `Lexify_STUDENT_QUESTIONS_AND_ANSWERS_${selectedExpertTest}_${new Date().toISOString().slice(0, 10)}.pdf`;
-      link.click();
-      URL.revokeObjectURL(url);
-      setDownloadStatus(`Q&A PDF Packet downloaded successfully (${testLabel}).`);
-      setTimeout(() => setDownloadStatus(null), 3500);
-    } catch (err: any) {
-      setError('Failed to download PDF packet: ' + (err.message || 'Unknown error'));
-      setDownloadStatus(null);
-    }
-  };
+      setIsExportingStudentPdf(true);
+      const studentId = selectedStudentForPdf === 'ALL' ? undefined : selectedStudentForPdf;
+      const studentObj = CANONICAL_STUDENT_REGISTRY.find((s) => s.studentId === studentId);
+      const studentLabel = studentObj ? `${studentObj.code} (${studentObj.name})` : 'All 7 Students';
+      setDownloadStatus(`Generating Student Written Answers PDF (${studentLabel})...`);
 
-  const handleDownloadExpertQnATxt = async () => {
-    try {
-      setError(null);
-      const testLabel = selectedExpertTest === 'ALL' ? 'All Tests' : selectedExpertTest.replace('_', ' ');
-      setDownloadStatus(`Generating Student Questions, Model Answer & Response text export (${testLabel})...`);
-      const textContent = await api.exports.getStudentQnAExport({ testSet: selectedExpertTest });
-      const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8;' });
+      const blob = await api.exports.getStudentAnswersPDF({
+        testSet: 'TEST_1',
+        studentId: studentId || undefined,
+      });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Lexify_STUDENT_QUESTIONS_AND_ANSWERS_${selectedExpertTest}_${new Date().toISOString().slice(0, 10)}.txt`;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const suffix = studentObj ? `_${studentObj.code}` : '_ALL_STUDENTS';
+      link.download = `Lexify_STUDENT_ANSWERS_TEST_1${suffix}_${dateStr}.pdf`;
       link.click();
       URL.revokeObjectURL(url);
-      setDownloadStatus(`Q&A text export downloaded successfully (${testLabel}).`);
+      setDownloadStatus(`Student Answers PDF downloaded successfully (${studentLabel}).`);
       setTimeout(() => setDownloadStatus(null), 3500);
     } catch (err: any) {
-      setError('Failed to download export: ' + (err.message || 'Unknown error'));
+      setError('Failed to download Student Answers PDF: ' + (err.message || 'Unknown error'));
       setDownloadStatus(null);
+    } finally {
+      setIsExportingStudentPdf(false);
     }
   };
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto py-2">
       {/* Top Header */}
-      <div className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div>
-          <div className="text-xs text-slate-500 font-medium mb-1">
-            Academic Research & Assessment Exports
-          </div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-            Research Exports
+            Research Exports Portal
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Export structured multi-model class records and double-blind expert evaluation packets for empirical legal assessment analysis.
-          </p>
         </div>
       </div>
 
@@ -126,7 +113,7 @@ export const ResearchExportReportPortal: React.FC = () => {
         </div>
       )}
 
-      {/* Two Official Exports Cards */}
+      {/* Official Exports Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* 1. Class Record Export */}
         <div className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col justify-between space-y-6 shadow-xs">
@@ -136,136 +123,124 @@ export const ResearchExportReportPortal: React.FC = () => {
                 <FileSpreadsheet className="w-5 h-5" />
               </div>
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-                Excel (.xlsx)
+                Excel (.xlsx) / CSV
               </span>
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                Class Records
+                Multi-Model Class Records
               </h2>
             </div>
 
-            {/* Test Selection */}
+            {/* Research Iteration Selection */}
             <div className="space-y-1.5">
               <label className="text-[11px] font-semibold text-slate-700 block">
-                Select Test to Download:
+                Select Research Iteration:
               </label>
-              <div className="grid grid-cols-5 gap-1.5 p-1 bg-slate-100 rounded-lg border border-slate-200">
-                {(['TEST_1', 'TEST_2', 'TEST_3', 'TEST_4', 'ALL'] as const).map((tKey) => {
-                  const label = tKey === 'ALL' ? 'All' : tKey.replace('TEST_', 'T');
-                  const fullLabel = tKey === 'ALL' ? 'All Tests' : tKey.replace('_', ' ');
-                  const isSelected = selectedTest === tKey;
+              <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-lg border border-slate-200">
+                {(['V1', 'V2', 'V3'] as const).map((it) => {
+                  const isSelected = selectedIteration === it;
                   return (
                     <button
-                      key={tKey}
+                      key={it}
                       type="button"
-                      onClick={() => setSelectedTest(tKey)}
-                      className={`py-1.5 px-1 text-center rounded text-[11px] font-bold transition ${
+                      onClick={() => setSelectedIteration(it)}
+                      className={`py-1.5 px-1 text-center rounded text-[11px] font-bold transition cursor-pointer ${
                         isSelected
-                          ? 'bg-emerald-600 text-white shadow-xs'
+                          ? 'bg-indigo-600 text-white shadow-xs'
                           : 'bg-transparent text-slate-600 hover:bg-slate-200'
                       }`}
-                      title={`Download ${fullLabel}`}
                     >
-                      {label}
+                      {it === 'V1' ? 'Iteration 1 (V1)' : it === 'V2' ? 'Iteration 2 (V2)' : 'Iteration 3 (V3)'}
                     </button>
                   );
                 })}
               </div>
-              <p className="text-[10px] text-slate-400">
-                {selectedTest === 'ALL'
-                  ? 'All Tests: Generates a multi-sheet Excel workbook with Test 1, Test 2, Test 3, and Test 4 tabs.'
-                  : `Selected: ${selectedTest.replace('_', ' ')}.`}
-              </p>
+            </div>
+
+            {/* Locked Test Set Indicator */}
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-semibold text-slate-700 block">
+                Research Dataset Scope:
+              </label>
+              <div className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs text-slate-800 flex items-center justify-between">
+                <span className="font-semibold">Official Test 1 (15 Questions · 105 Submissions)</span>
+                <span className="text-[10px] font-mono bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded">
+                  75.00 MAX PTS
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2 pt-2 border-t border-slate-100">
             <button
               onClick={handleDownloadClassRecordExcel}
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-bold transition shadow-xs cursor-pointer"
             >
               <FileSpreadsheet className="w-4 h-4" />
-              <span>
-                Export to Excel (.xlsx) {selectedTest === 'ALL' ? '— All Tests' : `— ${selectedTest.replace('_', ' ')}`}
-              </span>
+              <span>Export to Excel (.xlsx) — Test 1 ({selectedIteration})</span>
             </button>
             <button
               onClick={handleDownloadClassRecordCSV}
               className="w-full text-center text-[11px] text-slate-500 hover:text-slate-800 font-medium py-1 transition cursor-pointer"
             >
-              Or export raw dataset as CSV
+              Or export Test 1 dataset as CSV ({selectedIteration})
             </button>
           </div>
         </div>
 
-        {/* 2. Student Questions, Model Answer & Answers Export */}
+        {/* 2. Original Student Answers PDF Export */}
         <div className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col justify-between space-y-6 shadow-xs">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-lg bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700">
-                <FileText className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700">
+                <Users className="w-5 h-5" />
               </div>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-200">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200">
                 PDF Document (.pdf)
               </span>
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                Student Questions, Model Answer & Responses
+                Student Written Essay Answers
               </h2>
             </div>
 
-            {/* Test Selection */}
+            {/* Student Selection */}
             <div className="space-y-1.5">
               <label className="text-[11px] font-semibold text-slate-700 block">
-                Select Test to Download:
+                Select Export Scope:
               </label>
-              <div className="grid grid-cols-5 gap-1.5 p-1 bg-slate-100 rounded-lg border border-slate-200">
-                {(['TEST_1', 'TEST_2', 'TEST_3', 'TEST_4', 'ALL'] as const).map((tKey) => {
-                  const label = tKey === 'ALL' ? 'All' : tKey.replace('TEST_', 'T');
-                  const fullLabel = tKey === 'ALL' ? 'All Tests' : tKey.replace('_', ' ');
-                  const isSelected = selectedExpertTest === tKey;
-                  return (
-                    <button
-                      key={tKey}
-                      type="button"
-                      onClick={() => setSelectedExpertTest(tKey)}
-                      className={`py-1.5 px-1 text-center rounded text-[11px] font-bold transition ${
-                        isSelected
-                          ? 'bg-purple-700 text-white shadow-xs'
-                          : 'bg-transparent text-slate-600 hover:bg-slate-200'
-                      }`}
-                      title={`Download ${fullLabel}`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="text-[10px] text-slate-400">
-                {selectedExpertTest === 'ALL'
-                  ? 'All Tests: Generates packet for all 4 test sets (Q01–Q10 for each participating student).'
-                  : `Selected: ${selectedExpertTest.replace('_', ' ')} (Q01–Q10 for each participating student).`}
-              </p>
+              <select
+                value={selectedStudentForPdf}
+                onChange={(e) => setSelectedStudentForPdf(e.target.value)}
+                className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              >
+                <option value="ALL">All 7 Students (105 Essay Submissions)</option>
+                {CANONICAL_STUDENT_REGISTRY.map((st) => (
+                  <option key={st.studentId} value={st.studentId}>
+                    {st.code} — {st.name} ({st.email})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs text-slate-700">
+              <span className="font-semibold block text-[11px] text-slate-900">Document Contents:</span>
+              <span className="text-[11px] text-slate-500">Includes student details, problem scenarios, full essay text, word counts, and submission timestamps.</span>
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="pt-2 border-t border-slate-100">
             <button
-              onClick={handleDownloadExpertQnAPDF}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-purple-700 hover:bg-purple-800 text-white rounded-md text-xs font-bold transition shadow-xs cursor-pointer"
+              onClick={handleDownloadStudentAnswersPDF}
+              disabled={isExportingStudentPdf}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-md text-xs font-bold transition shadow-xs cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>
-                Export Q&A Packet (.pdf) {selectedExpertTest === 'ALL' ? '— All Tests' : `— ${selectedExpertTest.replace('_', ' ')}`}
+                {isExportingStudentPdf ? 'Generating PDF...' : 'Export Student Answers to PDF'}
               </span>
-            </button>
-            <button
-              onClick={handleDownloadExpertQnATxt}
-              className="w-full text-center text-[11px] text-slate-500 hover:text-slate-800 font-medium py-1 transition cursor-pointer"
-            >
-              Or export packet as plain text (.txt)
             </button>
           </div>
         </div>

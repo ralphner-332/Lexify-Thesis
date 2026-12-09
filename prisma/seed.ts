@@ -482,17 +482,17 @@ Thus, Brent and Mika created a universal partnership of profits, not a universal
   const defaultRubric = await prisma.rubric.upsert({
     where: { id: 'default-criminal-law-rubric' },
     update: {
-      name: 'Attorney Controlling Criminal Law I Grading Matrix',
+      name: 'Philippine Partnership Law Baseline Rubric',
       description:
-        'Authoritative 5-criterion grading matrix: Form (15%), Answer (15%), Rule (30%), Application (30%), Conclusion (10%). Total: 100%.',
+        'Official baseline grading rubric for evaluating student responses to Philippine Partnership Law questions under Republic Act No. 386, the Civil Code of the Philippines. Uses five criteria: Form (15%), Answer (15%), Rule (30%), Application (30%), and Conclusion (10%).',
       isDefault: true,
       isDemo: true,
     },
     create: {
       id: 'default-criminal-law-rubric',
-      name: 'Attorney Controlling Criminal Law I Grading Matrix',
+      name: 'Philippine Partnership Law Baseline Rubric',
       description:
-        'Authoritative 5-criterion grading matrix: Form (15%), Answer (15%), Rule (30%), Application (30%), Conclusion (10%). Total: 100%.',
+        'Official baseline grading rubric for evaluating student responses to Philippine Partnership Law questions under Republic Act No. 386, the Civil Code of the Philippines. Uses five criteria: Form (15%), Answer (15%), Rule (30%), Application (30%), and Conclusion (10%).',
       isDefault: true,
       isDemo: true,
     },
@@ -553,13 +553,13 @@ Thus, Brent and Mika created a universal partnership of profits, not a universal
   }
   console.log('✅ Seeded default Commercial Law (Partnership) scoring rubric & criteria');
 
-  // 4. Seed Baseline Agent Version (V1)
+  // 4. Seed Official Agent Version (V1)
   await prisma.agentVersion.upsert({
     where: { versionTag: 'V1' },
     update: {
-      label: 'Agent Version 1.0 (Baseline Evaluator)',
+      label: 'Agent Version 1.0 (Official Evaluator)',
       description:
-        'Initial baseline evaluator prompt grounded in Philippine Civil Code partnership provisions, Attorney Controlling Grading Matrix, and ARAC structure.',
+        'Official evaluator prompt grounded in Philippine Civil Code partnership provisions, Attorney Controlling Grading Matrix, and ARAC structure.',
       systemInstructions:
         'You are an academic legal evaluation assistant supporting legal research at FSUU College of Law in Commercial Law (Partnership). Evaluate the student essay answer against the model reference answer and Attorney Controlling Grading Matrix (Form 15%, Answer 15%, Rule 30%, Application 30%, Conclusion 10%). Structure student answer evaluation using ARAC (Answer, Rule, Application, Conclusion). Do not rely on exact keyword matching; evaluate conceptual accuracy, legal elements, statutory provisions, and reasoning. Credit general as well as specific legal attribution.',
       skillsDefinition: JSON.stringify({
@@ -587,10 +587,11 @@ Thus, Brent and Mika created a universal partnership of profits, not a universal
       lockedAt: new Date(),
     },
     create: {
+      id: '8dc6b8dd-42a8-47a4-9eb6-4c75a532aa96',
       versionTag: 'V1',
-      label: 'Agent Version 1.0 (Baseline Evaluator)',
+      label: 'Agent Version 1.0 (Official Evaluator)',
       description:
-        'Initial baseline evaluator prompt grounded in Philippine Civil Code partnership provisions, Attorney Controlling Grading Matrix, and ARAC structure.',
+        'Official evaluator prompt grounded in Philippine Civil Code partnership provisions, Attorney Controlling Grading Matrix, and ARAC structure.',
       systemInstructions:
         'You are an academic legal evaluation assistant supporting legal research at FSUU College of Law in Commercial Law (Partnership). Evaluate the student essay answer against the model reference answer and Attorney Controlling Grading Matrix (Form 15%, Answer 15%, Rule 30%, Application 30%, Conclusion 10%). Structure student answer evaluation using ARAC (Answer, Rule, Application, Conclusion). Do not rely on exact keyword matching; evaluate conceptual accuracy, legal elements, statutory provisions, and reasoning. Credit general as well as specific legal attribution.',
       skillsDefinition: JSON.stringify({
@@ -618,7 +619,7 @@ Thus, Brent and Mika created a universal partnership of profits, not a universal
       lockedAt: new Date(),
     },
   });
-  console.log('✅ Seeded baseline Agent Version (V1 - Commercial Law Locked)');
+  console.log('✅ Seeded official Agent Version (V1 - Commercial Law Locked)');
 
   // 5. Seed Default Configurable Survey Questionnaires
   const studentSurvey = await prisma.surveyQuestionnaire.upsert({
@@ -683,7 +684,7 @@ Thus, Brent and Mika created a universal partnership of profits, not a universal
           },
           {
             code: 'SQ-06',
-            prompt: 'Overall, this AI evaluation tool is a valuable learning aid for Criminal Law I essay preparation.',
+            prompt: 'Overall, this AI evaluation tool is a valuable learning aid for Philippine Partnership Law essay preparation.',
             questionType: 'LIKERT_5',
             options: JSON.stringify(['1 - Strongly Disagree', '2 - Disagree', '3 - Neutral', '4 - Agree', '5 - Strongly Agree']),
             orderIndex: 6,
@@ -798,7 +799,7 @@ Thus, Brent and Mika created a universal partnership of profits, not a universal
       temperature: 0.2,
       topP: 0.95,
       maxTokens: 2048,
-      systemInstructions: 'You are an academic legal evaluation AI evaluating a law student\'s written essay answer in Criminal Law I at FSUU College of Law under the Attorney Controlling Grading Matrix.',
+      systemInstructions: 'You are an academic legal evaluation AI evaluating a law student\'s written essay answer in Philippine Commercial Law (Partnership) at FSUU College of Law under Republic Act No. 386 and the Attorney Controlling Grading Matrix.',
       isLocked: false,
       isDemo: true,
     },
@@ -814,7 +815,7 @@ Thus, Brent and Mika created a universal partnership of profits, not a universal
       temperature: 0.2,
       topP: 0.95,
       maxTokens: 2048,
-      systemInstructions: 'You are an academic legal evaluation AI evaluating a law student\'s written essay answer in Criminal Law I at FSUU College of Law under the Attorney Controlling Grading Matrix.',
+      systemInstructions: 'You are an academic legal evaluation AI evaluating a law student\'s written essay answer in Philippine Commercial Law (Partnership) at FSUU College of Law under Republic Act No. 386 and the Attorney Controlling Grading Matrix.',
       isLocked: false,
       isDemo: true,
     },
@@ -830,7 +831,7 @@ Thus, Brent and Mika created a universal partnership of profits, not a universal
       temperature: 0.2,
       topP: 0.95,
       maxTokens: 2048,
-      systemInstructions: 'You are an academic legal evaluation AI evaluating a law student\'s written essay answer in Criminal Law I at FSUU College of Law under the Attorney Controlling Grading Matrix.',
+      systemInstructions: 'You are an academic legal evaluation AI evaluating a law student\'s written essay answer in Philippine Commercial Law (Partnership) at FSUU College of Law under Republic Act No. 386 and the Attorney Controlling Grading Matrix.',
       isLocked: false,
       isDemo: true,
     },

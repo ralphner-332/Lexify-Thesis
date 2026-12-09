@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-21T16:14:09.543Z",
+  "gitBranch": "main",
+  "dbSourceHash": "fc762806cac1a37c5ed83c91421d4979b912b4bcb07f4fb3b937696657f4f661",
+  "dbBackupPath": "D:\\Test\\Lexify-Thesis\\backups\\dev_v2_admin_pre_corrections_1795277649399.db",
+  "dbBackupHash": "a297592abbb9e7b7a84cb788f3472571cc0de83fe1eb18aa5474a3a4813fd440",
+  "counts": {
+    "activeOfficialV1": 315,
+    "supersededV1": 21,
+    "totalRetests": 336,
+    "expertEvaluations": 105,
+    "officialV2Evaluations": 0
+  },
+  "sourceHashes": {
+    "frontend/src/pages/admin/SubmissionsExplorer.tsx": "dc905176c1d7411a1684a38423e9afd66f55e6412992bc86323f03b816df0646",
+    "frontend/src/pages/admin/ModelComparisonDashboard.tsx": "8d2c370fbf2f5e1cc25b14d12bb1d2c14aa81d75e6604945192a36157008fe8c",
+    "frontend/src/pages/admin/ResearchExportReportPortal.tsx": "f815663cabbc8d2e38c2e8ad7466e40f9b8a94006504da7ae06e8b561cfe7d53",
+    "frontend/src/api/client.ts": "ddd811d86c7d6d0d2a3cae3fa2455338c5dfc15a3c2983c88b683a2ccbcf7d7f",
+    "src/services/export.service.ts": "9654ee62e2feb5a2f0d2a585f6ae806a871a8385becd1efbcc635ee4e037935c",
+    "src/controllers/export.controller.ts": "996cf26ac304db35a5e35e00116f262d2625af3c21ff03e84e9927fa5ee4647b",
+    "src/routes/export.routes.ts": "4a2407499e98f3a1169bd299223a6edea58cf52ac358c84497ab4a7d633852c2",
+    "src/services/ai-evaluator.service.ts": "57d3417dea5974ba6bc5a62719dbf4e0d894ff3ceec2d53aff1473da575f236b"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-11-20T19:08:45.748Z",
+  "gitCommit": "264075fd4cc9a8e1175a402a7edd637ef9ddd544 fix(client): handle empty or network error responses gracefully with clear connection troubleshooting advice",
+  "activeDbSha256": "fc762806cac1a37c5ed83c91421d4979b912b4bcb07f4fb3b937696657f4f661",
+  "primaryBackupDbSha256": "7b305ab9c9fb74aac142913d4841c3377e5f9453152d6bc96e534618b9ffd1a9",
+  "primaryBackupLocation": "D:\\Test\\Lexify-Thesis\\checkpoints\\v1-pre-v2-development\\dev.db.bak_v2_start",
+  "secondaryBackupLocation": "D:\\Test\\Lexify-Thesis\\backups\\LEXIFY_CHECKPOINT_2026-11-21_PRE_V2_DEVELOPMENT\\dev.db",
+  "v1ActiveEvaluationsCount": 315,
+  "v1ModelACount": 105,
+  "v1ModelBCount": 105,
+  "v1ModelCCount": 105,
+  "v1EvaluationRecordsSha256": "c4585b72484714853bcf9df39ce732e850a359f39dc8f9eb2fa66ea8693414a9",
+  "v1SupersededRecordsCount": 21,
+  "v1SupersededRecordsSha256": "9973f6e0c1d799fa8405775196fc3bd477a0d2bee2d92a8241a24c7d685590d6",
+  "expertEvaluationsCount": 105,
+  "expertEvaluationRecordsSha256": "717be25cdd7c338e6e426964c56828d5c552c527785372bb78518b8904b1e7e0",
+  "baselineOriginalEvaluationsCount": 315,
+  "baselineOriginalEvaluationsSha256": "42757debd6c3481a75a7acc66e55cf0a34d4b4960b87157507ee4454d7c9c7d5",
+  "preliminaryCalibrationEvaluationsCount": 45,
+  "sourceFileHashes": {
+    "src/services/text-analysis.service.ts": "d4ef72eb89c22dbeecac1375e9f30b0d740cd4d8ae28d18bb3029752a7406b7f",
+    "src/services/ai-evaluator.service.ts": "351f39432a662e63e60e6d2ecd5de1bb6385a46e3e488c84d396dc21bd7a1471",
+    "src/utils/scoring.ts": "2015256a1ae623b57605b6f8555d84ca211995eed37d2d68125046104439ff11",
+    "src/services/rubric.service.ts": "634d5630db4af895d910df3222f1d568e1f555768edbd825d4ccd18b423f8de9",
+    "src/services/agent-version.service.ts": "48f02e083f91b40ad7b5559ca3325364d52ac1dd4846c9d4593522f89c5f7ff0",
+    "src/services/model-config.service.ts": "94a1cf243b37ea017378ce1b355888947bb2180f76a1cf651ab6e69d53d5bfc9"
+  },
+  "rubricsCount": 37,
+  "agentVersionsCount": 3,
+  "modelConfigsCount": 3,
+  "status": "VERIFIED_IMMUTABLE"
+}

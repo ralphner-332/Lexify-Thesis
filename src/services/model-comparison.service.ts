@@ -1,4 +1,5 @@
 import { prisma } from '../lib/prisma';
+import { roundToCustomFivePoint, percentageToCustomFivePoint } from '../utils/scoring';
 
 export interface ModelComparisonCriterionMeans {
   form: number;
@@ -149,21 +150,14 @@ export class ModelComparisonService {
    * exactly 0.50 -> round down
    */
   static customRoundFivePoint(grade: number): number {
-    const clamped = Math.max(0, Math.min(5, grade));
-    const integerPart = Math.floor(clamped);
-    const fractionalPart = clamped - integerPart;
-    if (fractionalPart > 0.50 + 1e-12) {
-      return Math.min(5, integerPart + 1);
-    }
-    return integerPart;
+    return roundToCustomFivePoint(grade);
   }
 
   /**
    * Helper to compute custom-rounded 5-point grade from raw percentage (0-100)
    */
   static percentageToRoundedFivePoint(percentage: number): number {
-    const raw5Pt = (percentage / 100) * 5;
-    return ModelComparisonService.customRoundFivePoint(raw5Pt);
+    return percentageToCustomFivePoint(percentage);
   }
 
   /**
@@ -236,8 +230,13 @@ export class ModelComparisonService {
   }): Promise<QuestionLevelComparisonResult> {
     const isDemo = params.isDemo ?? false;
     const testSet = params.testSet || 'TEST_1';
-    const rawTag = params.agentVersionTag || (isDemo ? 'V2' : 'V1');
-    const versionTag = rawTag === 'V4' ? 'V2' : rawTag;
+    let defaultTag = 'V1';
+    if (!params.agentVersionTag) {
+      const activeVer = await prisma.agentVersion.findFirst({ where: { isActive: true } });
+      if (activeVer?.versionTag) defaultTag = activeVer.versionTag;
+    }
+    const rawTag = params.agentVersionTag || defaultTag;
+    const versionTag = rawTag;
     const matchedOnly = params.matchedOnly ?? false;
 
     // 1. Fetch questions for this testSet (or all if ALL)
@@ -535,8 +534,13 @@ export class ModelComparisonService {
   }): Promise<SummativeModelComparisonResult> {
     const isDemo = params.isDemo ?? false;
     const testSet = params.testSet || 'ALL';
-    const rawTag = params.agentVersionTag || (isDemo ? 'V2' : 'V1');
-    const versionTag = rawTag === 'V4' ? 'V2' : rawTag;
+    let defaultTag = 'V1';
+    if (!params.agentVersionTag) {
+      const activeVer = await prisma.agentVersion.findFirst({ where: { isActive: true } });
+      if (activeVer?.versionTag) defaultTag = activeVer.versionTag;
+    }
+    const rawTag = params.agentVersionTag || defaultTag;
+    const versionTag = rawTag;
     const matchedOnly = params.matchedOnly ?? false;
 
     // 1. Fetch available versions and testSets (scoped to current isDemo dataset)
@@ -628,17 +632,28 @@ export class ModelComparisonService {
     submittedSessionIds.forEach((sId) => {
       ['MODEL_A', 'MODEL_B', 'MODEL_C'].forEach((slot) => {
         const evals = sessionModelMap.get(`${sId}__${slot}`) || [];
-        // Check if all 10 expected questions exist for this session and model
+        // Check if all expected questions exist for this session and model
         const distinctQuestions = new Set(evals.map((e) => e.questionId));
-        if (distinctQuestions.size === 10) {
-          // Complete session: sum the 10 custom-rounded /5 grades
-          let sessionSum50 = 0;
+        let expectedCount = 15;
+        try {
+          const sessObj = filteredSubmittedSessions.find((s) => s.id === sId);
+          if (sessObj?.questionsSnapshot) {
+            const parsed = JSON.parse(sessObj.questionsSnapshot);
+            if (Array.isArray(parsed) && parsed.length > 0) expectedCount = parsed.length;
+          }
+        } catch {
+          expectedCount = 15;
+        }
+
+        if (distinctQuestions.size >= expectedCount) {
+          // Complete session: sum the custom-rounded /5 grades
+          let sessionSum = 0;
           evals.forEach((e) => {
             const raw = e.numericalScore ?? 0;
             const rnd = ModelComparisonService.percentageToRoundedFivePoint(raw);
-            sessionSum50 += rnd;
+            sessionSum += rnd;
           });
-          sessionStatsByModel[slot].sums50.push(sessionSum50);
+          sessionStatsByModel[slot].sums50.push(sessionSum);
           sessionStatsByModel[slot].completeCount++;
         } else {
           sessionStatsByModel[slot].incompleteCount++;
@@ -882,8 +897,8 @@ export class ModelComparisonService {
   ) {
     const isDemo = options.isDemo ?? false;
     const testSet = options.testSet || 'TEST_1';
-    const rawTag = options.agentVersionTag || (isDemo ? 'V2' : 'V1');
-    const versionTag = rawTag === 'V4' ? 'V2' : rawTag;
+    const rawTag = options.agentVersionTag || 'V1';
+    const versionTag = rawTag;
     const includePersonalData = options.includePersonalData ?? false;
 
     // Spreadsheet formula injection guard

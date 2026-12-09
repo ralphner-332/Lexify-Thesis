@@ -5,7 +5,7 @@ const rubric_service_1 = require("./services/rubric.service");
 const question_service_1 = require("./services/question.service");
 const prisma_1 = require("./lib/prisma");
 async function runFinalScoreCalibrationCeilingAudit() {
-    console.log('🧪 Starting YAWA Final Score Calibration & Ceiling Audit...\n');
+    console.log('🧪 Starting Lexify Final Score Calibration & Ceiling Audit...\n');
     const defaultRubric = await rubric_service_1.RubricService.getDefaultRubric();
     const questions = await question_service_1.QuestionService.listQuestions('ADMIN', false);
     console.assert(!!defaultRubric, 'Default rubric must exist');

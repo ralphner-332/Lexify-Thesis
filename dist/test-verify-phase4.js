@@ -44,7 +44,7 @@ async function verifyPhase4Behavior() {
             rationale: 'Double-blind expert feedback.',
             linkedRefinementIds: ['GAP-001'],
         },
-    }, { id: adminId, email: 'admin@yawa.local' });
+    }, { id: adminId, email: 'admin@lexify.local' });
     // Branch V3
     const v3 = await agent_version_service_1.AgentVersionService.branchNextVersion({
         parentVersionTag: 'V2',
@@ -58,10 +58,10 @@ async function verifyPhase4Behavior() {
             rationale: 'V2 post-iteration validation.',
             linkedRefinementIds: ['GAP-002'],
         },
-    }, { id: adminId, email: 'admin@yawa.local' });
+    }, { id: adminId, email: 'admin@lexify.local' });
     // Lock and activate V3
-    await agent_version_service_1.AgentVersionService.lockVersion(v3.id, { id: adminId, email: 'admin@yawa.local' });
-    await agent_version_service_1.AgentVersionService.activateVersion(v3.id, { id: adminId, email: 'admin@yawa.local' });
+    await agent_version_service_1.AgentVersionService.lockVersion(v3.id, { id: adminId, email: 'admin@lexify.local' });
+    await agent_version_service_1.AgentVersionService.activateVersion(v3.id, { id: adminId, email: 'admin@lexify.local' });
     // Create student session under V3 (Demo session for testing)
     const session = await assessment_session_service_1.AssessmentSessionService.getOrCreateActiveSession(studentId, true);
     const questions = JSON.parse((await prisma_1.prisma.assessmentSession.findUnique({ where: { id: session.id } })).questionsSnapshot);

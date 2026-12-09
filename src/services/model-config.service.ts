@@ -169,6 +169,7 @@ export class ModelConfigService {
    */
   static async getSystemSettings(): Promise<{
     studentDisplayModel: 'MODEL_A' | 'MODEL_B' | 'MODEL_C';
+    studentDisplayIteration: 'V1' | 'V2' | 'V3';
     accuracyLevel: 'STRICT' | 'STANDARD' | 'LENIENT';
     activeTestSet: string;
     testSetStatuses: Record<'TEST_1' | 'TEST_2' | 'TEST_3' | 'TEST_4', 'DRAFT' | 'ACTIVE' | 'ARCHIVED'>;
@@ -196,10 +197,15 @@ export class ModelConfigService {
       });
     }
 
-    let parsedStatuses = defaultStatuses;
+    let parsedStatuses: any = defaultStatuses;
+    let studentDisplayIteration: 'V1' | 'V2' | 'V3' = 'V3';
     if (setting.testSetStatuses) {
       try {
-        parsedStatuses = { ...defaultStatuses, ...JSON.parse(setting.testSetStatuses) };
+        const parsed = JSON.parse(setting.testSetStatuses);
+        if (parsed.studentDisplayIteration && ['V1', 'V2', 'V3'].includes(parsed.studentDisplayIteration)) {
+          studentDisplayIteration = parsed.studentDisplayIteration;
+        }
+        parsedStatuses = { ...defaultStatuses, ...parsed };
       } catch {
         parsedStatuses = defaultStatuses;
       }
@@ -207,6 +213,7 @@ export class ModelConfigService {
 
     return {
       studentDisplayModel: (setting.studentDisplayModel as any) || 'MODEL_A',
+      studentDisplayIteration,
       accuracyLevel: (setting.accuracyLevel as any) || 'STANDARD',
       activeTestSet: setting.activeTestSet || 'TEST_1',
       testSetStatuses: parsedStatuses,
@@ -219,6 +226,7 @@ export class ModelConfigService {
   static async updateSystemSettings(
     data: {
       studentDisplayModel?: 'MODEL_A' | 'MODEL_B' | 'MODEL_C';
+      studentDisplayIteration?: 'V1' | 'V2' | 'V3';
       accuracyLevel?: 'STRICT' | 'STANDARD' | 'LENIENT';
       activeTestSet?: string;
       testSetStatuses?: Record<string, 'DRAFT' | 'ACTIVE' | 'ARCHIVED'>;
@@ -228,9 +236,14 @@ export class ModelConfigService {
     const validSlots = ['MODEL_A', 'MODEL_B', 'MODEL_C'];
     const validLevels = ['STRICT', 'STANDARD', 'LENIENT'];
     const validSets = ['TEST_1', 'TEST_2', 'TEST_3', 'TEST_4'];
+    const validIterations = ['V1', 'V2', 'V3'];
 
     if (data.studentDisplayModel && !validSlots.includes(data.studentDisplayModel)) {
       throw new Error(`Invalid student display model slot: ${data.studentDisplayModel}`);
+    }
+
+    if (data.studentDisplayIteration && !validIterations.includes(data.studentDisplayIteration)) {
+      throw new Error(`Invalid student display iteration: ${data.studentDisplayIteration}`);
     }
 
     if (data.accuracyLevel && !validLevels.includes(data.accuracyLevel)) {
@@ -242,13 +255,17 @@ export class ModelConfigService {
     }
 
     const current = await this.getSystemSettings();
-    let updatedStatuses = current.testSetStatuses;
+    let updatedStatuses: any = { ...current.testSetStatuses };
 
     if (data.testSetStatuses) {
       updatedStatuses = {
-        ...current.testSetStatuses,
+        ...updatedStatuses,
         ...data.testSetStatuses,
       };
+    }
+
+    if (data.studentDisplayIteration) {
+      updatedStatuses.studentDisplayIteration = data.studentDisplayIteration;
     }
 
     const updated = await prisma.systemSetting.upsert({
@@ -275,6 +292,7 @@ export class ModelConfigService {
       entityId: 'global',
       details: {
         studentDisplayModel: updated.studentDisplayModel,
+        studentDisplayIteration: updatedStatuses.studentDisplayIteration || 'V3',
         accuracyLevel: updated.accuracyLevel,
         activeTestSet: updated.activeTestSet,
         testSetStatuses: updatedStatuses,
@@ -284,6 +302,7 @@ export class ModelConfigService {
 
     return {
       studentDisplayModel: updated.studentDisplayModel as 'MODEL_A' | 'MODEL_B' | 'MODEL_C',
+      studentDisplayIteration: (updatedStatuses.studentDisplayIteration as 'V1' | 'V2' | 'V3') || 'V3',
       accuracyLevel: updated.accuracyLevel as 'STRICT' | 'STANDARD' | 'LENIENT',
       activeTestSet: updated.activeTestSet,
       testSetStatuses: updatedStatuses,
@@ -295,6 +314,9 @@ export class ModelConfigService {
    * Modifies ONLY the target test without modifying any other tests.
    */
   static async publishTestSet(testSet: 'TEST_1' | 'TEST_2' | 'TEST_3' | 'TEST_4', adminUserId?: string) {
+    if (testSet === 'TEST_4') {
+      throw new Error('Test 4 has been archived and standardized out of active assessments. Only Tests 1, 2, and 3 are active for this study.');
+    }
     const current = await this.getSystemSettings();
     const newStatuses = { ...current.testSetStatuses };
 

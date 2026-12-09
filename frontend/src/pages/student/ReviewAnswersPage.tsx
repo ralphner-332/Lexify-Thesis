@@ -11,6 +11,7 @@ import {
   Send,
   Lock,
   Edit3,
+  Shield,
 } from 'lucide-react';
 
 export const ReviewAnswersPage: React.FC = () => {
@@ -114,7 +115,7 @@ export const ReviewAnswersPage: React.FC = () => {
               Review your essay answers
             </h1>
             <p className="text-xs text-slate-500 mt-1">
-              Verify all assigned Commercial Law questions before final submission.
+              Verify all assigned Philippine Partnership Law questions before final submission.
             </p>
           </div>
 
@@ -201,7 +202,7 @@ export const ReviewAnswersPage: React.FC = () => {
                 </div>
 
                 <button
-                  onClick={() => navigate(`/student/assessment?sessionId=${session.id}`)}
+                  onClick={() => navigate(`/student/assessment?sessionId=${session.id}&q=${idx}`)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-md transition whitespace-nowrap self-start md:self-center"
                 >
                   <Edit3 className="w-3.5 h-3.5 text-slate-400" />
@@ -248,6 +249,16 @@ export const ReviewAnswersPage: React.FC = () => {
               </h3>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                 You are about to submit your written essay responses for all {totalQuestions} questions. Once submitted, your answers will be evaluated and locked.
+              </p>
+            </div>
+
+            <div className="p-3 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-600 space-y-1">
+              <div className="font-semibold text-slate-800 flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                <span>Security & Data Privacy Acknowledgment</span>
+              </div>
+              <p className="leading-relaxed">
+                Submitted essay responses and assessment evaluations are securely recorded for authorized academic assessment and research purposes.
               </p>
             </div>
 

@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-11-23T16:50:39.078Z",
+  "checkpointName": "v3_dev_checkpoint_pre_reason_first_20261123",
+  "description": "V3 development state prior to implementing Reason-First Chain-of-Thought architecture and contrastive stance audit",
+  "databaseAudit": {
+    "v1Active": 315,
+    "v1Superseded": 21,
+    "expertCount": 105,
+    "v2Official": 315,
+    "v3Official": 0,
+    "officialSessionsCount": 7,
+    "totalOfficialDrafts": 105,
+    "officialQuestions": 15,
+    "officialStudents": [
+      {
+        "name": "Marie Molde",
+        "email": "marie.molde@urios.edu.ph"
+      },
+      {
+        "name": "Charles Sapon",
+        "email": "charles.sapon@urios.edu.ph"
+      },
+      {
+        "name": "Annie Castro",
+        "email": "annie.castro@urios.edu.ph"
+      },
+      {
+        "name": "Frank Prajes",
+        "email": "frank.prajes@urios.edu.ph"
+      },
+      {
+        "name": "Mariel Bayen",
+        "email": "mariel.bayen123@gmail.com"
+      },
+      {
+        "name": "Frances Bequilla",
+        "email": "frances.bequilla@urios.edu.ph"
+      },
+      {
+        "name": "James Autor",
+        "email": "james.autor@urios.edu.ph"
+      }
+    ]
+  },
+  "rubrics": [
+    "attorney-arac-v1-official",
+    "attorney-arac-v2-official",
+    "attorney-arac-v3-official"
+  ]
+}

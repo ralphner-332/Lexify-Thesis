@@ -13,6 +13,11 @@ export interface StudentSessionDTO {
   id: string;
   studentId: string;
   testSet: string;
+  testNumber?: number;
+  researchVersion?: string;
+  datasetType?: string;
+  answerSource?: string;
+  isDemo?: boolean;
   status: string;
   startedAt: Date;
   submittedAt: Date | null;
@@ -33,14 +38,14 @@ export class SessionDTO {
     }
 
     const firstQ = fullQuestions[0];
-    const sessionTestSet = firstQ?.testSet ||
+    const sessionTestSet = session.testSet || firstQ?.testSet ||
       (firstQ?.code?.startsWith('TEST2') ? 'TEST_2' :
        firstQ?.code?.startsWith('TEST3') ? 'TEST_3' :
        firstQ?.code?.startsWith('TEST4') ? 'TEST_4' : 'TEST_1');
 
     const sanitizedQuestions: StudentQuestionItemDTO[] = fullQuestions.map((q: any) => {
       const draft = draftsMap[q.id] || '';
-      const qTestSet = q.testSet ||
+      const qTestSet = q.testSet || session.testSet ||
         (q.code?.startsWith('TEST2') ? 'TEST_2' :
          q.code?.startsWith('TEST3') ? 'TEST_3' :
          q.code?.startsWith('TEST4') ? 'TEST_4' : 'TEST_1');
@@ -61,6 +66,11 @@ export class SessionDTO {
       id: session.id,
       studentId: session.studentId,
       testSet: sessionTestSet,
+      testNumber: session.testNumber !== undefined && session.testNumber !== null ? session.testNumber : (sessionTestSet === 'TEST_0' ? 0 : sessionTestSet === 'TEST_2' ? 2 : sessionTestSet === 'TEST_3' ? 3 : 1),
+      researchVersion: session.researchVersion || (sessionTestSet === 'TEST_0' ? 'V0' : 'V1'),
+      datasetType: session.datasetType || (sessionTestSet === 'TEST_0' ? 'PRELIMINARY_CALIBRATION' : (session.isDemo ? 'DEMO_TESTING' : 'OFFICIAL_STUDENT_EVALUATION')),
+      answerSource: session.answerSource || (sessionTestSet === 'TEST_0' ? 'ATTORNEY_REFERENCE' : (session.isDemo ? 'DEMO_STUDENT' : 'STUDENT_SUBMISSION')),
+      isDemo: Boolean(session.isDemo),
       status: session.status,
       startedAt: session.startedAt,
       submittedAt: session.submittedAt,

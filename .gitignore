@@ -6,6 +6,8 @@ frontend/node_modules/
 prisma/*.backup*
 prisma/*.corrupted*
 prisma/*_bak*
+prisma/dev.db.bak*
+backups/
 *.tmp*
 *.tmp[0-9]*
 

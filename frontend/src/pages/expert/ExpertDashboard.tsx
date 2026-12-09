@@ -73,7 +73,7 @@ export const ExpertDashboard: React.FC = () => {
             Independent Legal Evaluation Queue
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium">
-            FSUU College of Law — Criminal Law I Written Essay Research Protocol
+            FSUU College of Law — Philippine Partnership Law Written Essay Research Protocol
           </p>
         </div>
 

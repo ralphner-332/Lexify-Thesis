@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../../api/client';
 import { AdminEvaluation, SystemSettings } from '../../types';
-import { percentageToCustomFivePoint } from '../../utils/scoring';
+import { percentageToCustomFivePoint, isDecimalScoringRubric, getCriterionFeedbackMeta } from '../../utils/scoring';
+import { getCanonicalStudentOrder, naturalQuestionSort } from '../../utils/studentMapping';
 import {
   Search,
   ArrowRight,
@@ -11,11 +12,11 @@ import {
   ExternalLink,
   Layers,
   X,
-  Sparkles,
   AlertTriangle,
   Loader2,
   Download,
   FileText,
+  Cpu,
 } from 'lucide-react';
 
 interface SubmissionGroup {
@@ -27,58 +28,84 @@ interface SubmissionGroup {
   evaluations: AdminEvaluation[];
 }
 
+/**
+ * Validates whether an evaluation record belongs to a verified official student submission.
+ * Strictly excludes:
+ * - PRELIMINARY_CALIBRATION, DEMO_TESTING, PRELIMINARY_TESTING
+ * - DEMO sessions (isDemo: true)
+ * - TEST_0, testNumber = 0
+ * - V0 preliminary research version
+ * - Non-student answer sources (ATTORNEY_REFERENCE, DEMO_STUDENT, TESTING_PARTICIPANT)
+ * - Technical testing sessions
+ */
+export const isOfficialStudentSubmission = (item: {
+  datasetType?: string | null;
+  answerSource?: string | null;
+  testSet?: string | null;
+  testNumber?: number | null;
+  researchVersion?: string | null;
+  isDemo?: boolean | null;
+}): boolean => {
+  // 1. Exclude demo records (do NOT assume isDemo === false alone makes it official)
+  if (item.isDemo) return false;
+
+  // 2. Exclude preliminary calibration, demo, or preliminary testing
+  const dt = (item.datasetType || '').toUpperCase();
+  if (
+    !dt ||
+    dt.includes('CALIBRATION') ||
+    dt.includes('DEMO') ||
+    dt.includes('PRELIMINARY') ||
+    (dt !== 'OFFICIAL_STUDENT_EVALUATION' && dt !== 'OFFICIAL_STUDENT_RETEST')
+  ) {
+    return false;
+  }
+
+  // 3. Exclude non-student answer sources
+  const as = (item.answerSource || '').toUpperCase();
+  if (
+    !as ||
+    as.includes('ATTORNEY') ||
+    as.includes('DEMO') ||
+    as.includes('PARTICIPANT') ||
+    as !== 'STUDENT_SUBMISSION'
+  ) {
+    return false;
+  }
+
+  // 4. Exclude Test 0 or testNumber = 0
+  if (item.testSet === 'TEST_0' || item.testNumber === 0) {
+    return false;
+  }
+
+  // 5. Exclude preliminary evaluator version V0
+  const rv = (item.researchVersion || '').toUpperCase();
+  if (rv === 'V0') {
+    return false;
+  }
+
+  // 6. Test sets must be reserved official student test sets (TEST_1, TEST_2, TEST_3)
+  if (item.testSet && !['TEST_1', 'TEST_2', 'TEST_3'].includes(item.testSet)) {
+    return false;
+  }
+
+  return true;
+};
+
 export const SubmissionsExplorer: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [evaluations, setEvaluations] = useState<AdminEvaluation[]>([]);
   const [settings, setSettings] = useState<SystemSettings>({
     studentDisplayModel: 'MODEL_A',
     accuracyLevel: 'STANDARD',
   });
   const [loading, setLoading] = useState(true);
+  const [selectedIteration, setSelectedIteration] = useState<'V1' | 'V2' | 'V3'>('V3');
+  const [inspectModelSlot, setInspectModelSlot] = useState<'MODEL_A' | 'MODEL_B' | 'MODEL_C'>('MODEL_A');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSubmission, setSelectedSubmission] = useState<SubmissionGroup | null>(null);
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
   const [inspectModalOpen, setInspectModalOpen] = useState(false);
-
-  // Reuse Answers for V4 state
-  const [reusedMap, setReusedMap] = useState<
-    Record<
-      string,
-      {
-        targetSessionId: string;
-        targetAgentVersion: string;
-        createdAt: string;
-        evaluationsCount?: number;
-        isComplete?: boolean;
-      }
-    >
-  >({});
-  const [sessionToReuse, setSessionToReuse] = useState<SubmissionGroup | null>(null);
-  const [confirmedMockup, setConfirmedMockup] = useState(false);
-  const [reuseModalOpen, setReuseModalOpen] = useState(false);
-  const [reusing, setReusing] = useState(false);
-  const [reuseElapsedSeconds, setReuseElapsedSeconds] = useState(0);
-  const [activeJob, setActiveJob] = useState<{
-    jobId?: string;
-    targetSessionId?: string;
-    status: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
-    completedEvaluations: number;
-    totalEvaluations: number;
-    currentModel: string | null;
-    currentQuestionCode: string | null;
-    errorMessage: string | null;
-  } | null>(null);
-  const [reuseResult, setReuseResult] = useState<{
-    alreadyReused: boolean;
-    originalSessionId: string;
-    newSessionId: string;
-    sourceAgentVersion: string;
-    targetAgentVersion: string;
-    evaluationsCount: number;
-    testSet: string;
-    studentName: string;
-  } | null>(null);
-  const [resultModalOpen, setResultModalOpen] = useState(false);
-  const pollIntervalRef = React.useRef<any>(null);
 
   // Export Student Answers to PDF state
   const [exportModalOpen, setExportModalOpen] = useState(false);
@@ -94,17 +121,15 @@ export const SubmissionsExplorer: React.FC = () => {
   async function loadData() {
     setLoading(true);
     try {
-      const [evalRes, settingsRes, reusedRes] = await Promise.all([
-        api.evaluations.getAdminList({ limit: 2000 }),
+      const [evalRes, settingsRes] = await Promise.all([
+        api.evaluations.getAdminList({ dataset: 'RESEARCH', limit: 2000 }),
         api.models.getSettings(),
-        api.sessions.getReusedMap(),
       ]);
-      setEvaluations(evalRes.data?.evaluations || []);
+      const rawEvals = evalRes.data?.evaluations || [];
+      const officialEvals = rawEvals.filter((e) => isOfficialStudentSubmission(e));
+      setEvaluations(officialEvals);
       if (settingsRes.data) {
         setSettings(settingsRes.data);
-      }
-      if (reusedRes?.data) {
-        setReusedMap(reusedRes.data);
       }
     } catch (err) {
       console.error('Failed to load submissions:', err);
@@ -113,26 +138,69 @@ export const SubmissionsExplorer: React.FC = () => {
     }
   }
 
-
-  // Group by session
+  // Group by session for the selected research iteration
   const sessionGroups: SubmissionGroup[] = React.useMemo(() => {
-    const map = new Map<string, SubmissionGroup>();
-
-    evaluations.forEach((e) => {
-      if (!map.has(e.sessionId)) {
-        map.set(e.sessionId, {
-          sessionId: e.sessionId,
-          studentId: e.studentId,
-          studentName: e.studentName || 'Student',
-          studentEmail: e.studentEmail || 'student@example.com',
-          submittedAt: e.createdAt,
-          evaluations: [],
-        });
+    // 1. Partition evaluations strictly by selectedIteration to avoid cross-iteration collision
+    const filteredEvals = evaluations.filter((e) => {
+      if (!isOfficialStudentSubmission(e)) return false;
+      const v = (e.researchVersion || 'V1').toUpperCase();
+      if (selectedIteration === 'V1') {
+        return (v === 'V1' || v === 'V1.0' || v === 'V1.0_RETEST') && !e.isSuperseded;
       }
-      map.get(e.sessionId)!.evaluations.push(e);
+      if (selectedIteration === 'V2') {
+        return (v === 'V2' || v === 'V2.0') && !e.isSuperseded;
+      }
+      if (selectedIteration === 'V3') {
+        return (v === 'V3' || v === 'V3.0') && !e.isSuperseded;
+      }
+      return false;
     });
 
-    return Array.from(map.values())
+    const map = new Map<string, {
+      group: SubmissionGroup;
+      evals: AdminEvaluation[];
+    }>();
+
+    filteredEvals.forEach((e) => {
+      if (!map.has(e.sessionId)) {
+        map.set(e.sessionId, {
+          group: {
+            sessionId: e.sessionId,
+            studentId: e.studentId,
+            studentName: e.studentName || 'Student',
+            studentEmail: e.studentEmail || 'student@example.com',
+            submittedAt: e.createdAt,
+            evaluations: [],
+          },
+          evals: [],
+        });
+      }
+      map.get(e.sessionId)!.evals.push(e);
+    });
+
+    const groups: SubmissionGroup[] = [];
+    map.forEach(({ group, evals }) => {
+      // Prioritize retest evaluations over historical uncalibrated evaluations
+      const retests = evals.filter((e) => (e.datasetType || '').toUpperCase() === 'OFFICIAL_STUDENT_RETEST');
+      const targetEvals = retests.length > 0 ? retests : evals;
+      // Deduplicate by questionId and modelSlot keeping the latest evaluation
+      const sortedEvals = [...targetEvals].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+      const deduplicated: AdminEvaluation[] = [];
+      const seenSlots = new Set<string>();
+      for (const ev of sortedEvals) {
+        const key = `${ev.questionId}_${ev.modelSlot || 'MODEL_A'}`;
+        if (!seenSlots.has(key)) {
+          seenSlots.add(key);
+          deduplicated.push(ev);
+        }
+      }
+      group.evaluations = deduplicated;
+      groups.push(group);
+    });
+
+    return groups
       .filter((group) => {
         if (!searchQuery.trim()) return true;
         const q = searchQuery.toLowerCase();
@@ -143,11 +211,68 @@ export const SubmissionsExplorer: React.FC = () => {
         );
       })
       .sort((a, b) => {
-        const nameCmp = a.studentName.localeCompare(b.studentName, undefined, { sensitivity: 'base' });
-        if (nameCmp !== 0) return nameCmp;
-        return a.studentEmail.localeCompare(b.studentEmail, undefined, { sensitivity: 'base' });
+        const orderA = getCanonicalStudentOrder(a.studentId, a.sessionId, a.studentName);
+        const orderB = getCanonicalStudentOrder(b.studentId, b.sessionId, b.studentName);
+        if (orderA !== orderB) return orderA - orderB;
+        return a.studentName.localeCompare(b.studentName);
       });
-  }, [evaluations, searchQuery]);
+  }, [evaluations, selectedIteration, searchQuery]);
+
+  // Dynamically derive active submission for selected session under currently active research iteration
+  const selectedSubmission = React.useMemo(() => {
+    if (!selectedSessionId) return null;
+    return sessionGroups.find((g) => g.sessionId === selectedSessionId) || null;
+  }, [sessionGroups, selectedSessionId]);
+
+  const lastHandledDeepLinkRef = React.useRef<string | null>(null);
+
+  // Deep-link auto-open for inspect action from Admin Dashboard
+  useEffect(() => {
+    const targetSessionId = searchParams.get('sessionId');
+    const targetEvalId = searchParams.get('evalId');
+    const targetSlot = searchParams.get('slot') as 'MODEL_A' | 'MODEL_B' | 'MODEL_C' | null;
+    const targetVersion = searchParams.get('version');
+
+    if (!targetSessionId && !targetEvalId) return;
+
+    const deepLinkKey = `${targetSessionId || ''}_${targetEvalId || ''}_${targetSlot || ''}_${targetVersion || ''}`;
+    if (lastHandledDeepLinkRef.current === deepLinkKey) return;
+
+    if (evaluations.length > 0) {
+      const matchingEval = evaluations.find(
+        (e) => (targetEvalId && e.id === targetEvalId) || (targetSessionId && e.sessionId === targetSessionId)
+      );
+
+      let effectiveVersion: 'V1' | 'V2' | 'V3' = 'V3';
+      if (targetVersion) {
+        const tv = targetVersion.toUpperCase();
+        if (tv.startsWith('V1')) effectiveVersion = 'V1';
+        else if (tv.startsWith('V2')) effectiveVersion = 'V2';
+        else if (tv.startsWith('V3')) effectiveVersion = 'V3';
+      } else if (matchingEval) {
+        const rv = (matchingEval.researchVersion || '').toUpperCase();
+        if (rv === 'V1' || rv === 'V1.0' || rv === 'V1.0_RETEST') {
+          effectiveVersion = 'V1';
+        } else if (rv === 'V2' || rv === 'V2.0') {
+          effectiveVersion = 'V2';
+        } else if (rv === 'V3' || rv === 'V3.0') {
+          effectiveVersion = 'V3';
+        }
+      }
+
+      setSelectedIteration(effectiveVersion);
+
+      const sessId = targetSessionId || matchingEval?.sessionId;
+      if (sessId) {
+        setSelectedSessionId(sessId);
+        if (targetSlot) {
+          setInspectModelSlot(targetSlot);
+        }
+        setInspectModalOpen(true);
+        lastHandledDeepLinkRef.current = deepLinkKey;
+      }
+    }
+  }, [evaluations, searchParams, setSearchParams]);
 
   // Unique original students for individual export dropdown
   const originalStudents = React.useMemo(() => {
@@ -161,6 +286,10 @@ export const SubmissionsExplorer: React.FC = () => {
   }, [sessionGroups]);
 
   const handleDownloadPdf = async (testSet: 'TEST_1' | 'TEST_2', studentId?: string, sessionId?: string) => {
+    if (sessionGroups.length === 0) {
+      alert('No official student submissions available to export.');
+      return;
+    }
     try {
       setExportingPdf(true);
       const blob = await api.exports.getStudentAnswersPDF({
@@ -187,141 +316,20 @@ export const SubmissionsExplorer: React.FC = () => {
     }
   };
 
-  const handleExportSingle = async (sub: SubmissionGroup) => {
-    const testSet =
-      sub.evaluations[0]?.questionSnapshot?.testSet ||
-      (sub.evaluations[0]?.questionSnapshot?.code?.startsWith('TEST2')
-        ? 'TEST_2'
-        : 'TEST_1');
-    await handleDownloadPdf(testSet as 'TEST_1' | 'TEST_2', sub.studentId, sub.sessionId);
-  };
-
-  const openInspect = (sub: SubmissionGroup) => {
-    setSelectedSubmission(sub);
-    setInspectModalOpen(true);
-  };
-
-  const startPolling = (
-    jobIdOrSessionId: string,
-    targetStudentName: string,
-    targetTestSet: string,
-    sourceSessionId: string
-  ) => {
-    if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
-
-    pollIntervalRef.current = setInterval(async () => {
-      try {
-        const statusRes = await api.sessions.getReuseJobStatus(jobIdOrSessionId);
-        if (statusRes.data) {
-          const job = statusRes.data;
-          setActiveJob(job);
-
-          if (job.status === 'COMPLETED' || job.completedEvaluations >= 30) {
-            clearInterval(pollIntervalRef.current);
-            pollIntervalRef.current = null;
-            setReusing(false);
-            setReuseModalOpen(false);
-
-            setReuseResult({
-              alreadyReused: false,
-              originalSessionId: sourceSessionId,
-              newSessionId: job.targetSessionId,
-              sourceAgentVersion: 'V1',
-              targetAgentVersion: 'V2',
-              evaluationsCount: job.completedEvaluations || 30,
-              testSet: targetTestSet,
-              studentName: targetStudentName,
-            });
-            setResultModalOpen(true);
-            await loadData();
-          } else if (job.status === 'FAILED' && !job.isRunning) {
-            clearInterval(pollIntervalRef.current);
-            pollIntervalRef.current = null;
-          }
-        }
-      } catch (pollErr: any) {
-        console.error('Error polling evaluation job status:', pollErr);
-      }
-    }, 2000);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
-    };
-  }, []);
-
-  const executeReuse = async () => {
-    if (!sessionToReuse || !confirmedMockup) return;
-    setReusing(true);
-    setReuseElapsedSeconds(0);
-
-    const testSet =
-      sessionToReuse.evaluations[0]?.questionSnapshot?.testSet ||
-      (sessionToReuse.evaluations[0]?.questionSnapshot?.code?.startsWith('TEST2')
-        ? 'TEST_2'
-        : sessionToReuse.evaluations[0]?.questionSnapshot?.code?.startsWith('TEST3')
-        ? 'TEST_3'
-        : sessionToReuse.evaluations[0]?.questionSnapshot?.code?.startsWith('TEST4')
-        ? 'TEST_4'
-        : 'TEST_1');
-
-    const timer = setInterval(() => {
-      setReuseElapsedSeconds((prev) => prev + 1);
-    }, 1000);
-
-    try {
-      const res = await api.sessions.reuseAnswersForV2(sessionToReuse.sessionId, {
-        confirmedMockupClassification: true,
-      });
-
-      // If already complete (30/30)
-      if (
-        res.isComplete ||
-        res.status === 'COMPLETED' ||
-        (res.alreadyReused && (res.evaluationsCount ?? 0) >= 30)
-      ) {
-        clearInterval(timer);
-        setReusing(false);
-        setReuseModalOpen(false);
-        setReuseResult({
-          alreadyReused: true,
-          originalSessionId: res.originalSessionId,
-          newSessionId: res.newSessionId,
-          sourceAgentVersion: res.sourceAgentVersion || 'V1',
-          targetAgentVersion: res.targetAgentVersion || 'V2',
-          evaluationsCount: res.evaluationsCount || 30,
-          testSet,
-          studentName: sessionToReuse.studentName,
-        });
-        setResultModalOpen(true);
-        await loadData();
-        return;
-      }
-
-      // If in progress or resuming
-      setActiveJob({
-        jobId: res.jobId,
-        targetSessionId: res.newSessionId,
-        status: 'PROCESSING',
-        completedEvaluations: res.completedEvaluations || 0,
-        totalEvaluations: res.totalEvaluations || 30,
-        currentModel: null,
-        currentQuestionCode: null,
-        errorMessage: null,
-      });
-
-      startPolling(
-        res.jobId || res.newSessionId,
-        sessionToReuse.studentName,
-        testSet,
-        sessionToReuse.sessionId
-      );
-    } catch (err: any) {
-      clearInterval(timer);
-      setReusing(false);
-      alert('Failed to initiate V2 Evaluation: ' + (err.message || 'Unknown error'));
+  const closeInspectModal = () => {
+    setInspectModalOpen(false);
+    setSelectedSessionId(null);
+    setInspectModelSlot('MODEL_A');
+    lastHandledDeepLinkRef.current = null;
+    if (searchParams.get('evalId') || searchParams.get('sessionId') || searchParams.get('slot') || searchParams.get('version')) {
+      setSearchParams({}, { replace: true });
     }
+  };
+
+  const openInspect = (sub: SubmissionGroup, slot?: 'MODEL_A' | 'MODEL_B' | 'MODEL_C') => {
+    setSelectedSessionId(sub.sessionId);
+    setInspectModelSlot(slot || 'MODEL_A');
+    setInspectModalOpen(true);
   };
 
   const displaySlot = settings.studentDisplayModel || 'MODEL_A';
@@ -329,17 +337,11 @@ export const SubmissionsExplorer: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto py-2">
       {/* Header */}
-      <div className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div>
-          <div className="text-xs text-slate-500 font-medium mb-1">
-            Student Assessment Sessions · Submissions Management
-          </div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">
             Student Submissions
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Review completed student assessment submissions and inspect student-facing evaluation results.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -356,18 +358,51 @@ export const SubmissionsExplorer: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setExportModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition shadow-xs"
-            title="Export original student answers for TEST 1 and TEST 2 to PDF"
+            onClick={() => navigate('/admin/submissions/explorer')}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-semibold text-xs bg-slate-900 hover:bg-slate-800 text-white transition shadow-xs cursor-pointer"
+            title="Inspect all three local models side-by-side"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Export Student Answers to PDF</span>
+            <Layers className="w-3.5 h-3.5" />
+            <span>Multi-Model Comparison</span>
           </button>
         </div>
       </div>
 
       {/* Submissions Table */}
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        {/* Research Iteration Selector Tabs */}
+        <div className="p-3 border-b border-slate-200 bg-slate-100/70 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-slate-700">Research Iteration:</span>
+            <div className="inline-flex rounded-md shadow-xs bg-white p-0.5 border border-slate-200">
+              {(['V1', 'V2', 'V3'] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setSelectedIteration(v)}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded transition cursor-pointer ${
+                    selectedIteration === v
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  }`}
+                >
+                  {v === 'V1' ? 'Iteration 1 (V1)' : v === 'V2' ? 'Iteration 2 (V2)' : 'Iteration 3 (V3)'}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="text-[11px] text-slate-500 font-medium">
+            Active Dataset:{' '}
+            <span className="font-semibold text-slate-800">
+              {selectedIteration === 'V1'
+                ? 'Official V1 Baseline (315 Evaluations)'
+                : selectedIteration === 'V2'
+                ? 'Official V2 Refined (Ready for Execution)'
+                : 'Official V3 Post-Refinement'}
+            </span>
+          </div>
+        </div>
+
         <div className="p-4 border-b border-slate-200 bg-slate-50/50 flex justify-between items-center text-xs">
           <span className="font-bold text-slate-900">
             Recorded Submissions ({sessionGroups.length})
@@ -380,9 +415,19 @@ export const SubmissionsExplorer: React.FC = () => {
         {loading ? (
           <div className="p-12 text-center text-slate-400 text-xs">Loading submissions...</div>
         ) : sessionGroups.length === 0 ? (
-          <div className="p-12 text-center text-slate-500 text-xs">
-            <p className="font-medium text-slate-700">No student submissions recorded yet.</p>
-            <p className="text-slate-400 mt-1">Submitted student essays will appear here.</p>
+          <div className="p-12 text-center text-slate-500 text-xs space-y-1">
+            <p className="font-semibold text-slate-700 text-sm">
+              {selectedIteration === 'V1'
+                ? 'No official student submissions yet.'
+                : selectedIteration === 'V2'
+                ? 'No official Iteration 2 (V2) evaluations recorded yet.'
+                : 'No official Iteration 3 (V3) evaluations recorded yet.'}
+            </p>
+            <p className="text-slate-500">
+              {selectedIteration === 'V1'
+                ? 'Student submissions will appear here once official testing begins.'
+                : `Run the official ${selectedIteration} evaluation pipeline to populate student evaluations.`}
+            </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -404,14 +449,22 @@ export const SubmissionsExplorer: React.FC = () => {
                     (e) => e.modelSlot === displaySlot || (!e.modelSlot && displaySlot === 'MODEL_A')
                   );
                   const uniqueQuestionsCount = new Set(sub.evaluations.map((e) => e.questionId)).size;
+                  const isSubDecimal = displayEvals.some((e: any) => isDecimalScoringRubric(e));
 
-                  // Overall Assessment Score = SUM of final question grades (whole numbers 0 - 5 each -> total 0 - 50)
+                  // Overall Assessment Score = SUM of final question grades
                   const totalOverallScore = displayEvals.reduce(
-                    (sum, e) =>
-                      sum +
-                      (e.roundedScore !== undefined
-                        ? e.roundedScore
-                        : percentageToCustomFivePoint(e.numericalScore ?? 0)),
+                    (sum, e) => {
+                      if (isSubDecimal) {
+                        const s = e.finalScore ?? (e.numericalScore !== undefined && e.numericalScore <= 5 ? e.numericalScore : (e.numericalScore ? (e.numericalScore / 100) * 5 : 0));
+                        return sum + Number(s);
+                      }
+                      return (
+                        sum +
+                        (e.roundedScore !== undefined
+                          ? e.roundedScore
+                          : percentageToCustomFivePoint(e.numericalScore ?? 0))
+                      );
+                    },
                     0
                   );
 
@@ -441,9 +494,13 @@ export const SubmissionsExplorer: React.FC = () => {
                       <td className="py-3.5 px-4">
                         <div className="flex items-baseline gap-1 font-mono">
                           <span className="text-base font-bold text-slate-900">
-                            {totalOverallScore}
+                            {isSubDecimal ? totalOverallScore.toFixed(2) : totalOverallScore}
                           </span>
-                          <span className="text-xs text-slate-400">/ 50</span>
+                          <span className="text-xs text-slate-400">
+                            / {isSubDecimal
+                              ? (uniqueQuestionsCount === 15 ? '75.00' : (uniqueQuestionsCount * 5).toFixed(2))
+                              : (uniqueQuestionsCount > 0 ? uniqueQuestionsCount * 5 : 50)}
+                          </span>
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
@@ -453,88 +510,17 @@ export const SubmissionsExplorer: React.FC = () => {
                         </span>
                       </td>
                       <td className="py-3.5 px-6 text-right space-x-2 whitespace-nowrap">
-                        {/* Reuse Answers for V4 Button */}
-                        {reusedMap[sub.sessionId] ? (
-                          reusedMap[sub.sessionId].isComplete ? (
-                            <button
-                              onClick={() => {
-                                const reused = reusedMap[sub.sessionId];
-                                const testSet =
-                                  sub.evaluations[0]?.questionSnapshot?.testSet ||
-                                  (sub.evaluations[0]?.questionSnapshot?.code?.startsWith('TEST2')
-                                    ? 'TEST_2'
-                                    : sub.evaluations[0]?.questionSnapshot?.code?.startsWith('TEST3')
-                                    ? 'TEST_3'
-                                    : sub.evaluations[0]?.questionSnapshot?.code?.startsWith('TEST4')
-                                    ? 'TEST_4'
-                                    : 'TEST_1');
-
-                                setReuseResult({
-                                  alreadyReused: true,
-                                  originalSessionId: sub.sessionId,
-                                  newSessionId: reused.targetSessionId,
-                                  sourceAgentVersion: 'V1',
-                                  targetAgentVersion: reused.targetAgentVersion || 'V2',
-                                  evaluationsCount: reused.evaluationsCount || 30,
-                                  testSet,
-                                  studentName: sub.studentName,
-                                });
-                                setResultModalOpen(true);
-                              }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-md font-semibold text-[11px] transition shadow-xs"
-                              title="Mockup session fully evaluated under V2 Official. Click to view demonstration results."
-                            >
-                              <CheckCircle className="w-3 h-3 text-emerald-600" />
-                              <span>Reused for V2 (30/30)</span>
-                            </button>
-                          ) : (
-                            <button
-                              onClick={() => {
-                                setSessionToReuse(sub);
-                                setConfirmedMockup(true);
-                                setReuseModalOpen(true);
-                              }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-md font-semibold text-[11px] transition shadow-xs animate-pulse"
-                              title={`Interrupted evaluation (${reusedMap[sub.sessionId].evaluationsCount || 0}/30 completed). Click to resume missing evaluations.`}
-                            >
-                              <Sparkles className="w-3 h-3 text-amber-600" />
-                              <span>Resume V2 ({reusedMap[sub.sessionId].evaluationsCount || 0}/30)</span>
-                            </button>
-                          )
-                        ) : !sub.evaluations[0]?.isDemo ? (
-                          <button
-                            onClick={() => {
-                              setSessionToReuse(sub);
-                              setConfirmedMockup(false);
-                              setReuseModalOpen(true);
-                            }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 rounded-md font-semibold text-[11px] transition shadow-xs"
-                            title="Reuse submitted mockup answers to test active Agent Version V2 Official"
-                          >
-                            <Sparkles className="w-3 h-3 text-indigo-600" />
-                            <span>Reuse Answers for V2 Official</span>
-                          </button>
-                        ) : (
+                        {sub.evaluations[0]?.isDemo && (
                           <span className="inline-flex items-center text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
                             Demo Session
                           </span>
                         )}
 
                         <button
-                          type="button"
-                          onClick={() => handleExportSingle(sub)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md font-medium text-[11px] transition shadow-xs"
-                          title="Export this student's original submitted answers to PDF"
-                        >
-                          <FileText className="w-3 h-3 text-indigo-600" />
-                          <span>PDF</span>
-                        </button>
-
-                        <button
                           onClick={() => openInspect(sub)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md font-medium text-[11px] transition"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md font-medium text-[11px] transition shadow-xs cursor-pointer"
                         >
-                          <Eye className="w-3 h-3" />
+                          <Eye className="w-3 h-3 text-slate-500" />
                           <span>Inspect</span>
                         </button>
                         <button
@@ -570,25 +556,38 @@ export const SubmissionsExplorer: React.FC = () => {
 
       {/* Inspect Submission Modal */}
       {inspectModalOpen && selectedSubmission && (() => {
-        const displayEvals = selectedSubmission.evaluations.filter(
-          (e) => e.modelSlot === displaySlot || (!e.modelSlot && displaySlot === 'MODEL_A')
+        const currentSlotEvals = selectedSubmission.evaluations.filter(
+          (e) => e.modelSlot === inspectModelSlot || (!e.modelSlot && inspectModelSlot === 'MODEL_A')
         );
+        const displayEvals = currentSlotEvals.length > 0
+          ? currentSlotEvals
+          : selectedSubmission.evaluations.filter(
+              (e) => e.modelSlot === displaySlot || (!e.modelSlot && displaySlot === 'MODEL_A')
+            );
+        const isModalDecimal = displayEvals.some((e: any) => isDecimalScoringRubric(e));
         const modalOverallScore = displayEvals.reduce(
-          (sum, e) =>
-            sum +
-            (e.roundedScore !== undefined
-              ? e.roundedScore
-              : percentageToCustomFivePoint(e.numericalScore ?? 0)),
+          (sum, e) => {
+            if (isModalDecimal) {
+              const s = e.finalScore ?? (e.numericalScore !== undefined && e.numericalScore <= 5 ? e.numericalScore : (e.numericalScore ? (e.numericalScore / 100) * 5 : 0));
+              return sum + Number(s);
+            }
+            return (
+              sum +
+              (e.roundedScore !== undefined
+                ? e.roundedScore
+                : percentageToCustomFivePoint(e.numericalScore ?? 0))
+            );
+          },
           0
         );
 
-        // Sort questions deterministically Q01 -> Q10
+        // Sort questions deterministically Q01 -> Q15 using natural numeric ordering
         const sortedQuestionIds = Array.from(new Set(selectedSubmission.evaluations.map((e) => e.questionId))).sort((a, b) => {
           const evalA = selectedSubmission.evaluations.find((e) => e.questionId === a);
           const evalB = selectedSubmission.evaluations.find((e) => e.questionId === b);
           const codeA = evalA?.questionSnapshot?.code || '';
           const codeB = evalB?.questionSnapshot?.code || '';
-          return codeA.localeCompare(codeB, undefined, { numeric: true });
+          return naturalQuestionSort(codeA, codeB);
         });
 
         return (
@@ -607,31 +606,93 @@ export const SubmissionsExplorer: React.FC = () => {
                   </h3>
                 </div>
 
-                <div className="flex items-center gap-5">
+                <div className="flex items-center gap-4">
                   <div className="text-right bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-md">
                     <div className="text-[10px] uppercase font-bold text-slate-500">
-                      Overall Score ({displaySlot})
+                      Overall Score ({inspectModelSlot})
                     </div>
                     <div className="font-mono text-base font-bold text-slate-900">
-                      {modalOverallScore} <span className="text-xs font-normal text-slate-400">/ 50</span>
+                      {isModalDecimal ? modalOverallScore.toFixed(2) : modalOverallScore}{' '}
+                      <span className="text-xs font-normal text-slate-400">
+                        / {isModalDecimal ? (sortedQuestionIds.length === 15 ? '75.00' : (sortedQuestionIds.length * 5).toFixed(2)) : (sortedQuestionIds.length === 15 ? 75 : 50)}
+                      </span>
                     </div>
                   </div>
 
                   <button
-                    type="button"
-                    onClick={() => handleExportSingle(selectedSubmission)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md transition shadow-xs"
-                    title="Export this student's answers to PDF"
-                  >
-                    <FileText className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>Export PDF</span>
-                  </button>
-
-                  <button
-                    onClick={() => setInspectModalOpen(false)}
-                    className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md"
+                    onClick={closeInspectModal}
+                    className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition cursor-pointer"
+                    title="Close Inspect Modal"
+                    aria-label="Close Inspect Modal"
                   >
                     <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Model Comparison Tabs */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between bg-slate-100 p-2.5 rounded-lg border border-slate-200 gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-slate-700 flex items-center gap-1">
+                    <Cpu className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Inspecting Model:</span>
+                  </span>
+                  <div className="inline-flex rounded-md shadow-2xs border border-slate-200 p-0.5 bg-white">
+                    {[
+                      { slot: 'MODEL_A', label: 'Meta Llama 3.2 3B', short: 'Llama 3.2' },
+                      { slot: 'MODEL_B', label: 'Microsoft Phi-4-mini 3.8B', short: 'Phi-4-mini' },
+                      { slot: 'MODEL_C', label: 'Google Gemma 2 2B', short: 'Gemma 2' },
+                    ].map((m) => {
+                      const isSelected = inspectModelSlot === m.slot;
+                      return (
+                        <button
+                          key={m.slot}
+                          type="button"
+                          onClick={() => setInspectModelSlot(m.slot as any)}
+                          className={`px-3 py-1 text-xs font-medium rounded transition cursor-pointer ${
+                            isSelected
+                              ? 'bg-slate-900 text-white shadow-xs font-semibold'
+                              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                          }`}
+                        >
+                          {m.short}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="text-slate-500 font-semibold">Iteration:</span>
+                  <span className="font-mono font-bold text-xs bg-indigo-50 text-indigo-800 border border-indigo-200 px-2 py-0.5 rounded">
+                    {displayEvals[0]?.researchVersion || selectedIteration}
+                  </span>
+                  <div className="inline-flex rounded-md border border-slate-200 p-0.5 bg-white ml-1">
+                    {(['V1', 'V2', 'V3'] as const).map((it) => (
+                      <button
+                        key={it}
+                        type="button"
+                        onClick={() => setSelectedIteration(it)}
+                        className={`px-2 py-0.5 text-xs font-semibold rounded transition cursor-pointer ${
+                          selectedIteration === it
+                            ? 'bg-indigo-600 text-white shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                        }`}
+                      >
+                        {it}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeInspectModal();
+                      navigate(`/admin/submissions/explorer?sessionId=${selectedSubmission.sessionId}`);
+                    }}
+                    className="inline-flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-800 font-semibold ml-2 cursor-pointer"
+                  >
+                    <span>Full 3-Model Explorer</span>
+                    <ExternalLink className="w-3 h-3" />
                   </button>
                 </div>
               </div>
@@ -640,13 +701,18 @@ export const SubmissionsExplorer: React.FC = () => {
               <div className="space-y-4">
                 {sortedQuestionIds.map((qId, idx) => {
                   const qEvals = selectedSubmission.evaluations.filter((e) => e.questionId === qId);
-                  const displayEval = qEvals.find((e) => e.modelSlot === displaySlot) || qEvals[0];
+                  const displayEval = qEvals.find((e) => e.modelSlot === inspectModelSlot) || qEvals[0];
                   const qSnap = displayEval?.questionSnapshot || {};
                   const criteria = displayEval?.criterionScores || [];
-                  const questionGrade =
-                    displayEval?.roundedScore !== undefined
-                      ? displayEval.roundedScore
-                      : percentageToCustomFivePoint(displayEval?.numericalScore || 0);
+                  const isEvalDecimal = isDecimalScoringRubric(displayEval);
+                  const questionGrade = isEvalDecimal
+                    ? Number(displayEval?.finalScore ?? (displayEval?.numericalScore !== undefined && displayEval.numericalScore <= 5 ? displayEval.numericalScore : ((displayEval?.numericalScore || 0) / 100) * 5)).toFixed(2)
+                    : (displayEval?.roundedScore !== undefined
+                        ? displayEval.roundedScore
+                        : percentageToCustomFivePoint(displayEval?.numericalScore || 0));
+                  const questionPct = isEvalDecimal
+                    ? Number(((Number(questionGrade) / 5) * 100)).toFixed(2)
+                    : (displayEval?.numericalScore || 0);
 
                   return (
                     <div key={qId} className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
@@ -661,7 +727,7 @@ export const SubmissionsExplorer: React.FC = () => {
                         </div>
                         <div className="flex items-center gap-3 text-xs font-mono">
                           <span>
-                            Score ({displaySlot}): <strong className="text-slate-900">{questionGrade} / 5</strong> ({displayEval?.numericalScore || 0}%)
+                            Score ({inspectModelSlot}): <strong className="text-slate-900">{questionGrade} / {isEvalDecimal ? '5.00' : '5'}</strong> ({questionPct}%)
                           </span>
                         </div>
                       </div>
@@ -677,24 +743,140 @@ export const SubmissionsExplorer: React.FC = () => {
 
                       {/* Criteria breakdown */}
                       {criteria.length > 0 && (
-                        <div className="grid grid-cols-5 gap-2 pt-1 text-xs">
-                          {criteria.map((c: any, i: number) => (
-                            <div key={i} className="p-2 bg-white border border-slate-200 rounded text-center">
-                              <div className="text-[10px] text-slate-500 font-bold uppercase">{c.criterionName}</div>
-                              <div className="font-mono font-bold text-slate-900 mt-0.5">{c.score} / {c.maxPoints}</div>
+                        <div className="space-y-2">
+                          <div className="grid grid-cols-5 gap-2 pt-1 text-xs">
+                            {criteria.map((c: any, i: number) => (
+                              <div key={i} className="p-2 bg-white border border-slate-200 rounded text-center">
+                                <div className="text-[10px] text-slate-500 font-bold uppercase">{c.criterionName}</div>
+                                <div className="font-mono font-bold text-slate-900 mt-0.5">
+                                  {isEvalDecimal ? Number(c.score).toFixed(2) : c.score} / {isEvalDecimal ? Number(c.maxPoints).toFixed(2) : c.maxPoints}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Expandable detailed criterion diagnostic analysis */}
+                          <div className="space-y-1.5 pt-1">
+                            <span className="text-[11px] font-bold text-slate-500 uppercase block">
+                              Diagnostic Criterion Details:
+                            </span>
+                            <div className="grid grid-cols-1 gap-2">
+                              {criteria.map((c: any, i: number) => (
+                                <div key={i} className="p-2.5 bg-white border border-slate-200 rounded text-xs space-y-1">
+                                  <div className="flex items-center justify-between border-b border-slate-100 pb-1">
+                                    <span className="font-bold text-slate-900 text-[11px] uppercase">{c.criterionName}</span>
+                                    <span className="font-mono font-bold text-slate-900 text-xs">
+                                      {isEvalDecimal ? Number(c.score).toFixed(2) : c.score} / {isEvalDecimal ? Number(c.maxPoints).toFixed(2) : c.maxPoints}
+                                    </span>
+                                  </div>
+                                  {c.reasoning && (
+                                    <p className="text-slate-700 font-serif leading-relaxed text-xs">
+                                      <strong className="text-slate-500 font-sans text-[10px] uppercase mr-1">Reasoning:</strong>
+                                      {c.reasoning}
+                                    </p>
+                                  )}
+                                  {Boolean(c.evidence || c.rawEvidence) && (
+                                    <p className="text-slate-600 font-mono text-[11px] bg-slate-50 p-1.5 rounded border border-slate-200/60 whitespace-pre-wrap">
+                                      <strong className="text-slate-400 font-sans text-[10px] uppercase block mb-0.5">Evidence:</strong>
+                                      {c.evidence || c.rawEvidence}
+                                    </p>
+                                  )}
+                                  {Boolean(c.deficiencies && c.deficiencies !== 'None.' && c.deficiencies !== 'None') && (() => {
+                                    const meta = getCriterionFeedbackMeta(c.deficiencies);
+                                    if (!meta.hasFeedback) return null;
+                                    return (
+                                      <div className={`p-2 rounded text-xs leading-relaxed ${
+                                        meta.isExplicitDeduction
+                                          ? 'text-amber-900 bg-amber-50/50 border border-amber-200/70'
+                                          : 'text-slate-800 bg-slate-50 border border-slate-200/70'
+                                      }`}>
+                                        <strong className={`text-[10px] uppercase font-bold tracking-wide block mb-0.5 ${
+                                          meta.isExplicitDeduction ? 'text-amber-800' : 'text-slate-600'
+                                        }`}>
+                                          {meta.label}
+                                        </strong>
+                                        {c.deficiencies}
+                                      </div>
+                                    );
+                                  })()}
+                                </div>
+                              ))}
                             </div>
-                          ))}
+                          </div>
                         </div>
                       )}
 
-                      <div>
-                        <span className="text-[11px] font-bold text-slate-500 uppercase block mb-1">
-                          Evaluation Rationale ({displaySlot}):
+                      {/* Strengths, Missing Elements, Areas for Improvement */}
+                      {((displayEval?.strengths && displayEval.strengths.length > 0) ||
+                        (displayEval?.missingElements && displayEval.missingElements.length > 0) ||
+                        (displayEval?.areasForImprovement && displayEval.areasForImprovement.length > 0)) && (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+                          {displayEval?.strengths && displayEval.strengths.length > 0 && (
+                            <div className="p-3 bg-white border border-slate-200 rounded-lg">
+                              <span className="font-bold text-slate-900 block mb-1.5">Identified Strengths:</span>
+                              <ul className="list-disc list-inside space-y-1 text-slate-700 font-serif">
+                                {displayEval.strengths.map((s: string, sIdx: number) => <li key={sIdx}>{s}</li>)}
+                              </ul>
+                            </div>
+                          )}
+                          {displayEval?.missingElements && displayEval.missingElements.length > 0 && (
+                            <div className="p-3 bg-white border border-slate-200 rounded-lg">
+                              <span className="font-bold text-slate-900 block mb-1.5">Missing Elements:</span>
+                              <ul className="list-disc list-inside space-y-1 text-slate-700 font-serif">
+                                {displayEval.missingElements.map((m: string, mIdx: number) => <li key={mIdx}>{m}</li>)}
+                              </ul>
+                            </div>
+                          )}
+                          {displayEval?.areasForImprovement && displayEval.areasForImprovement.length > 0 && (
+                            <div className="p-3 bg-white border border-slate-200 rounded-lg">
+                              <span className="font-bold text-slate-900 block mb-1.5">Areas for Improvement:</span>
+                              <ul className="list-disc list-inside space-y-1 text-slate-700 font-serif">
+                                {displayEval.areasForImprovement.map((a: string, aIdx: number) => <li key={aIdx}>{a}</li>)}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Overall Evaluation Rationale */}
+                      <div className="space-y-1.5">
+                        <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wide block">
+                          Overall Evaluation Rationale
                         </span>
-                        <div className="p-3 bg-white border border-slate-200 rounded-md text-xs text-slate-700 leading-relaxed font-serif">
+                        <div className="p-3.5 bg-slate-50/70 border border-slate-200 rounded-lg text-xs text-slate-700 leading-relaxed font-serif">
                           {displayEval?.scoringBasis}
                         </div>
                       </div>
+
+                      {/* Expandable Technical Details for Admin */}
+                      {displayEval?.reviewFlags && displayEval.reviewFlags.length > 0 && (
+                        <details className="text-[11px] text-slate-500 pt-0.5 group">
+                          <summary className="cursor-pointer select-none font-medium hover:text-slate-800 inline-flex items-center gap-1.5 py-0.5 text-[11px]">
+                            <span>Technical Details</span>
+                            <span className="text-[10px] text-slate-400 font-normal">
+                              ({displayEval.reviewFlags.length} flag{displayEval.reviewFlags.length > 1 ? 's' : ''})
+                            </span>
+                          </summary>
+                          <div className="mt-1.5 p-2.5 bg-slate-50 border border-slate-200 rounded-md space-y-1.5 text-[11px]">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="text-slate-500 font-medium">Review Flags:</span>
+                              {displayEval.reviewFlags.map((flag: string, fIdx: number) => (
+                                <span
+                                  key={fIdx}
+                                  className="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-slate-700 border border-slate-200 shadow-2xs"
+                                >
+                                  {flag}
+                                </span>
+                              ))}
+                            </div>
+                            {displayEval.exactModelId && (
+                              <div className="text-[10px] font-mono text-slate-500">
+                                Model Provenance: {displayEval.exactModelId} ({inspectModelSlot})
+                              </div>
+                            )}
+                          </div>
+                        </details>
+                      )}
                     </div>
                   );
                 })}
@@ -703,7 +885,7 @@ export const SubmissionsExplorer: React.FC = () => {
               <div className="flex justify-between items-center pt-3 border-t border-slate-200">
                 <button
                   onClick={() => {
-                    setInspectModalOpen(false);
+                    closeInspectModal();
                     navigate(`/admin/comparisons?sessionId=${selectedSubmission.sessionId}`);
                   }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-md text-xs font-medium"
@@ -713,7 +895,7 @@ export const SubmissionsExplorer: React.FC = () => {
                 </button>
 
                 <button
-                  onClick={() => setInspectModalOpen(false)}
+                  onClick={closeInspectModal}
                   className="px-4 py-1.5 bg-slate-900 text-white rounded-md text-xs font-medium"
                 >
                   Close
@@ -723,352 +905,6 @@ export const SubmissionsExplorer: React.FC = () => {
           </div>
         );
       })()}
-
-      {/* Confirmation Dialog: Reuse Mockup for V4 Testing */}
-      {reuseModalOpen && sessionToReuse && !reusing && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-xl w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-start justify-between border-b border-slate-200 pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-indigo-50 text-indigo-700 rounded-lg border border-indigo-200">
-                  <Sparkles className="w-5 h-5 text-indigo-600" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">
-                    Reuse Answers for Agent Version V2 Official Testing
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Verify and clone mockup student answers into an independent demonstration session
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setReuseModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-md"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Traceability Metadata Card */}
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs">
-              <div className="font-semibold text-slate-700 uppercase tracking-wider text-[10px] pb-1 border-b border-slate-200">
-                Evaluation Traceability & Provenance
-              </div>
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div>
-                  <span className="text-slate-500 block text-[11px]">Original Student:</span>
-                  <span className="font-bold text-slate-900">{sessionToReuse.studentName}</span>
-                  <span className="text-slate-400 font-mono text-[10px] block">{sessionToReuse.studentEmail}</span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block text-[11px]">Original Session Reference:</span>
-                  <span className="font-mono font-bold text-indigo-900 break-all text-[11px]">
-                    {sessionToReuse.sessionId}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block text-[11px]">Source Agent Version:</span>
-                  <span className="font-bold text-slate-800 bg-slate-200 px-2 py-0.5 rounded text-[11px]">
-                    V1 (Historical Baseline)
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block text-[11px]">Target Agent Version:</span>
-                  <span className="font-bold text-indigo-800 bg-indigo-100 px-2 py-0.5 rounded text-[11px]">
-                    V2 (Active & Locked Official)
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Strict Research Safeguards */}
-            <div className="space-y-2 text-xs text-slate-600">
-              <div className="font-bold text-slate-800 flex items-center gap-1.5">
-                <AlertTriangle className="w-4 h-4 text-amber-600" />
-                <span>Safeguards & Protocol Details:</span>
-              </div>
-              <ul className="list-disc list-inside space-y-1 pl-1 text-[11px] text-slate-600">
-                <li>
-                  A completely separate demonstration session will be created with <code className="font-mono text-indigo-700 bg-indigo-50 px-1 py-0.5 rounded">isDemo: true</code>.
-                </li>
-                <li>
-                  All 10 submitted answers and question snapshots are copied verbatim without alterations.
-                </li>
-                <li>
-                  Local Ollama models (Llama 3.2 3B, Phi-4-mini 3.8B, Gemma 2 2B) will independently evaluate each answer under V2 instructions (producing 30 new evaluations).
-                </li>
-                <li>
-                  <strong className="text-slate-800">Zero-Overwrite Guarantee:</strong> The original session and all historical V1 evaluations remain strictly immutable.
-                </li>
-              </ul>
-            </div>
-
-            {/* Mandatory Explicit Mockup Classification Confirmation */}
-            <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-lg">
-              <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={confirmedMockup}
-                  onChange={(e) => setConfirmedMockup(e.target.checked)}
-                  className="mt-0.5 rounded border-amber-300 text-indigo-600 focus:ring-indigo-500 h-4 w-4"
-                />
-                <span className="text-xs font-semibold text-amber-950 leading-snug">
-                  I confirm that this session contains verified mockup student answers eligible for V2 evaluation testing, and authorize creating a demonstration assessment session.
-                </span>
-              </label>
-            </div>
-
-            {/* Modal Actions */}
-            <div className="flex justify-end items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setReuseModalOpen(false)}
-                className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={executeReuse}
-                disabled={!confirmedMockup}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition shadow-sm cursor-pointer disabled:cursor-not-allowed"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Confirm & Start V2 Evaluation</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* In-Progress Evaluation Modal */}
-      {reusing && (
-        <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex justify-center">
-              <div className="p-3 bg-indigo-50 text-indigo-600 rounded-full">
-                <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
-              </div>
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-slate-900">
-                Independent V2 Evaluation in Progress
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Evaluating student answers across Meta Llama 3.2 3B, Microsoft Phi-4-mini, and Google Gemma 2 2B
-              </p>
-            </div>
-
-            {/* Live Progress Bar & Counter */}
-            <div className="space-y-2 text-left bg-slate-50 border border-slate-200 rounded-lg p-4">
-              <div className="flex justify-between items-center text-xs font-semibold text-slate-700">
-                <span>Evaluation Progress:</span>
-                <span className="text-indigo-600 font-bold">
-                  {activeJob ? activeJob.completedEvaluations : 0} / {activeJob ? activeJob.totalEvaluations : 30} evaluations ({Math.round(((activeJob?.completedEvaluations || 0) / 30) * 100)}%)
-                </span>
-              </div>
-              <div className="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-                <div
-                  className="bg-indigo-600 h-2.5 rounded-full transition-all duration-500"
-                  style={{ width: `${Math.min(100, Math.round(((activeJob?.completedEvaluations || 0) / 30) * 100))}%` }}
-                ></div>
-              </div>
-
-              {/* Current Model and Question Details */}
-              <div className="pt-2 flex flex-col gap-1 text-[11px] text-slate-600 border-t border-slate-200/60 mt-2">
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Current Model:</span>
-                  <span className="font-semibold text-slate-800">{activeJob?.currentModel || 'Initializing model pipeline...'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Current Question:</span>
-                  <span className="font-semibold text-slate-800">{activeJob?.currentQuestionCode || 'Preparing evaluation...'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Elapsed Time:</span>
-                  <span className="font-mono text-indigo-700 font-bold">{reuseElapsedSeconds}s</span>
-                </div>
-              </div>
-            </div>
-
-            {activeJob?.errorMessage && (
-              <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800 text-left">
-                <div className="font-bold flex items-center gap-1">
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                  Evaluation Interrupted
-                </div>
-                <div className="mt-1 text-[11px]">{activeJob.errorMessage}</div>
-                <button
-                  type="button"
-                  onClick={executeReuse}
-                  className="mt-2 px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded font-bold text-xs"
-                >
-                  Resume Missing Evaluations Now
-                </button>
-              </div>
-            )}
-
-            <div className="pt-2 flex items-center justify-between border-t border-slate-100 text-xs">
-              <span className="text-[11px] text-slate-400">
-                Runs reliably in background
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setReusing(false);
-                  loadData();
-                }}
-                className="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg font-medium text-xs transition"
-              >
-                Run in Background & Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Completion & Traceability Result Modal */}
-      {resultModalOpen && reuseResult && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-xl w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-start justify-between border-b border-slate-200 pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-200">
-                  <CheckCircle className="w-5 h-5 text-emerald-600" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">
-                    {reuseResult.alreadyReused
-                      ? 'Mockup Session Previously Reused for V2'
-                      : 'V2 Testing Evaluations Generated Successfully!'}
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Traceability recorded and demonstration evaluations stored.
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setResultModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-md"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Traceability Grid */}
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs">
-              <div className="font-semibold text-slate-700 uppercase tracking-wider text-[10px] pb-1 border-b border-slate-200">
-                Session Provenance & Traceability Record
-              </div>
-              <div className="space-y-2 pt-1 font-mono text-[11px]">
-                <div className="flex justify-between py-1 border-b border-slate-200/60">
-                  <span className="text-slate-500 font-sans">Original Session ID:</span>
-                  <span className="font-bold text-slate-800 break-all">{reuseResult.originalSessionId}</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-slate-200/60">
-                  <span className="text-slate-500 font-sans">New Demo Session ID:</span>
-                  <span className="font-bold text-indigo-700 break-all">{reuseResult.newSessionId}</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-slate-200/60">
-                  <span className="text-slate-500 font-sans">Version Progression:</span>
-                  <span className="font-bold text-slate-900">
-                    Source: <span className="text-slate-600">{reuseResult.sourceAgentVersion}</span> → Target:{' '}
-                    <span className="text-indigo-600">{reuseResult.targetAgentVersion}</span>
-                  </span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-slate-200/60">
-                  <span className="text-slate-500 font-sans">Evaluations Count:</span>
-                  <span className="font-bold text-emerald-700">{reuseResult.evaluationsCount} evaluations (10 questions × 3 models)</span>
-                </div>
-                <div className="flex justify-between py-1">
-                  <span className="text-slate-500 font-sans">Dataset Tag:</span>
-                  <span className="font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                    isDemo: true (Demonstration Test Record)
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Direct Navigation Links to Comparison Dashboards */}
-            <div className="space-y-2">
-              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                Explore V2 Retest Results across Dashboards:
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setResultModalOpen(false);
-                    navigate(
-                      `/admin/comparisons?sessionId=${encodeURIComponent(
-                        reuseResult.newSessionId
-                      )}&testSet=${reuseResult.testSet}&isDemo=true`
-                    );
-                  }}
-                  className="p-3 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-lg text-left transition space-y-1 shadow-xs"
-                >
-                  <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                    <span>Student-Level</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                  <div className="text-[10px] text-slate-500">
-                    Side-by-side matrix for this demo session
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setResultModalOpen(false);
-                    navigate(
-                      `/admin/comparisons/question?testSet=${reuseResult.testSet}&version=V2&isDemo=true`
-                    );
-                  }}
-                  className="p-3 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-lg text-left transition space-y-1 shadow-xs"
-                >
-                  <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                    <span>Question-Level</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                  <div className="text-[10px] text-slate-500">
-                    Q01–Q10 breakdown under V2 demo data
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setResultModalOpen(false);
-                    navigate(
-                      `/admin/comparisons/summative?testSet=${reuseResult.testSet}&version=V2&isDemo=true`
-                    );
-                  }}
-                  className="p-3 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-lg text-left transition space-y-1 shadow-xs"
-                >
-                  <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                    <span>Summative</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                  <div className="text-[10px] text-slate-500">
-                    Overall /50 distribution for V2 demo data
-                  </div>
-                </button>
-              </div>
-            </div>
-
-            <div className="flex justify-end pt-2 border-t border-slate-200">
-              <button
-                type="button"
-                onClick={() => setResultModalOpen(false)}
-                className="px-4 py-2 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 transition"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Export Student Answers to PDF Modal */}
       {exportModalOpen && (
@@ -1125,7 +961,7 @@ export const SubmissionsExplorer: React.FC = () => {
                 >
                   <div className="font-bold text-xs">TEST 1</div>
                   <div className="text-[11px] text-slate-500 mt-0.5">Formation & General Provisions</div>
-                  <div className="text-[10px] text-indigo-600 font-semibold mt-1">Questions Q01–Q10</div>
+                  <div className="text-[10px] text-indigo-600 font-semibold mt-1">Questions Q01–Q15</div>
                 </button>
 
                 <button
@@ -1161,7 +997,7 @@ export const SubmissionsExplorer: React.FC = () => {
                   <div>
                     <span className="font-bold text-slate-800">All Students (Bulk PDF)</span>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      Export all 5 original student submissions in one grouped document, ordered by participant.
+                      Export all original student submissions in one grouped document, ordered by participant.
                     </p>
                   </div>
                 </label>

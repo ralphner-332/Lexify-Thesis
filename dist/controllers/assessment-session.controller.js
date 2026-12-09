@@ -8,7 +8,8 @@ class AssessmentSessionController {
             if (!req.user) {
                 return res.status(401).json({ success: false, error: 'Not authenticated' });
             }
-            const session = await assessment_session_service_1.AssessmentSessionService.getOrCreateActiveSession(req.user.id, req.user.isDemo);
+            const testSet = typeof req.query.testSet === 'string' ? req.query.testSet : undefined;
+            const session = await assessment_session_service_1.AssessmentSessionService.getOrCreateActiveSession(req.user.id, req.user.isDemo, testSet);
             return res.status(200).json({ success: true, data: session });
         }
         catch (error) {
@@ -20,7 +21,8 @@ class AssessmentSessionController {
             if (!req.user) {
                 return res.status(401).json({ success: false, error: 'Not authenticated' });
             }
-            const session = await assessment_session_service_1.AssessmentSessionService.createAssessmentSession(req.user.id, req.user.isDemo);
+            const testSet = req.body?.testSet || (typeof req.query.testSet === 'string' ? req.query.testSet : undefined);
+            const session = await assessment_session_service_1.AssessmentSessionService.createAssessmentSession(req.user.id, req.user.isDemo, testSet);
             return res.status(201).json({ success: true, data: session });
         }
         catch (error) {
@@ -92,6 +94,55 @@ class AssessmentSessionController {
         }
         catch (error) {
             return res.status(400).json({ success: false, error: error.message || 'Submission failed' });
+        }
+    }
+    static async reuseMockupForV2(req, res) {
+        try {
+            if (!req.user) {
+                return res.status(401).json({ success: false, error: 'Not authenticated' });
+            }
+            const { confirmedMockupClassification } = req.body || {};
+            const result = await assessment_session_service_1.AssessmentSessionService.reuseMockupForV4Testing(req.params.id, { id: req.user.id, email: req.user.email }, confirmedMockupClassification === true);
+            return res.status(200).json(result);
+        }
+        catch (error) {
+            return res.status(400).json({
+                success: false,
+                error: error.message || 'Failed to reuse mockup answers for V2 Official testing',
+            });
+        }
+    }
+    // Alias for backward compatibility
+    static reuseMockupForV4 = AssessmentSessionController.reuseMockupForV2;
+    static async getReusedSessions(req, res) {
+        try {
+            if (!req.user) {
+                return res.status(401).json({ success: false, error: 'Not authenticated' });
+            }
+            const mapping = await assessment_session_service_1.AssessmentSessionService.getReusedSessionsMap();
+            return res.status(200).json({ success: true, data: mapping });
+        }
+        catch (error) {
+            return res.status(500).json({
+                success: false,
+                error: error.message || 'Failed to fetch reused sessions map',
+            });
+        }
+    }
+    static async getReuseJobStatus(req, res) {
+        try {
+            if (!req.user) {
+                return res.status(401).json({ success: false, error: 'Not authenticated' });
+            }
+            const jobIdOrSessionId = req.params.jobId || req.params.id;
+            const status = await assessment_session_service_1.AssessmentSessionService.getReuseJobStatus(jobIdOrSessionId);
+            return res.status(200).json(status);
+        }
+        catch (error) {
+            return res.status(400).json({
+                success: false,
+                error: error.message || 'Failed to fetch evaluation job status',
+            });
         }
     }
 }

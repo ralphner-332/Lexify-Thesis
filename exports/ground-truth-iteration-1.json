@@ -1,0 +1,1595 @@
+[
+  {
+    "questionCode": "TEST1-Q01",
+    "questionTitle": "Partnership Formation: Lending Agreement vs. Capital Contribution",
+    "topic": "Formation",
+    "relevantProvisions": [
+      "Article 1767, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nNo. A partnership was not created between Alyssa and Bam.\n\nRULE:\nUnder Article 1767 of the Civil Code, a partnership requires an agreement to contribute money, property, or industry to a common fund with the intention of dividing profits. In Santiago v. Garcia, G.R. No. 228356, March 9, 2020, the Supreme Court held that there must be an unmistakable intention to form a partnership and that the absence of profit sharing and mutual agency militates against its existence.\n\nAPPLICATION:\nHere, Alyssa was entitled only to fixed monthly interest and the return of her principal. She did not agree to share profits or losses and had no authority to bind Bam in the ordinary course of the lending business. These circumstances do not show an intention to form a partnership.\n\nCONCLUSION:\nThus, Alyssa and Bam did not form a partnership.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 82,
+        "finalScore": 4.1,
+        "gapFrom100": 18,
+        "formScore": 12,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 25,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 5,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student stated a correct legal stance."
+        ],
+        "missingElements": [
+          "None noted."
+        ],
+        "areasForImprovement": [
+          "Consider adding more specific examples to support the conclusion."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 15.5,
+        "timestamp": "2026-10-23T09:57:09.148Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 87,
+        "finalScore": 4.35,
+        "gapFrom100": 13,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 27,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 3,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent and well-organized legal essay",
+          "Correct legal stance",
+          "Accurate articulation of governing legal rules",
+          "Demonstrated fact-rule synthesis and deductive reasoning",
+          "Clear final legal resolution"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "Specific deficiencies noted in form",
+          "Specific deficiencies noted in conclusion"
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's answer was coherent, well-organized, and articulated a correct legal stance. The student accurately stated the governing statutory rule and legal requisites, with specific article citations. The reasoning demonstrated why the governing rule applied to the specific facts and transactions. The conclusion clearly resolved the ultimate call of the question.",
+        "elapsedSeconds": 45.6,
+        "timestamp": "2026-10-23T09:57:54.746Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrates a clear understanding of the legal issues at hand."
+        ],
+        "missingElements": [
+          "Missing elements of the legal analysis"
+        ],
+        "areasForImprovement": [
+          "The student should be encouraged to further develop their analysis and provide more detailed reasoning. The student should also be encouraged to provide more detailed reasoning and analysis."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal issues and presents a valid legal stance. The student's application of the governing rule to the scenario is strong, and the conclusion is clear and definitive. The student's writing is well-organized and uses appropriate legal terminology. However, there is room for improvement in the application of the rule to the specific facts of the case. The student should be encouraged to further develop their analysis and provide more detailed reasoning.",
+        "elapsedSeconds": 27.7,
+        "timestamp": "2026-10-23T09:58:22.457Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q02",
+    "questionTitle": "Co-Ownership vs. Partnership: Sharing Payments from Inherited Land",
+    "topic": "Rules for Determining Existence",
+    "relevantProvisions": [
+      "Article 1769(2), Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nNo, a partnership was not formed among A, B, and C by reason of their co-ownership and division of the payments derived from the property.\n\nRULE:\nUnder Article 1769(2) of the Civil Code, co-ownership or co-possession does not by itself establish a partnership, regardless of whether the co-owners or co-possessors share any profits made from the use of the property.\n\nAPPLICATION:\nHere, A, B, and C inherited the land as co-owners and allowed D to use it as a parking area. They divided the resulting payments according to their respective ownership shares. They did not agree to contribute the land to a common fund or to operate a business as partners. Therefore, their co-ownership and division of the payments did not by themselves establish a partnership.\n\nCONCLUSION:\nThus, A, B, and C remained co-owners of the land, and no partnership arose from their sharing of the payments derived from its use.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 82,
+        "finalScore": 4.1,
+        "gapFrom100": 18,
+        "formScore": 12,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 25,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 5,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student stated a correct legal stance."
+        ],
+        "missingElements": [
+          "Statutory elements not explicitly mentioned in the student's evidence"
+        ],
+        "areasForImprovement": [
+          "Consider providing more explicit statutory citations"
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 24,
+        "timestamp": "2026-10-23T09:58:46.483Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent and well-organized legal essay",
+          "Correct legal stance",
+          "Accurately articulated governing legal rules",
+          "Good fact-rule synthesis and deductive reasoning",
+          "Clear and definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's answer was coherent and well-organized, even in a single continuous paragraph. The student stated a correct legal stance in ANSWER EVIDENCE, earning full credit. The student accurately articulated the governing legal rules in RULE EVIDENCE, earning high marks for substantive concordance. The student demonstrated good fact-rule synthesis and deductive reasoning in APPLICATION EVIDENCE. The conclusion was clear and definitive, resolving the ultimate call of the question in CONCLUSION EVIDENCE.",
+        "elapsedSeconds": 45.1,
+        "timestamp": "2026-10-23T09:59:31.627Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrates a clear understanding of the legal issue and provides a concise and accurate legal stance."
+        ],
+        "missingElements": [
+          "Missing statutory elements"
+        ],
+        "areasForImprovement": [
+          "The conclusion could be more detailed and persuasive."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal issue and provides a concise and accurate legal stance. The student's rule is accurate and well-articulated, with specific citations to relevant legal provisions. The application of the rule to the facts is clear and logical. The conclusion is a concise and definitive legal resolution. The student's writing is clear and well-organized, even in a single paragraph. However, there are some minor areas for improvement, such as the need for more detailed analysis of the application of the rule to the facts.",
+        "elapsedSeconds": 23,
+        "timestamp": "2026-10-23T09:59:54.633Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q03",
+    "questionTitle": "Secret Articles of Partnership: Lack of Juridical Personality",
+    "topic": "Juridical Personality & Formalities",
+    "relevantProvisions": [
+      "Article 1775, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nNo, the association has no juridical personality separate and distinct from A, B, and C.\n\nRULE:\nUnder Article 1775 of the Civil Code, associations and societies whose articles are kept secret among the members, and wherein any member may contract in his or her own name with third persons, have no juridical personality and are governed by the provisions relating to co-ownership.\n\nAPPLICATION:\nHere, A, B, and C kept the articles governing their association secret among themselves. Their agreement also authorized any member to contract with third persons in that member’s own name, as A did when contracting with D. These circumstances bring the association within Article 1775.\n\nCONCLUSION:\nThus, the association has no juridical personality separate and distinct from A, B, and C and is governed by the provisions relating to co-ownership.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 77,
+        "finalScore": 3.85,
+        "gapFrom100": 23,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 22,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 8,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student stated a correct legal stance."
+        ],
+        "missingElements": [
+          "The student could have provided more statutory citations."
+        ],
+        "areasForImprovement": [
+          "Consider providing more explicit connections between the rule and the scenario facts."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 23.9,
+        "timestamp": "2026-10-23T10:00:18.584Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent and well-organized legal essay",
+          "Correct legal stance",
+          "Accurate articulation of governing legal rules",
+          "Logical application of the rule to the facts",
+          "Definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph that clearly articulated the governing legal rules and applied them correctly to the facts. The student's answer was correct, and the application of the rule was logically sound. The conclusion was definitive and resolved the ultimate call of the question.",
+        "elapsedSeconds": 45.9,
+        "timestamp": "2026-10-23T10:01:04.495Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal principles involved. The student's application of the rules to the facts is well-articulated, and the conclusion is clear and concise. The student's writing is well-organized and easy to follow. The student's response demonstrates a strong grasp of the legal concepts and their application to the specific facts of the case. The student's response is well-written and demonstrates a strong understanding of the legal principles involved. The student's response is well-organized and easy to follow.",
+        "elapsedSeconds": 29,
+        "timestamp": "2026-10-23T10:01:33.536Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q04",
+    "questionTitle": "Delectus Personae: Transfer of Partnership Interest",
+    "topic": "Relations of Partners",
+    "relevantProvisions": [
+      "Article 1804, Civil Code",
+      "Article 1813, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nNo. Kiefer did not become a partner by virtue of the transfer.\n\nRULE:\nUnder the principle of delectus personae, partnership is founded on the partners' mutual choice of the persons with whom they associate. Consistent with this principle, Article 1804 of the Civil Code provides that a partner may associate another person with him in his share, but that person cannot be admitted into the partnership without the consent of all the other partners. Article 1813 further provides that the transfer of a partner's entire interest does not, by itself, entitle the transferee to participate in the management or administration of the partnership.\n\nAPPLICATION:\nHere, Erwan transferred his partnership interest to Kiefer without the consent of Mikee and Gretchen. Under delectus personae, Kiefer cannot compel them to accept him as a partner merely because he acquired Erwan's partnership interest. The transfer may give Kiefer the economic benefits attached to the assigned interest, but it does not confer partnership status or management rights.\n\nCONCLUSION:\nThus, Kiefer did not become a partner because delectus personae requires the consent of the existing partners to the admission of a new partner.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 77,
+        "finalScore": 3.85,
+        "gapFrom100": 23,
+        "formScore": 12,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 20,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 10,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrated a clear and coherent legal argument.",
+          "The student's writing was clear and well-organized."
+        ],
+        "missingElements": [
+          "The student omitted the statutory provision governing the specific issue."
+        ],
+        "areasForImprovement": [
+          "The student could improve their conclusion by more fully resolving the call of the question."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a clear and coherent legal argument, accurately applying the governing rules to the scenario facts. The student's writing was clear and well-organized, with a logical flow of ideas.",
+        "elapsedSeconds": 28.7,
+        "timestamp": "2026-10-23T10:02:02.195Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent and well-organized legal essay",
+          "Correct legal stance in ANSWER EVIDENCE",
+          "Accurately articulated governing statutory rule in RULE EVIDENCE",
+          "Good fact-rule synthesis and deductive reasoning in APPLICATION EVIDENCE",
+          "Clear final legal resolution in CONCLUSION EVIDENCE"
+        ],
+        "missingElements": [
+          "None"
+        ],
+        "areasForImprovement": [
+          "Minor deficiencies in form and conclusion"
+        ],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's answer was coherent and well-organized, even in a single paragraph. The student correctly stated the legal stance in ANSWER EVIDENCE. The student accurately articulated the governing statutory rule in RULE EVIDENCE. The student demonstrated good fact-rule synthesis and deductive reasoning in APPLICATION EVIDENCE. The student clearly stated a final legal resolution in CONCLUSION EVIDENCE. Minor deficiencies noted in form and conclusion.",
+        "elapsedSeconds": 52,
+        "timestamp": "2026-10-23T10:02:54.237Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's answer demonstrates a clear understanding of the legal principles at play. The student's application of the rules to the facts is strong, and the conclusion is a clear legal resolution."
+        ],
+        "missingElements": [
+          "Missing elements of the legal reasoning"
+        ],
+        "areasForImprovement": [
+          "The student's application of the rules to the facts could be strengthened. The student's conclusion is a clear legal resolution."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal principles at play. The student's application of the rules to the facts is strong, and the conclusion is a clear legal resolution. The student's writing is well-organized and clear. However, there is room for improvement in the application of the rules to the facts.",
+        "elapsedSeconds": 25.3,
+        "timestamp": "2026-10-23T10:03:19.552Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q05",
+    "questionTitle": "Mutual Agency: Authority of Partner in Ordinary Course of Business",
+    "topic": "Relations with Third Persons",
+    "relevantProvisions": [
+      "Article 1818, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nYes. Atom had authority to bind the partnership to the equipment lease.\n\nRULE:\nUnder Article 1818 of the Civil Code, every partner is an agent of the partnership for the purpose of its business. In Mendoza v. Paule, G.R. No. 175885, February 13, 2009, the Supreme Court stated that every partner is an agent of the partnership for its business and that each partner may separately execute acts of administration unless their respective duties have been specified or the partners have stipulated that one may not act without the consent of all the others.\n\nAPPLICATION:\nHere, the partnership agreement did not assign specific management duties or require the consent of all partners before entering into ordinary business transactions. Atom leased construction machinery needed for the partnership’s ongoing construction project. Since the lease was an act of administration connected with the partnership business, Atom could undertake it as an agent of the partnership without first obtaining Gretchen’s and EJ’s approval.\n\nCONCLUSION:\nThus, Atom had authority to bind the partnership to the equipment lease under the mutual agency rule.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 65,
+        "finalScore": 3.25,
+        "gapFrom100": 35,
+        "formScore": 12,
+        "answerScore": 0,
+        "ruleScore": 25,
+        "applicationScore": 20,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 15,
+        "ruleGap": 5,
+        "applicationGap": 10,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrated a strong understanding of the governing statutory rule and its application to the scenario facts."
+        ],
+        "missingElements": [
+          "The student omitted the specific article citation in Rule Evidence."
+        ],
+        "areasForImprovement": [
+          "The student could improve their deductive reasoning and provide more explicit connections between the governing rule and the scenario facts."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 27.6,
+        "timestamp": "2026-10-23T10:03:47.123Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 86,
+        "finalScore": 4.3,
+        "gapFrom100": 14,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 10,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 0,
+        "strengths": [
+          "Clear and coherent legal essay",
+          "Correct legal stance",
+          "Accurate statutory rule",
+          "Logical application of rule",
+          "Definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph that clearly stated a correct legal stance (Answer), accurately articulated the governing statutory rule (Rule), and logically applied the rule to the scenario facts (Application). The conclusion was clear and definitive (Conclusion).",
+        "elapsedSeconds": 47.1,
+        "timestamp": "2026-10-23T10:04:34.247Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's answer demonstrates a clear understanding of the legal issue and articulates a correct legal stance."
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal issue and articulates a correct legal stance. The student's rule section accurately identifies the governing legal rule and provides a clear explanation of its application to the facts. The application section demonstrates a strong understanding of the legal principles and their application to the facts. The conclusion section provides a clear and concise legal resolution. The student's writing is well-organized and easy to follow. The student's writing demonstrates a strong understanding of the legal principles and their application to the facts.",
+        "elapsedSeconds": 28,
+        "timestamp": "2026-10-23T10:05:02.274Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q06",
+    "questionTitle": "Universal Partnership of All Present Property: Requisites and Effects",
+    "topic": "Universal Partnership",
+    "relevantProvisions": [
+      "Article 1778, Civil Code",
+      "Article 1779, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nYes. Hidilyn and Vico created a universal partnership of all present property.\n\nRULE:\nUnder Article 1778 of the Civil Code, a universal partnership of all present property exists when the partners contribute all the property that actually belongs to them to a common fund, with the intention of dividing the same among themselves, as well as all the profits they may acquire therewith. Article 1779 further provides that the property belonging to each partner at the time the partnership is constituted becomes common property of all the partners, together with the profits they may acquire therewith.\n\nAPPLICATION:\nHere, Hidilyn and Vico agreed to place in a common fund all the properties they already owned when the partnership was constituted. They further agreed that these properties would become common property and that they would divide both the properties and the profits generated from them. Their agreement therefore contains the characteristics of a universal partnership of all present property under Articles 1778 and 1779.\n\nCONCLUSION:\nThus, Hidilyn and Vico created a universal partnership of all present property.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 70,
+        "finalScore": 3.5,
+        "gapFrom100": 30,
+        "formScore": 12,
+        "answerScore": 0,
+        "ruleScore": 25,
+        "applicationScore": 25,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 15,
+        "ruleGap": 5,
+        "applicationGap": 5,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student correctly stated the legal stance on the issue."
+        ],
+        "missingElements": [
+          "Statute 386, Section 1"
+        ],
+        "areasForImprovement": [
+          "More specific analysis in the application",
+          "Minor grammatical errors"
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 25.6,
+        "timestamp": "2026-10-23T10:05:27.875Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent legal essay",
+          "Correct categorical legal stance",
+          "Accurate articulation of governing statutory rule",
+          "Clear understanding of rule application",
+          "Clear and definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph, stating a correct categorical legal stance. The student accurately articulated the governing statutory rule and legal requisites. The reasoning demonstrated a clear understanding of how the rule applies to the specific facts and transactions. The conclusion was clear and definitive, resolving the ultimate call of the question.",
+        "elapsedSeconds": 46.3,
+        "timestamp": "2026-10-23T10:06:14.146Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "Identified legal elements"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [
+          "Continue refining legal analysis"
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal principles at stake. The student correctly identifies the governing legal rules and applies them to the scenario. The student's conclusion is a concise and accurate legal resolution of the question. The student's application of the rules to the scenario is strong, demonstrating a clear understanding of the legal concepts involved. The student's writing is well-organized and clear, with a single continuous paragraph. The student's answer is well-written and demonstrates a clear understanding of the legal principles at stake. The",
+        "elapsedSeconds": 46.8,
+        "timestamp": "2026-10-23T10:07:00.974Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q07",
+    "questionTitle": "Universal Partnership: Profits vs. All Present Property Presumption",
+    "topic": "Universal Partnership",
+    "relevantProvisions": [
+      "Article 1780, Civil Code",
+      "Article 1781, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nNo. Their agreement created a universal partnership of profits, not a universal partnership of all present property.\n\nRULE:\nUnder Article 1780 of the Civil Code, a universal partnership of profits comprises all that the partners may acquire by their industry or work during the existence of the partnership. Movable or immovable property that each partner possessed when the contract was celebrated continues to belong exclusively to each partner, although its usufruct passes to the partnership. Under Article 1781, if the articles of universal partnership do not specify its nature, the partnership constitutes only a universal partnership of profits.\n\nAPPLICATION:\nHere, Brent and Mika agreed to combine and divide the profits they would earn from their respective businesses and personal industry. Brent already owned the warehouse and Mika already owned the delivery vans when they entered into the partnership, and they did not agree to transfer ownership of those properties to the partnership. Under Article 1780, the existing properties therefore remained exclusively theirs, respectively, even though their use could benefit the partnership.\n\nCONCLUSION:\nThus, Brent and Mika created a universal partnership of profits, not a universal partnership of all present property, and ownership of the warehouse and delivery vans remained with their respective owners.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 75,
+        "finalScore": 3.75,
+        "gapFrom100": 25,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 20,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 10,
+        "conclusionGap": 2,
+        "strengths": [
+          "List of strengths present in validated evidence, or [] if none"
+        ],
+        "missingElements": [
+          "List of omitted statutory elements"
+        ],
+        "areasForImprovement": [
+          "Suggestions for improvement"
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 31.1,
+        "timestamp": "2026-10-23T10:07:32.096Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 87,
+        "finalScore": 4.35,
+        "gapFrom100": 13,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 27,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 3,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent and well-organized answer",
+          "Correct legal stance",
+          "Accurate articulation of governing rule",
+          "Good fact-rule synthesis and deductive reasoning",
+          "Clear and definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's answer was coherent and well-organized, even in a single paragraph. The student correctly stated the legal stance in ANSWER EVIDENCE, earning full credit. The student accurately articulated the governing statutory rule in RULE EVIDENCE, earning high marks for substantive concordance. The student demonstrated good fact-rule synthesis and deductive reasoning in APPLICATION EVIDENCE. The conclusion was clear and definitive, resolving the ultimate call of the question in CONCLUSION EVIDENCE.",
+        "elapsedSeconds": 58.9,
+        "timestamp": "2026-10-23T10:08:30.975Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's answer demonstrates a clear understanding of the legal principles at play."
+        ],
+        "missingElements": [
+          "The student's answer could be strengthened by providing more specific legal reasoning."
+        ],
+        "areasForImprovement": [
+          "The student's answer could be strengthened by providing more specific legal reasoning."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal principles at play. The student's application of the law to the facts is strong and demonstrates a clear understanding of the legal principles. The student's conclusion is a concise and accurate legal resolution of the question. The student's writing is well-organized and easy to follow. However, the student's application of the law to the facts could be strengthened by providing more specific legal reasoning. The student's writing is clear and concise, and the student's conclusion is a concise and accurate legal resolution of the question.",
+        "elapsedSeconds": 33.7,
+        "timestamp": "2026-10-23T10:09:04.688Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q08",
+    "questionTitle": "Particular Partnership: Development of a Single Parcel of Land",
+    "topic": "Particular Partnership",
+    "relevantProvisions": [
+      "Article 1783, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nYes, the development and sale of the parcel is a specific undertaking that may constitute the object of a particular partnership.\n\nRULE:\nUnder Article 1783 of the Civil Code, a particular partnership has for its object determinate things, their use or fruits, a specific undertaking, or the exercise of a profession or vocation.\n\nAPPLICATION:\nHere, A and B agreed to undertake one defined project: the development and sale of a particular parcel of land. A contributed the land, while B contributed the funds necessary to complete and market the project. The limitation of their venture to a single real-estate project does not prevent the formation of a particular partnership because Article 1783 expressly recognizes a specific undertaking as its proper object.\n\nCONCLUSION:\nThus, A and B may form a particular partnership for the specific undertaking of developing and selling the parcel of land.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 75,
+        "finalScore": 3.75,
+        "gapFrom100": 25,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 20,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 10,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student stated a correct legal stance.",
+          "The student articulated governing legal rules and statutory provisions.",
+          "The student synthesized fact-rule connections and demonstrated deductive reasoning."
+        ],
+        "missingElements": [
+          "None noted."
+        ],
+        "areasForImprovement": [
+          "Consider providing more explicit citations to statutory provisions."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 35.6,
+        "timestamp": "2026-10-23T10:09:40.269Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent legal essay",
+          "Correct legal stance",
+          "Accurate rule statement",
+          "Good fact-rule synthesis",
+          "Clear conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph that correctly stated the governing legal rule and applied it to the facts. The student's conclusion was clear and definitive, resolving the ultimate call of the question.",
+        "elapsedSeconds": 49.2,
+        "timestamp": "2026-10-23T10:10:29.492Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's answer demonstrates a clear understanding of the legal issue and provides a concise and accurate legal stance."
+        ],
+        "missingElements": [
+          "The student's answer demonstrates a clear understanding of the legal issue and provides a concise and accurate legal stance."
+        ],
+        "areasForImprovement": [
+          "The student's application of the rule to specific facts could be further developed."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal issue and provides a concise and accurate legal stance. The student's rule articulation is accurate and well-supported by the relevant legal provisions. The student's application of the rule to the facts is strong and demonstrates a clear understanding of the legal principles involved. The conclusion is clear and concise, effectively summarizing the legal outcome. The student's writing is well-organized and easy to follow. However, there is room for improvement in the application of the rule to specific facts. The student's analysis of the facts and application of the rule to those facts could be further developed.",
+        "elapsedSeconds": 28.6,
+        "timestamp": "2026-10-23T10:10:58.112Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q09",
+    "questionTitle": "Separate Juridical Personality of Partnership",
+    "topic": "Juridical Personality",
+    "relevantProvisions": [
+      "Article 1768, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nNo. Donny is not correct because the partnership has a juridical personality separate and distinct from its partners.\n\nRULE:\nUnder Article 1768 of the Civil Code, the partnership has a juridical personality separate and distinct from that of each partner. In Saludo, Jr. v. Philippine National Bank, G.R. No. 193138, August 20, 2018, the Supreme Court held that “[t]he perfection and validity of a contract of partnership brings about the creation of a juridical person separate and distinct from the individuals comprising the partnership.”\n\nAPPLICATION:\nHere, the supply contract was executed in the partnership’s own name. Although Belle and Donny personally negotiated with the supplier, signed delivery receipts, and advanced payments from their individual accounts, those circumstances do not erase the partnership’s separate juridical personality. The partnership remained a juridical person distinct from the individuals composing it.\n\nCONCLUSION:\nThus, Donny is not correct. The partnership has a juridical personality separate and distinct from Belle and Donny.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 67,
+        "finalScore": 3.35,
+        "gapFrom100": 33,
+        "formScore": 12,
+        "answerScore": 0,
+        "ruleScore": 25,
+        "applicationScore": 22,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 15,
+        "ruleGap": 5,
+        "applicationGap": 8,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrated a clear and coherent legal argument.",
+          "The student effectively applied the governing rules to the scenario facts."
+        ],
+        "missingElements": [
+          "The student did not fully address the issue of...",
+          "The student did not provide a clear explanation of..."
+        ],
+        "areasForImprovement": [
+          "Consider providing more detail in the conclusion.",
+          "Review the student's application to ensure that it fully addresses all relevant issues."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a clear and coherent legal argument, accurately applying the governing rules to the scenario facts. The student's writing was well-organized and effectively communicated their legal stance.",
+        "elapsedSeconds": 28.6,
+        "timestamp": "2026-10-23T10:11:26.694Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent essay structure",
+          "Correct legal stance",
+          "Accurate articulation of governing rule",
+          "Clear understanding of rule application",
+          "Clear and definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph, stating a correct legal stance and accurately articulating the governing statutory rule. The student's reasoning demonstrated a clear understanding of how the rule applies to the given facts. The conclusion was clear and definitive, resolving the ultimate call of the question.",
+        "elapsedSeconds": 50.8,
+        "timestamp": "2026-10-23T10:12:17.509Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's answer demonstrates a clear understanding of the legal principles at play. The student's application of the rules to the facts is strong, and the conclusion is well-articulated. The student's writing is clear and concise. The student's answer is well-organized and easy to follow."
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal principles at play. The student's application of the rules to the facts is strong, and the conclusion is well-articulated. The student's writing is clear and concise. The student's answer is well-organized and easy to follow. The student's application of the rules to the facts is strong. The student's conclusion is well-articulated.",
+        "elapsedSeconds": 30.2,
+        "timestamp": "2026-10-23T10:12:47.700Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q10",
+    "questionTitle": "Limited Partnership: General Partner Contravening Certificate",
+    "topic": "Limited Partnership",
+    "relevantProvisions": [
+      "Article 1850(1), Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nNo, A had no authority to undertake the real-estate development project on behalf of the limited partnership without B’s written consent or ratification.\n\nRULE:\nUnder Article 1850(1) of the Civil Code, a general partner has no authority, without the written consent or ratification of all the limited partners, to do any act in contravention of the certificate of limited partnership.\n\nAPPLICATION:\nHere, the certificate expressly limited the partnership’s business to the sale of medical supplies and prohibited it from engaging in real-estate development. Nevertheless, A used partnership funds to acquire land and signed documents in the partnership’s name for a real-estate development project. Because these acts contravened the partnership certificate, A could not undertake them without the written consent or ratification of B, the sole limited partner.\n\nCONCLUSION:\nThus, A had no authority to undertake the real-estate development project on behalf of the limited partnership without B’s written consent or ratification.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 89,
+        "finalScore": 4.45,
+        "gapFrom100": 11,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 28,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 2,
+        "conclusionGap": 1,
+        "strengths": [
+          "List of strengths present in validated evidence, or [] if none"
+        ],
+        "missingElements": [
+          "List of omitted statutory elements"
+        ],
+        "areasForImprovement": [
+          "Suggestions for improvement"
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 26.5,
+        "timestamp": "2026-10-23T10:13:14.231Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 87,
+        "finalScore": 4.35,
+        "gapFrom100": 13,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 27,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 3,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent, well-organized legal essay in a single paragraph",
+          "Correct categorical legal stance",
+          "Accurate articulation of governing legal rules",
+          "Fact-rule synthesis and deductive reasoning",
+          "Clear, definitive legal outcome"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph, stating a correct categorical legal stance (Answer = 15 points). The student articulated governing legal rules accurately (Rule = 27 points) and demonstrated fact-rule synthesis and deductive reasoning (Application = 24 points). The conclusion was clear and definitive (Conclusion = 9 points).",
+        "elapsedSeconds": 50.1,
+        "timestamp": "2026-10-23T10:14:04.378Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's response demonstrates a clear understanding of the legal principles involved."
+        ],
+        "missingElements": [
+          "The student's response demonstrates a clear understanding of the legal principles involved."
+        ],
+        "areasForImprovement": [
+          "The student's response demonstrates a clear understanding of the legal principles involved."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal principles involved. The student's application of the law to the facts is sound and well-reasoned. The student's conclusion is clear and concise. The student's writing is well-organized and easy to follow. The student's use of legal terminology is accurate and appropriate. The student's response demonstrates a strong understanding of the legal principles involved.",
+        "elapsedSeconds": 28.2,
+        "timestamp": "2026-10-23T10:14:32.533Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q11",
+    "questionTitle": "Industrial Partner Engaging in Separate Business: Remedies of Capitalist Partners",
+    "topic": "Obligations of Partners",
+    "relevantProvisions": [
+      "Article 1789, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nYes, A and B may either exclude C from the partnership or avail themselves of the profits C earned from the separate pharmacy, with a right to damages in either case.\n\nRULE:\nUnder Article 1789 of the Civil Code, an industrial partner cannot engage in business for himself or herself unless the partnership expressly permits it. If the industrial partner does so, the capitalist partners may either exclude the industrial partner from the partnership or avail themselves of the benefits obtained in violation of the prohibition, with a right to damages in either case.\n\nAPPLICATION:\nHere, C was the industrial partner and operated a separate retail pharmacy for C’s own account without the partnership’s express permission. C therefore violated the prohibition under Article 1789. Consequently, A and B, as the capitalist partners, may either exclude C from the partnership or avail themselves of the profits C obtained from the separate pharmacy. They may also claim damages under either remedy.\n\nCONCLUSION:\nThus, A and B may either exclude C from the partnership or avail themselves of the profits C earned from the separate pharmacy, with a right to damages in either case.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 77,
+        "finalScore": 3.85,
+        "gapFrom100": 23,
+        "formScore": 12,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 20,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 10,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student provided a clear and well-organized legal essay with a correct legal stance in the answer section.",
+          "The student accurately articulated the governing legal concepts and statutory requisites in the rule section."
+        ],
+        "missingElements": [
+          "The student omitted the statutory provision for the specific scenario in the rule section."
+        ],
+        "areasForImprovement": [
+          "The student could improve their conclusion by making it more definitive.",
+          "The student could improve their application by providing more detailed analysis of the governing rules and facts."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student provided a clear and well-organized legal essay with a correct legal stance in the answer section. The rule was accurately articulated, and the application demonstrated a good understanding of the governing rules and facts. However, the conclusion could be more definitive.",
+        "elapsedSeconds": 30.1,
+        "timestamp": "2026-10-23T10:15:02.627Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent legal essay",
+          "Correct legal stance",
+          "Accurate statutory rule",
+          "Logical application",
+          "Clear conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph that clearly stated a correct legal stance (Answer), accurately articulated the governing statutory rule (Rule), and logically applied the rule to the scenario facts (Application). The conclusion was clear and definitive (Conclusion).",
+        "elapsedSeconds": 49.3,
+        "timestamp": "2026-10-23T10:15:51.975Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrates a clear understanding of the legal principles involved."
+        ],
+        "missingElements": [
+          "Missing elements of the legal framework"
+        ],
+        "areasForImprovement": [
+          "The student's writing could benefit from more clarity and conciseness in the application of the rule."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's response demonstrates a strong understanding of the legal principles involved. The answer clearly identifies the legal stance, the rule is accurately articulated, and the application of the rule to the facts is sound. The conclusion is a clear and concise legal resolution. However, the student's writing could benefit from more clarity and conciseness in the application of the rule. The student's response is well-organized and demonstrates a clear understanding of the legal principles involved.",
+        "elapsedSeconds": 30.9,
+        "timestamp": "2026-10-23T10:16:22.860Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q12",
+    "questionTitle": "Restriction on Managing Partner’s Authority: Third Party with Knowledge",
+    "topic": "Relations with Third Persons",
+    "relevantProvisions": [
+      "Article 1818, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nNo, the partnership was not bound by A’s sale to D.\n\nRULE:\nUnder Article 1818 of the Civil Code, no act of a partner performed in contravention of a restriction on authority shall bind the partnership with respect to persons having knowledge of the restriction.\n\nAPPLICATION:\nHere, A’s authority as manager was expressly restricted because A could not sell partnership equipment below the stated minimum price without the consent of B and C. A nevertheless sold several units to D below that price without obtaining the required consent. Because D knew of the restriction before completing the transaction, A’s unauthorized sale did not bind the partnership as against D.\n\nCONCLUSION:\nThus, the partnership was not bound by A’s sale because A violated a restriction on authority of which D had knowledge.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 77,
+        "finalScore": 3.85,
+        "gapFrom100": 23,
+        "formScore": 12,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 20,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 10,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student correctly stated a legal stance."
+        ],
+        "missingElements": [
+          "Minor omission of specific article citations"
+        ],
+        "areasForImprovement": [
+          "Minor grammatical errors.",
+          "Minor gap in analysis.",
+          "Minor ambiguity in conclusion."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 28.6,
+        "timestamp": "2026-10-23T10:16:51.453Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent and well-organized legal essay",
+          "Correct categorical legal stance",
+          "Accurately stated governing legal rules",
+          "Demonstrated fact-rule synthesis and deductive reasoning",
+          "Clear and definitive conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph, stating a correct categorical legal stance and accurately articulating the governing legal rules. The student demonstrated fact-rule synthesis and deductive reasoning connecting the rules to the scenario facts. The conclusion was clear and definitive, resolving the ultimate call of the question.",
+        "elapsedSeconds": 43.1,
+        "timestamp": "2026-10-23T10:17:34.564Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 65,
+        "finalScore": 3.25,
+        "gapFrom100": 35,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 20,
+        "applicationScore": 15,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 10,
+        "applicationGap": 15,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrates a clear understanding of the legal principles and concepts at hand."
+        ],
+        "missingElements": [
+          "Missing statutory elements"
+        ],
+        "areasForImprovement": [
+          "The student's answer is well-organized and easy to follow. The student's writing demonstrates a strong understanding of the legal principles and concepts at hand."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and concepts at hand. The student's answer is clear and concise, with a strong focus on the relevant legal rules and their application to the facts. The student's application of the rules to the facts is well-reasoned and demonstrates a clear understanding of the legal principles involved. The student's conclusion is also well-reasoned and provides a clear legal resolution to the question. The student's writing is well-organized and easy to follow. The student's writing demonstrates a strong understanding of the legal principles and concepts at hand.",
+        "elapsedSeconds": 27,
+        "timestamp": "2026-10-23T10:18:01.547Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q13",
+    "questionTitle": "Partner’s Liability for Damages Caused by Fault / Negligence",
+    "topic": "Obligations of Partners",
+    "relevantProvisions": [
+      "Article 1794, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nYes, A is liable to the partnership for the loss caused by A’s fault.\n\nRULE:\nUnder Article 1794 of the Civil Code, every partner is responsible to the partnership for damages suffered by it through the partner’s fault. The partner cannot compensate such damages with the profits and benefits earned for the partnership through the partner’s industry.\n\nAPPLICATION:\nHere, A was responsible for supervising and maintaining the refrigeration equipment. Despite repeated warnings that the unit required immediate repair, A failed to arrange the repair or take measures to protect the stored goods. The unit then malfunctioned and damaged the partnership’s goods. A’s claim that the malfunction was unavoidable fails because A had received prior warnings and could have acted to repair the unit or protect the goods.\n\nCONCLUSION:\nThus, A is liable to the partnership under Article 1794 for the financial loss caused by A’s failure to act despite the repeated warnings.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 82,
+        "finalScore": 4.1,
+        "gapFrom100": 18,
+        "formScore": 12,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 25,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 5,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student stated a correct legal stance.",
+          "The student articulated the governing statutory rule and legal requisites.",
+          "The student demonstrated fact-rule synthesis and deductive legal reasoning."
+        ],
+        "missingElements": [
+          "The student omitted the provision of the Civil Code that applies to the scenario."
+        ],
+        "areasForImprovement": [
+          "Consider providing more explicit citations to support the student's arguments."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 24.6,
+        "timestamp": "2026-10-23T10:18:26.166Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent legal essay",
+          "Accurate legal stance",
+          "Correct statutory rule",
+          "Logical application",
+          "Clear conclusion"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph, articulating the governing statutory rule accurately and applying it to the scenario facts logically. The conclusion was clear and definitive, resolving the ultimate call of the question.",
+        "elapsedSeconds": 44,
+        "timestamp": "2026-10-23T10:19:10.188Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrates a clear understanding of the legal issue and presents a well-structured argument."
+        ],
+        "missingElements": [
+          "Missing elements of the legal rule"
+        ],
+        "areasForImprovement": [
+          "The conclusion could be more concise and definitive. The student's answer could be more detailed and provide further analysis of the legal principles involved."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal issue and presents a well-structured argument. The student accurately identifies the governing legal rule and applies it to the facts presented. However, the conclusion could be more concise and definitive. The student's application of the rule to the facts is strong, but further development of the reasoning could be beneficial.",
+        "elapsedSeconds": 24.4,
+        "timestamp": "2026-10-23T10:19:34.589Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q14",
+    "questionTitle": "Partnership by Estoppel: Liability of Apparent Partner",
+    "topic": "Partnership by Estoppel",
+    "relevantProvisions": [
+      "Article 1825, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nYes, A is liable to C as a partner by estoppel.\n\nRULE:\nUnder Article 1825 of the Civil Code, a person who represents himself or herself, or consents to being represented, as a partner in an existing partnership or with persons who are not actual partners is liable to anyone to whom the representation is made and who, relying on it, gives credit to the actual or apparent partnership.\n\nAPPLICATION:\nHere, A represented to C that A and B were partners in “A and B Trading.” C relied on that representation and delivered merchandise to the apparent partnership on credit. Because A’s representation induced C to extend credit, A cannot avoid liability by claiming that no actual partnership had been formally organized.\n\nCONCLUSION:\nThus, A is liable to C as a partner by estoppel for the unpaid merchandise delivered on credit.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 77,
+        "finalScore": 3.85,
+        "gapFrom100": 23,
+        "formScore": 12,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 20,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 10,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student stated a correct legal stance."
+        ],
+        "missingElements": [
+          "Minor omission of specific article citations"
+        ],
+        "areasForImprovement": [
+          "Minor gap in logical connection between rule and facts.",
+          "Minor ambiguity in conclusion."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 25.1,
+        "timestamp": "2026-10-23T10:19:59.719Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent and well-organized legal essay",
+          "Correct legal stance",
+          "Accurately stated governing statutory rule",
+          "Logical application of rule to scenario facts",
+          "Clear and definitive legal outcome"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph, stating a correct legal stance, accurately articulating the governing statutory rule, and logically applying it to the scenario facts. The conclusion was clear and definitive.",
+        "elapsedSeconds": 42.4,
+        "timestamp": "2026-10-23T10:20:42.149Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and concise, and the student demonstrates a strong understanding of the legal concepts involved."
+        ],
+        "missingElements": [
+          "The student's answer demonstrates a clear understanding of the legal issue and articulates the governing rule with accuracy. The application of the rule to the facts is well-articulated, and the conclusion is a clear legal resolution."
+        ],
+        "areasForImprovement": [
+          "The student's answer demonstrates a clear understanding of the legal issue and articulates the governing rule with accuracy. The application of the rule to the facts is well-articulated, and the conclusion is a clear legal resolution."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student's answer demonstrates a clear understanding of the legal issue and articulates the governing rule with accuracy. The application of the rule to the facts is well-articulated, and the conclusion is a clear legal resolution. The student's writing is well-organized and presents a coherent legal analysis. However, there is room for improvement in the application of the rule to the facts and in the conclusion. The student's writing is clear and concise, and the student demonstrates a strong understanding of the legal concepts involved.",
+        "elapsedSeconds": 30.1,
+        "timestamp": "2026-10-23T10:21:12.265Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  },
+  {
+    "questionCode": "TEST1-Q15",
+    "questionTitle": "Mutual Agency: Undisclosed Internal Credit Restriction",
+    "topic": "Relations with Third Persons",
+    "relevantProvisions": [
+      "Article 1818, Civil Code"
+    ],
+    "modelAnswerText": "ANSWER:\nYes, the partnership was bound by A’s credit agreement with C.\n\nRULE:\nUnder Article 1818 of the Civil Code, every partner is an agent of the partnership for the purpose of its business. An act of a partner that apparently carries on the partnership business in the usual way binds the partnership unless the partner had no authority to act in the particular matter and the person dealing with the partner knew that the partner lacked authority.\n\nAPPLICATION:\nHere, the partnership regularly purchased office supplies for resale, and A entered into the credit agreement in the partnership’s name for the same purpose. The transaction therefore apparently carried on the partnership’s business in the usual way. Although A exceeded the internal limitation on credit purchases, C had no knowledge of that restriction. Consequently, the undisclosed limitation did not prevent A’s act from binding the partnership as to C.\n\nCONCLUSION:\nThus, the partnership was bound by A’s credit agreement with C because the transaction was within the usual course of its business and C had no knowledge of the restriction on A’s authority.",
+    "expectedScore": 100,
+    "evaluations": {
+      "MODEL_A": {
+        "modelSlot": "MODEL_A",
+        "modelName": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "rawPercentage": 82,
+        "finalScore": 4.1,
+        "gapFrom100": 18,
+        "formScore": 12,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 25,
+        "conclusionScore": 8,
+        "formGap": 3,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 5,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student's writing is clear and well-organized.",
+          "The student stated a correct legal stance."
+        ],
+        "missingElements": [
+          "The student omitted the statutory provision governing the specific issue."
+        ],
+        "areasForImprovement": [
+          "The student's conclusion could be more definitive.",
+          "The student could have provided more specific examples to support their argument."
+        ],
+        "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] Detailed explanation of scores awarded based strictly on the validated evidence.",
+        "elapsedSeconds": 30.3,
+        "timestamp": "2026-10-23T10:21:42.533Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_B": {
+        "modelSlot": "MODEL_B",
+        "modelName": "Microsoft Phi-4-mini",
+        "exactModelId": "phi4-mini:3.8b",
+        "rawPercentage": 85,
+        "finalScore": 4.25,
+        "gapFrom100": 15,
+        "formScore": 12,
+        "answerScore": 15,
+        "ruleScore": 25,
+        "applicationScore": 24,
+        "conclusionScore": 9,
+        "formGap": 3,
+        "answerGap": 0,
+        "ruleGap": 5,
+        "applicationGap": 6,
+        "conclusionGap": 1,
+        "strengths": [
+          "Coherent legal essay",
+          "Correct categorical legal stance",
+          "Accurate statutory rule",
+          "Effective fact-rule synthesis",
+          "Clear legal outcome"
+        ],
+        "missingElements": [],
+        "areasForImprovement": [],
+        "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student provided a coherent, well-organized legal essay in a single paragraph, stating a correct categorical legal stance resolving the threshold issue. The student accurately stated the governing statutory rule and legal requisites, with specific article citations. The reasoning demonstrated why the governing rule applies to these specific facts and transactions. The conclusion was clear, definitive, and resolved the ultimate call of the question.",
+        "elapsedSeconds": 57.1,
+        "timestamp": "2026-10-23T10:22:39.681Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      },
+      "MODEL_C": {
+        "modelSlot": "MODEL_C",
+        "modelName": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "rawPercentage": 73,
+        "finalScore": 3.65,
+        "gapFrom100": 27,
+        "formScore": 10,
+        "answerScore": 12,
+        "ruleScore": 25,
+        "applicationScore": 18,
+        "conclusionScore": 8,
+        "formGap": 5,
+        "answerGap": 3,
+        "ruleGap": 5,
+        "applicationGap": 12,
+        "conclusionGap": 2,
+        "strengths": [
+          "The student demonstrated a good understanding of the legal concepts and applied them correctly to the facts of the case."
+        ],
+        "missingElements": [
+          "The student's application of the rule to the facts of the case could be further developed."
+        ],
+        "areasForImprovement": [
+          "The student's conclusion could be further developed by providing more detailed reasoning."
+        ],
+        "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student provided a coherent and well-organized legal essay in a single paragraph. The student correctly identified the governing legal rule and applied it to the facts of the case. The student's conclusion was clear and definitive, resolving the call of the question. However, the student's application of the rule to the facts of the case could be further developed.",
+        "elapsedSeconds": 24.4,
+        "timestamp": "2026-10-23T10:23:04.100Z",
+        "rubricVersion": "Attorney-Approved Partnership Law Grading Matrix"
+      }
+    }
+  }
+]

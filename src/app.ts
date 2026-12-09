@@ -15,6 +15,7 @@ import surveyRoutes from './routes/survey.routes';
 import statisticsRoutes from './routes/statistics.routes';
 import exportRoutes from './routes/export.routes';
 import modelConfigRoutes from './routes/model-config.routes';
+import agreementAnalysisRoutes from './routes/agreement-analysis.routes';
 
 export const app = express();
 
@@ -42,6 +43,7 @@ app.use('/api/sessions', assessmentSessionRoutes);
 app.use('/api/evaluations', evaluationRoutes);
 app.use('/api/expert', expertEvaluationRoutes);
 app.use('/api/comparisons', comparisonRoutes);
+app.use('/api/agreement-analysis', agreementAnalysisRoutes);
 app.use('/api/refinements', refinementRoutes);
 app.use('/api/final-reviews', finalEvaluationRoutes);
 app.use('/api/surveys', surveyRoutes);

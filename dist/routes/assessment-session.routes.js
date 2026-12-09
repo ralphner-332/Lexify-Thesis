@@ -10,7 +10,14 @@ router.get('/active', auth_1.authenticateToken, (0, rbac_1.requireRole)('STUDENT
 router.post('/new', auth_1.authenticateToken, (0, rbac_1.requireRole)('STUDENT', 'ADMIN'), assessment_session_controller_1.AssessmentSessionController.createSession);
 router.get('/history', auth_1.authenticateToken, (0, rbac_1.requireRole)('STUDENT', 'ADMIN'), assessment_session_controller_1.AssessmentSessionController.listStudentSessions);
 router.post('/draft', auth_1.authenticateToken, (0, rbac_1.requireRole)('STUDENT', 'ADMIN'), assessment_session_controller_1.AssessmentSessionController.saveDraft);
+router.get('/reused-v2-map', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), assessment_session_controller_1.AssessmentSessionController.getReusedSessions);
+router.get('/reused-v4-map', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), assessment_session_controller_1.AssessmentSessionController.getReusedSessions);
+router.get('/jobs/:jobId', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), assessment_session_controller_1.AssessmentSessionController.getReuseJobStatus);
+router.get('/:id/reuse-v2-status', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), assessment_session_controller_1.AssessmentSessionController.getReuseJobStatus);
+router.get('/:id/reuse-v4-status', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), assessment_session_controller_1.AssessmentSessionController.getReuseJobStatus);
 router.get('/:id/review', auth_1.authenticateToken, (0, rbac_1.requireRole)('STUDENT', 'ADMIN'), assessment_session_controller_1.AssessmentSessionController.getReview);
 router.post('/:id/submit', auth_1.authenticateToken, (0, rbac_1.requireRole)('STUDENT', 'ADMIN'), assessment_session_controller_1.AssessmentSessionController.submit);
+router.post('/:id/reuse-v2', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), assessment_session_controller_1.AssessmentSessionController.reuseMockupForV2);
+router.post('/:id/reuse-v4', auth_1.authenticateToken, (0, rbac_1.requireRole)('ADMIN'), assessment_session_controller_1.AssessmentSessionController.reuseMockupForV4);
 router.get('/:id', auth_1.authenticateToken, (0, rbac_1.requireRole)('STUDENT', 'ADMIN'), assessment_session_controller_1.AssessmentSessionController.getSessionById);
 exports.default = router;

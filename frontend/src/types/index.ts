@@ -13,15 +13,26 @@ export interface Question {
   id: string;
   code: string;
   title: string;
-  testSet?: string;
+  testSet?: string | null;
   scenario: string;
   modelAnswer?: string; // Optional for students (stripped on server)
+  subject?: string | null;
+  topic?: string | null;
+  answerComponent?: string | null;
+  ruleComponent?: string | null;
+  applicationComponent?: string | null;
+  conclusionComponent?: string | null;
+  caseCitations?: string[];
   statutoryElements?: string[];
   relevantProvisions?: string[];
   conceptVariations?: string[];
+  approvalStatus?: string;
   orderIndex: number;
   isActive: boolean;
+  isArchived?: boolean;
   isDemo?: boolean;
+  usageCount?: number;
+  officialCount?: number;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -34,17 +45,86 @@ export interface RubricCriterion {
   weightPercent: number;
   maxPoints?: number;
   orderIndex?: number;
+  detailedInstructions?: string | null;
+  fullCreditReq?: string | null;
+  partialCreditReq?: string | null;
+  zeroCreditCond?: string | null;
+  acceptableVariations?: string | null;
+  examples?: string | null;
+  acceptableExamples?: string | null;
+  incorrectExamples?: string | null;
 }
 
 export interface Rubric {
   id: string;
   name: string;
   description: string;
+  scoringInstructions?: string;
+  version?: string;
+  targetModel?: string;      // 'ALL' | 'MODEL_A' | 'MODEL_B' | 'MODEL_C'
+  targetIteration?: string;  // 'V1' | 'V2' | 'V3'
+  status?: 'DRAFT' | 'REVIEW' | 'APPROVED' | 'ASSIGNED' | 'ACTIVE' | 'LOCKED' | 'ARCHIVED' | string;
+  parentRubricId?: string | null;
+  changeJustification?: string | null;
+  configHash?: string | null;
+  isLocked?: boolean;
+  lockedAt?: string | null;
+  comparisonMode?: 'BASELINE' | 'MODEL_SPECIFIC' | string;
+  legalDomain?: string | null;
+  creator?: string | null;
+  isExperimental?: boolean;
+  isResearchApproved?: boolean;
+  isActive?: boolean;
   isDefault: boolean;
   isDemo: boolean;
   createdAt?: string;
   updatedAt?: string;
   criteria: RubricCriterion[];
+  _count?: {
+    evaluations: number;
+  };
+}
+
+export interface RubricAssignment {
+  id: string;
+  iterationTag: string; // "V1", "V2", "V3"
+  modelSlot: string;    // "MODEL_A", "MODEL_B", "MODEL_C"
+  rubricId: string;
+  rubric: Rubric;
+  comparisonMode?: string;
+  assignedBy?: string | null;
+  notes?: string | null;
+  assignedAt: string;
+  updatedAt: string;
+}
+
+export interface IterationEvaluationHistoryItem {
+  id: string;
+  sessionId: string;
+  questionId: string;
+  iterationTag: string;
+  modelSlot: string;
+  modelFamily: string;
+  exactModelId: string;
+  rubricId: string;
+  rubricVersion: string;
+  comparisonMode: string;
+  rawPercentage: number;
+  convertedTotal: number;
+  roundedScore: number;
+  scoringBasis: string;
+  criterionScores: Array<{
+    criterionName: string;
+    score: number;
+    maxPoints: number;
+    reasoning?: string;
+    evidence?: string;
+    deficiencies?: string;
+  }>;
+  rubricSnapshotCriteria: RubricCriterion[];
+  regradedFromEvaluationId?: string | null;
+  regradeCount: number;
+  createdAt: string;
 }
 
 export interface ModelConfig {
@@ -113,6 +193,10 @@ export interface AssessmentSession {
   id: string;
   studentId: string;
   testSet?: string;
+  testNumber?: number;
+  researchVersion?: string;
+  datasetType?: string;
+  answerSource?: string;
   status: 'IN_PROGRESS' | 'SUBMITTED';
   startedAt: string;
   submittedAt?: string | null;
@@ -157,6 +241,7 @@ export interface ModelConfigSetting {
 
 export interface SystemSettings {
   studentDisplayModel: 'MODEL_A' | 'MODEL_B' | 'MODEL_C';
+  studentDisplayIteration?: 'V1' | 'V2' | 'V3';
   accuracyLevel: 'STRICT' | 'STANDARD' | 'LENIENT';
   activeTestSet?: 'TEST_1' | 'TEST_2' | 'TEST_3' | 'TEST_4' | string;
   testSetStatuses?: Record<'TEST_1' | 'TEST_2' | 'TEST_3' | 'TEST_4', 'DRAFT' | 'ACTIVE' | 'ARCHIVED'>;
@@ -222,6 +307,13 @@ export interface AdminEvaluation {
   reviewFlags: string[];
   isDemo: boolean;
   createdAt: string;
+  testNumber?: number;
+  testSet?: string;
+  researchVersion?: string;
+  datasetType?: string;
+  answerSource?: string;
+  regradedFromEvaluationId?: string | null;
+  isSuperseded?: boolean;
   formScore?: number;
   answerScore?: number;
   ruleScore?: number;

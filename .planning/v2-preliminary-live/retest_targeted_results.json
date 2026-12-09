@@ -1,0 +1,1300 @@
+[
+  {
+    "testId": "TEST-02C",
+    "extraQuestionId": "EXTRA-Q02",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_A",
+    "modelResearchName": "Meta Llama 3.2 3B",
+    "scores": {
+      "formScore": 0.4,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 1.9
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.4,
+        "rawScore": 0.4,
+        "maxPoints": 0.75,
+        "reasoning": "The student's document organization was clear and concise, but could benefit from more attention to detail in terms of formatting and citations.",
+        "evidence": "Word Count: 77, Sentence Count: 4",
+        "rawEvidence": "Words: 77",
+        "deficiencies": "Minor formatting issues",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 0.6,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student provided a clear and direct legal stance, but could benefit from more attention to the specific statutory provisions and their application to the scenario facts.",
+        "evidence": "No, no valid partnership was formed between A and B",
+        "rawEvidence": "No, no valid partnership was formed between A and B",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 1.2,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student demonstrated a strong understanding of the governing legal rules and statutory provisions, including the application of these rules to the scenario facts.",
+        "evidence": "Under Philippine commercial law, registration with the Securities and Exchange Commission is a mandatory condition precedent for the valid creation and juridical personality of any partnership.",
+        "rawEvidence": "Under Philippine commercial law, registration with the Securities and Exchange Commission is a mandatory condition precedent for the valid creation and juridical personality of any partnership.",
+        "deficiencies": "Rule articulates an inapplicable or legally erroneous provision; partial credit awarded for legal presentation only.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 1,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student provided a clear and direct application of the governing rules to the scenario facts, but could benefit from more attention to the specific statutory provisions and their application.",
+        "evidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772 | Under Philippine commercial law, registration with the Securities and Exchange Commission is a mandatory condition precedent for the valid creation and juridical personality of any partnership",
+        "rawEvidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772 | Under Philippine commercial law, registration with the Securities and Exchange Commission is a mandatory condition precedent for the valid creation and juridical personality of any partnership",
+        "deficiencies": "Application connects facts to an erroneous premise or inapplicable rule; partial credit awarded for reasoning structure.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.4,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student provided a somewhat ambiguous conclusion that did not fully resolve the call of the question.",
+        "evidence": "A is correct that no partnership existed",
+        "rawEvidence": "A is correct that no partnership existed",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "The student provided clear and direct legal stances and applications."
+    ],
+    "areasForImprovement": [
+      "The student could benefit from more attention to detail in terms of formatting and citations, as well as more attention to the specific statutory provisions and their application to the scenario facts.",
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, a valid partnership was formed between A and B despite the absence of a written agreement and registration with the Securities and Exchange Commission."
+    ],
+    "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing legal rules and statutory provisions in the provided evidence. However, the student's application of these rules to the scenario facts was not as strong, and the conclusion was somewhat ambiguous. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 28582
+  },
+  {
+    "testId": "TEST-02C",
+    "extraQuestionId": "EXTRA-Q02",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_B",
+    "modelResearchName": "Microsoft Phi-4-mini",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 2.25
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 1,
+        "maxPoints": 0.75,
+        "reasoning": "The student's response was well-organized, with a clear introduction, body, and conclusion.",
+        "evidence": "Word Count: 77, Sentence Count: 4",
+        "rawEvidence": "Words: 77",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 1,
+        "maxPoints": 0.75,
+        "reasoning": "The student's answer accurately stated the legal stance, without any contradictions or omissions.",
+        "evidence": "No, no valid partnership was formed between A and B.",
+        "rawEvidence": "No, no valid partnership was formed between A and B.",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 1.5,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student accurately stated the governing legal doctrine and all essential legal requisites.",
+        "evidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772, their contract is void and inexistent ab initio.",
+        "rawEvidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772, their contract is void and inexistent ab initio.",
+        "deficiencies": "Rule articulates an inapplicable or legally erroneous provision; partial credit awarded for legal presentation only.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 1.5,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student demonstrated fact-rule synthesis based on an erroneous premise, connecting scenario facts to statutory elements.",
+        "evidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772, their contract is void and inexistent ab initio. | Under Philippine commercial law, registration with the Securities and Exchange Commission is a mandatory condition precedent for the valid creation and juridical personality of any partnership.",
+        "rawEvidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772, their contract is void and inexistent ab initio. | Under Philippine commercial law, registration with the Securities and Exchange Commission is a mandatory condition precedent for the valid creation and juridical personality of any partnership.",
+        "deficiencies": "Application connects facts to an erroneous premise or inapplicable rule; partial credit awarded for reasoning structure.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.5,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student stated a clear and definitive legal outcome, resolving the ultimate call of the question.",
+        "evidence": "A is correct that no partnership existed.",
+        "rawEvidence": "A is correct that no partnership existed.",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "Excellent organization",
+      "Full articulation of governing rules",
+      "Precise fact-rule synthesis",
+      "Clear conclusion"
+    ],
+    "areasForImprovement": [
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, a valid partnership was formed between A and B despite the absence of a written agreement and registration with the Securities and Exchange Commission."
+    ],
+    "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's response demonstrated excellent organization, accurate legal stance, full articulation of governing rules, precise fact-rule synthesis, and a clear conclusion. No deficiencies were found in any criterion. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 42945
+  },
+  {
+    "testId": "TEST-02C",
+    "extraQuestionId": "EXTRA-Q02",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_C",
+    "modelResearchName": "Google Gemma 2 2B",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 2.25
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student's answer is well-organized and follows a logical structure. The use of clear headings and bullet points enhances readability and clarity.",
+        "evidence": "Word Count: 77, Sentence Count: 4",
+        "rawEvidence": "Words: 77",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student's answer is clear and concise, effectively addressing the legal issues presented. The answer demonstrates a clear understanding of the relevant legal principles and their application to the scenario.",
+        "evidence": "No valid partnership was formed between A and B.",
+        "rawEvidence": "No valid partnership was formed between A and B.",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student accurately identifies and articulates the governing legal rule and its requisites. The student demonstrates a clear understanding of the legal principles involved and their application to the scenario.",
+        "evidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772, their contract is void and inexistent ab initio.",
+        "rawEvidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772, their contract is void and inexistent ab initio.",
+        "deficiencies": "The student accurately identifies and articulates the governing legal rule and its requisites. The student demonstrates a clear understanding of the legal principles involved and their application to the scenario.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student effectively connects the legal rule to the scenario facts, demonstrating a strong understanding of the legal principles involved. The student's application of the rule to the facts is clear and concise.",
+        "evidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772, their contract is void and inexistent ab initio. | Under Philippine commercial law, registration with the Securities and Exchange Commission is a mandatory condition precedent for the valid creation and juridical personality of any partnership.",
+        "rawEvidence": "Because A and B entered into a mere oral agreement and never executed a public instrument nor registered with the SEC as required by Article 1772, their contract is void and inexistent ab initio. | Under Philippine commercial law, registration with the Securities and Exchange Commission is a mandatory condition precedent for the valid creation and juridical personality of any partnership.",
+        "deficiencies": "The student effectively connects the legal rule to the scenario facts, demonstrating a strong understanding of the legal principles involved. The student's application of the rule to the facts is clear and concise.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.75,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student's conclusion is clear and concise, effectively summarizing the legal outcome of the analysis. The conclusion demonstrates a clear understanding of the legal principles involved and their application to the scenario.",
+        "evidence": "A is correct that no partnership existed.",
+        "rawEvidence": "A is correct that no partnership existed.",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "The student demonstrates a strong understanding of the legal principles and their application to the scenario."
+    ],
+    "areasForImprovement": [
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, a valid partnership was formed between A and B despite the absence of a written agreement and registration with the Securities and Exchange Commission."
+    ],
+    "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and their application to the scenario. The analysis is clear, concise, and well-structured, with a focus on accurate legal reasoning and application. The student's work exhibits a high level of legal acumen and demonstrates a thorough understanding of the relevant legal doctrines. The student's work is well-organized and effectively presents the legal arguments. The student's work is well-written and demonstrates a clear understanding of the legal principles involved. The student's work is well-structured and effectively presents the legal arguments. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 23289
+  },
+  {
+    "testId": "TEST-03C",
+    "extraQuestionId": "EXTRA-Q03",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_A",
+    "modelResearchName": "Meta Llama 3.2 3B",
+    "scores": {
+      "formScore": 0.4,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 1.9
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.4,
+        "rawScore": 0.4,
+        "maxPoints": 0.75,
+        "reasoning": "The student's document organization was clear and concise, but lacked a clear logical flow.",
+        "evidence": "Word Count: 90, Sentence Count: 5",
+        "rawEvidence": "Words: 90",
+        "deficiencies": "The student's document organization was clear and concise, but lacked a clear logical flow.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 0.6,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student's direct legal stance was clear and well-articulated, but failed to fully address the call of the question.",
+        "evidence": "No, the partnership was not continued",
+        "rawEvidence": "No, the partnership was not continued",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 1.2,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student articulated a legal provision (inapplicable to this issue) and statutory provisions in RULE EVIDENCE.",
+        "evidence": "Under Article 1830 of the Civil Code, expiration of the fixed term of two years automatically and irrevocably dissolves the partnership by operation of law",
+        "rawEvidence": "Under Article 1830 of the Civil Code, expiration of the fixed term of two years automatically and irrevocably dissolves the partnership by operation of law",
+        "deficiencies": "Rule articulates an inapplicable or legally erroneous provision; partial credit awarded for legal presentation only.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 1,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student's fact-rule synthesis was incomplete and lacked a clear syllogistic reasoning.",
+        "evidence": "Once the two-year period lapsed and the project finished, the partnership ceased to exist as a matter of law.",
+        "rawEvidence": "Once the two-year period lapsed and the project finished, the partnership ceased to exist as a matter of law.",
+        "deficiencies": "Application connects facts to an erroneous premise or inapplicable rule; partial credit awarded for reasoning structure.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.2,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student's conclusion was unclear and failed to resolve the call of the question.",
+        "evidence": "A is correct that all rights and duties ended upon term expiration",
+        "rawEvidence": "A is correct that all rights and duties ended upon term expiration",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "Organized presentation and structural essay formatting"
+    ],
+    "areasForImprovement": [
+      "The student should focus on improving their syllogistic reasoning and ensuring that their conclusion clearly resolves the call of the question.",
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, the partnership was continued as a partnership at will despite the absence of an express agreement."
+    ],
+    "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing legal rules and statutory provisions in RULE EVIDENCE. However, the student's application of these rules to the scenario facts was incomplete and lacked a clear syllogistic reasoning. The student's conclusion was also unclear and failed to resolve the call of the question. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 26895
+  },
+  {
+    "testId": "TEST-03C",
+    "extraQuestionId": "EXTRA-Q03",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_B",
+    "modelResearchName": "Microsoft Phi-4-mini",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 2.25
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student's response was well-organized, with a clear introduction, body, and conclusion.",
+        "evidence": "Word Count: 90, Sentence Count: 5",
+        "rawEvidence": "Words: 90",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student accurately stated the legal stance and provided a clear, direct answer to the question.",
+        "evidence": "No, the partnership was not continued.",
+        "rawEvidence": "No, the partnership was not continued.",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 1.5,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student accurately stated the governing legal doctrine and all essential legal requisites.",
+        "evidence": "Under Article 1830 of the Civil Code, expiration of the fixed term of two years automatically and irrevocably dissolves the partnership by operation of law.",
+        "rawEvidence": "Under Article 1830 of the Civil Code, expiration of the fixed term of two years automatically and irrevocably dissolves the partnership by operation of law.",
+        "deficiencies": "Rule articulates an inapplicable or legally erroneous provision; partial credit awarded for legal presentation only.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 1.5,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student demonstrated fact-rule synthesis based on an erroneous premise, explaining why the rule applies to the specific facts and transactions.",
+        "evidence": "Once the two-year period lapsed and the project finished, the partnership ceased to exist as a matter of law.",
+        "rawEvidence": "Once the two-year period lapsed and the project finished, the partnership ceased to exist as a matter of law.",
+        "deficiencies": "Application connects facts to an erroneous premise or inapplicable rule; partial credit awarded for reasoning structure.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.5,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student clearly stated a final legal resolution, resolving the ultimate call of the question.",
+        "evidence": "A is correct that all rights and duties ended upon term expiration.",
+        "rawEvidence": "A is correct that all rights and duties ended upon term expiration.",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "Excellent organization",
+      "Comprehensive rule articulation",
+      "Precise fact-rule synthesis",
+      "Clear conclusion"
+    ],
+    "areasForImprovement": [
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, the partnership was continued as a partnership at will despite the absence of an express agreement."
+    ],
+    "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's response demonstrated excellent organization, accurate legal stance, comprehensive rule articulation, precise fact-rule synthesis, and a clear conclusion. All elements were correctly addressed, resulting in full credit for each criterion. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 41546
+  },
+  {
+    "testId": "TEST-03C",
+    "extraQuestionId": "EXTRA-Q03",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_C",
+    "modelResearchName": "Google Gemma 2 2B",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 2.25
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student's answer is well-organized and follows a logical structure. The answer is clear and concise, and the student has used appropriate legal terminology.",
+        "evidence": "Word Count: 90, Sentence Count: 5",
+        "rawEvidence": "Words: 90",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student's answer is clear and concise. The student has provided a well-reasoned legal analysis and has correctly identified the relevant legal principles.",
+        "evidence": "No, the partnership was not continued.",
+        "rawEvidence": "No, the partnership was not continued.",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student has accurately identified and articulated the relevant legal rules and principles. The student has correctly applied the rules to the facts of the case.",
+        "evidence": "Under Article 1830 of the Civil Code, expiration of the fixed term of two years automatically and irrevocably dissolves the partnership by operation of law.",
+        "rawEvidence": "Under Article 1830 of the Civil Code, expiration of the fixed term of two years automatically and irrevocably dissolves the partnership by operation of law.",
+        "deficiencies": "The student has accurately identified and articulated the relevant legal rules and principles. The student has correctly applied the rules to the facts of the case.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student's application of the rules to the facts of the case is accurate and demonstrates a solid grasp of the legal principles. The student has correctly identified the relevant legal rules and principles.",
+        "evidence": "Any subsequent acts of using equipment or collecting receivables were unauthorized acts of former partners that could not revive a dissolved firm without a newly executed written contract.",
+        "rawEvidence": "Any subsequent acts of using equipment or collecting receivables were unauthorized acts of former partners that could not revive a dissolved firm without a newly executed written contract.",
+        "deficiencies": "The student's application of the rules to the facts of the case is accurate and demonstrates a solid grasp of the legal principles. The student has correctly identified the relevant legal rules and principles.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.75,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student's conclusion is well-reasoned and reflects a thorough understanding of the legal issues at hand.",
+        "evidence": "A is correct that all rights and duties ended upon term expiration.",
+        "rawEvidence": "A is correct that all rights and duties ended upon term expiration.",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "The student demonstrates a strong understanding of the legal principles and concepts relevant to the case."
+    ],
+    "areasForImprovement": [
+      "None",
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, the partnership was continued as a partnership at will despite the absence of an express agreement."
+    ],
+    "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and concepts relevant to the case. The student's analysis is well-structured and provides a clear and concise legal argument. The student's application of the law to the facts is accurate and demonstrates a solid grasp of the legal principles. The student's conclusion is well-reasoned and reflects a thorough understanding of the legal issues at hand. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 22947
+  },
+  {
+    "testId": "TEST-04C",
+    "extraQuestionId": "EXTRA-Q04",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_A",
+    "modelResearchName": "Meta Llama 3.2 3B",
+    "scores": {
+      "formScore": 0.4,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 1.9
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.4,
+        "rawScore": 0.4,
+        "maxPoints": 0.75,
+        "reasoning": "The student's document organization was clear and concise, but lacked some structural elements.",
+        "evidence": "Word Count: 79, Sentence Count: 5",
+        "rawEvidence": "Words: 79",
+        "deficiencies": "Lack of proper headings and subheadings",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 0.6,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student provided a clear and direct legal stance, but could have supported it with more evidence.",
+        "evidence": "No, A is not a debtor of the partnership for the delivery vehicle",
+        "rawEvidence": "No, A is not a debtor of the partnership for the delivery vehicle",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 1.2,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student articulated a legal provision (inapplicable to this issue) and its statutory provisions.",
+        "evidence": "Under the Land Transportation and property registration laws of the Philippines, ownership of a motor vehicle is determined exclusively by the certificate of registration.",
+        "rawEvidence": "Under the Land Transportation and property registration laws of the Philippines, ownership of a motor vehicle is determined exclusively by the certificate of registration.",
+        "deficiencies": "Rule articulates an inapplicable or legally erroneous provision; partial credit awarded for legal presentation only.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 1.4,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student provided a clear and direct application of the rule to the scenario facts.",
+        "evidence": "A cannot be compelled to deliver property that legally belongs to him individually. | Since the delivery vehicle remained registered in A's individual name, the partnership never acquired ownership or rights over the vehicle.",
+        "rawEvidence": "A cannot be compelled to deliver property that legally belongs to him individually. | Since the delivery vehicle remained registered in A's individual name, the partnership never acquired ownership or rights over the vehicle.",
+        "deficiencies": "Application connects facts to an erroneous premise or inapplicable rule; partial credit awarded for reasoning structure.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.4,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student provided a clear conclusion, but it was not fully supported by the analysis.",
+        "evidence": "Therefore, A is not a debtor of the partnership.",
+        "rawEvidence": "Therefore, A is not a debtor of the partnership.",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "The student provided a clear and direct application of the rule to the scenario facts."
+    ],
+    "areasForImprovement": [
+      "Provide more detail in analysis and supporting evidence.",
+      "Improve application of rule to scenario facts.",
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, A is a debtor of the partnership for the delivery vehicle that A promised to contribute."
+    ],
+    "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing legal rules and statutory provisions, but struggled with applying them to the scenario facts. The conclusion was clear, but the student could have provided more detail in their analysis. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 26878
+  },
+  {
+    "testId": "TEST-04C",
+    "extraQuestionId": "EXTRA-Q04",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_B",
+    "modelResearchName": "Microsoft Phi-4-mini",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 2.25
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student's response was well-structured, with a clear introduction, body, and conclusion. The organization facilitated easy comprehension and logical flow.",
+        "evidence": "Word Count: 79, Sentence Count: 5",
+        "rawEvidence": "Words: 79",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student accurately stated the legal stance, demonstrating a clear understanding of the legal issue and the relevant Civil Code provisions. The answer was concise and to the point.",
+        "evidence": "No, A is not a debtor of the partnership for the delivery vehicle.",
+        "rawEvidence": "No, A is not a debtor of the partnership for the delivery vehicle.",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 1.5,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student accurately stated the governing legal rules, statutory doctrine, and requisites. The rule was correctly identified and articulated in the student's own words, demonstrating a strong grasp of the legal principles involved.",
+        "evidence": "Under the Land Transportation and property registration laws of the Philippines, ownership of a motor vehicle is determined exclusively by the certificate of registration.",
+        "rawEvidence": "Under the Land Transportation and property registration laws of the Philippines, ownership of a motor vehicle is determined exclusively by the certificate of registration.",
+        "deficiencies": "Rule articulates an inapplicable or legally erroneous provision; partial credit awarded for legal presentation only.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 1.5,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student demonstrated fact-rule synthesis based on an erroneous premise, connecting the governing rules to the specific facts of the scenario. The reasoning was clear, concise, and logically sound, showing a strong understanding of how the legal rules apply to the given facts.",
+        "evidence": "Since the delivery vehicle remained registered in A's individual name, the partnership never acquired ownership or rights over the vehicle.",
+        "rawEvidence": "Since the delivery vehicle remained registered in A's individual name, the partnership never acquired ownership or rights over the vehicle.",
+        "deficiencies": "Application connects facts to an erroneous premise or inapplicable rule; partial credit awarded for reasoning structure.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.5,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student stated a clear and definitive legal conclusion, resolving the ultimate call of the question. The conclusion was consistent with the legal analysis presented in the previous sections.",
+        "evidence": "A cannot be compelled to deliver property that legally belongs to him individually. Therefore, A is not a debtor of the partnership.",
+        "rawEvidence": "A cannot be compelled to deliver property that legally belongs to him individually. Therefore, A is not a debtor of the partnership.",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "Excellent organization",
+      "Complete articulation of governing rules",
+      "Precise fact-rule synthesis",
+      "Clear concluding resolution"
+    ],
+    "areasForImprovement": [
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, A is a debtor of the partnership for the delivery vehicle that A promised to contribute."
+    ],
+    "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's response demonstrated excellent organization, accurate legal stance, complete articulation of governing rules, precise fact-rule synthesis, and a clear concluding resolution. All elements were addressed with full credit. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 47448
+  },
+  {
+    "testId": "TEST-04C",
+    "extraQuestionId": "EXTRA-Q04",
+    "category": "INCORRECT",
+    "categoryLabel": "Legally Incorrect",
+    "modelSlot": "MODEL_C",
+    "modelResearchName": "Google Gemma 2 2B",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0,
+      "totalScore": 2.25
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student's answer is well-organized and presented in a clear and concise manner.",
+        "evidence": "Word Count: 79, Sentence Count: 5",
+        "rawEvidence": "Words: 79",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student's answer is well-articulated and demonstrates a clear understanding of the legal principles and concepts.",
+        "evidence": "No, A is not a debtor of the partnership for the delivery vehicle.",
+        "rawEvidence": "No, A is not a debtor of the partnership for the delivery vehicle.",
+        "deficiencies": "Direct stance contradicts the approved legal resolution.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student accurately identifies and articulates the governing legal doctrine and requisites.",
+        "evidence": "Under the Land Transportation and property registration laws of the Philippines, ownership of a motor vehicle is determined exclusively by the certificate of registration.",
+        "rawEvidence": "Under the Land Transportation and property registration laws of the Philippines, ownership of a motor vehicle is determined exclusively by the certificate of registration.",
+        "deficiencies": "The student accurately identifies and articulates the governing legal doctrine and requisites.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "Partial credit awarded for reasoning structure; relies on an inapplicable or erroneous legal premise: The student effectively connects the legal rules to the facts of the scenario and demonstrates a clear understanding of the application of the rules to the facts.",
+        "evidence": "Since the delivery vehicle remained registered in A's individual name, the partnership never acquired ownership or rights over the vehicle. | A cannot be compelled to deliver property that legally belongs to him individually.",
+        "rawEvidence": "Since the delivery vehicle remained registered in A's individual name, the partnership never acquired ownership or rights over the vehicle. | A cannot be compelled to deliver property that legally belongs to him individually.",
+        "deficiencies": "The student effectively connects the legal rules to the facts of the scenario and demonstrates a clear understanding of the application of the rules to the facts.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0,
+        "rawScore": 0.75,
+        "maxPoints": 0.5,
+        "reasoning": "Evaluated with material omissions or deficiencies: The student's conclusion is well-supported by the analysis and accurately reflects the legal outcome.",
+        "evidence": "A is not a debtor of the partnership.",
+        "rawEvidence": "A is not a debtor of the partnership.",
+        "deficiencies": "Conclusion resolution contradicts the approved legal outcome.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "The student demonstrates a strong understanding of the legal principles and concepts. The student's analysis is well-structured and presents a clear and concise legal argument. The student's application of the rules to the facts is accurate and thorough. The student's conclusion is well-supported by the analysis and accurately reflects the legal outcome."
+    ],
+    "areasForImprovement": [
+      "Direct stance contradicts the approved legal resolution under governing Philippine law.",
+      "Conclusion resolution contradicts the approved legal outcome.",
+      "Approved Legal Outcome: Yes, A is a debtor of the partnership for the delivery vehicle that A promised to contribute."
+    ],
+    "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a strong understanding of the legal principles and concepts. The student's analysis is well-structured and presents a clear and concise legal argument. The student's application of the rules to the facts is accurate and thorough. The student's conclusion is well-supported by the analysis and accurately reflects the legal outcome. The final score reflects deductions for an inverted legal stance and reliance on inapplicable statutory provisions.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 23792
+  },
+  {
+    "testId": "TEST-03B",
+    "extraQuestionId": "EXTRA-Q03",
+    "category": "PARTIALLY_CORRECT",
+    "categoryLabel": "Partially Correct",
+    "modelSlot": "MODEL_A",
+    "modelResearchName": "Meta Llama 3.2 3B",
+    "scores": {
+      "formScore": 0.4,
+      "answerScore": 0.6,
+      "ruleScore": 1.2,
+      "applicationScore": 1.1,
+      "conclusionScore": 0.4,
+      "totalScore": 3.7
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.4,
+        "rawScore": 0.4,
+        "maxPoints": 0.75,
+        "reasoning": "The student's document organization was clear and concise, but could benefit from more attention to detail.",
+        "evidence": "Word Count: 84, Sentence Count: 6",
+        "rawEvidence": "Words: 84",
+        "deficiencies": "Minor errors in formatting",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0.6,
+        "rawScore": 0.6,
+        "maxPoints": 0.75,
+        "reasoning": "The student provided a clear and direct legal stance, but could benefit from more explanation of the underlying statutory provisions.",
+        "evidence": "The partnership did not automatically end because the partners kept doing business together.",
+        "rawEvidence": "The partnership did not automatically end because the partners kept doing business together.",
+        "deficiencies": "The student provided a clear and direct legal stance, but could benefit from more explanation of the underlying statutory provisions.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 1.2,
+        "rawScore": 1.2,
+        "maxPoints": 1.5,
+        "reasoning": "The student demonstrated a strong understanding of the governing legal rules and statutory provisions in RULE EVIDENCE.",
+        "evidence": "By continuing the business without liquidating, the partnership is converted into a partnership at will.",
+        "rawEvidence": "By continuing the business without liquidating, the partnership is converted into a partnership at will.",
+        "deficiencies": "The student demonstrated a strong understanding of the governing legal rules and statutory provisions in RULE EVIDENCE.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 1.1,
+        "rawScore": 1.1,
+        "maxPoints": 1.5,
+        "reasoning": "The student's application of the rules to the scenario facts was strong, but could benefit from more attention to detail in identifying the relevant statutory provisions.",
+        "evidence": "By continuing the business without liquidating, the partnership is converted into a partnership at will. | It is unmeritorious to claim that the partnership ended just because the two years passed, as their continuous operations show an implied agreement to continue.",
+        "rawEvidence": "By continuing the business without liquidating, the partnership is converted into a partnership at will. | It is unmeritorious to claim that the partnership ended just because the two years passed, as their continuous operations show an implied agreement to continue.",
+        "deficiencies": "Minor errors in identifying relevant provisions",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0.4,
+        "rawScore": 0.4,
+        "maxPoints": 0.5,
+        "reasoning": "The student's conclusion was somewhat ambiguous and did not clearly resolve the call of the question.",
+        "evidence": "Therefore, the partnership still exists as a partnership at will.",
+        "rawEvidence": "Therefore, the partnership still exists as a partnership at will.",
+        "deficiencies": "Lack of clarity in conclusion",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "The student demonstrated a strong understanding of the governing legal rules and statutory provisions in RULE EVIDENCE.",
+      "The student's application of the rules to the scenario facts was strong, despite some minor errors."
+    ],
+    "areasForImprovement": [
+      "Pay closer attention to detail in document organization and formatting.",
+      "Provide more explanation of the underlying statutory provisions in your legal stance.",
+      "Double-check your work to ensure that you are applying the correct statutory provisions to the scenario facts."
+    ],
+    "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing legal rules and statutory provisions in RULE EVIDENCE. However, the student's application of these rules to the scenario facts was not as strong, and the conclusion was somewhat ambiguous.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 31893
+  },
+  {
+    "testId": "TEST-03B",
+    "extraQuestionId": "EXTRA-Q03",
+    "category": "PARTIALLY_CORRECT",
+    "categoryLabel": "Partially Correct",
+    "modelSlot": "MODEL_B",
+    "modelResearchName": "Microsoft Phi-4-mini",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0.75,
+      "ruleScore": 1.5,
+      "applicationScore": 1.5,
+      "conclusionScore": 0.5,
+      "totalScore": 5
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student's response was well-organized, with a clear introduction, body, and conclusion. The student effectively used headings and subheadings to structure the response.",
+        "evidence": "Word Count: 84, Sentence Count: 6",
+        "rawEvidence": "Words: 84",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student accurately stated the legal stance, providing a clear and concise explanation of the legal issue and the applicable law. The student effectively used legal terminology and concepts.",
+        "evidence": "Yes.",
+        "rawEvidence": "Yes.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 1.5,
+        "rawScore": 1.5,
+        "maxPoints": 1.5,
+        "reasoning": "The student accurately stated the governing legal rule, providing a complete and accurate explanation of the statutory doctrine and requisites. The student effectively used legal terminology and concepts.",
+        "evidence": "By continuing the business without liquidating, the partnership is converted into a partnership at will.",
+        "rawEvidence": "By continuing the business without liquidating, the partnership is converted into a partnership at will.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 1.5,
+        "rawScore": 1.5,
+        "maxPoints": 1.5,
+        "reasoning": "The student effectively demonstrated how the governing rule applies to the specific facts of the scenario. The student provided a clear and concise explanation of the fact-rule synthesis, using legal terminology and concepts.",
+        "evidence": "It is unmeritorious to claim that the partnership ended just because the two years passed, as their continuous operations show an implied agreement to continue. | The partnership did not automatically end because the partners kept doing business together. | When the two-year construction period finished, A, B, and C continued to use the equipment and take new construction projects. By continuing the business without liquidating, the partnership is converted into a partnership at will.",
+        "rawEvidence": "It is unmeritorious to claim that the partnership ended just because the two years passed, as their continuous operations show an implied agreement to continue. | The partnership did not automatically end because the partners kept doing business together. | When the two-year construction period finished, A, B, and C continued to use the equipment and take new construction projects. By continuing the business without liquidating, the partnership is converted into a partnership at will.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0.5,
+        "rawScore": 0.5,
+        "maxPoints": 0.5,
+        "reasoning": "The student provided a clear and concise conclusion, summarizing the legal outcome of the scenario. The student effectively used legal terminology and concepts.",
+        "evidence": "Therefore, the partnership still exists as a partnership at will.",
+        "rawEvidence": "Therefore, the partnership still exists as a partnership at will.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "Excellent structural organization",
+      "Accurate legal stance",
+      "Comprehensive articulation of governing rules",
+      "Precise fact-rule synthesis",
+      "Clear concluding resolution"
+    ],
+    "areasForImprovement": [],
+    "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student's response demonstrated excellent structural organization, accurate legal stance, comprehensive articulation of governing rules, precise fact-rule synthesis, and a clear concluding resolution. The student effectively applied Philippine legal reasoning to the scenario, resulting in a perfect score.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 50357
+  },
+  {
+    "testId": "TEST-03B",
+    "extraQuestionId": "EXTRA-Q03",
+    "category": "PARTIALLY_CORRECT",
+    "categoryLabel": "Partially Correct",
+    "modelSlot": "MODEL_C",
+    "modelResearchName": "Google Gemma 2 2B",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0.75,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0.5,
+      "totalScore": 3.5
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "Evaluated document paragraph organization and legal clarity.",
+        "evidence": "Word Count: 84, Sentence Count: 6",
+        "rawEvidence": "Words: 84",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "Categorical legal stance stated and evaluated.",
+        "evidence": "Yes.",
+        "rawEvidence": "Yes.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "Articulated governing statutory rules and legal doctrines.",
+        "evidence": "By continuing the business without liquidating, the partnership is converted into a partnership at will.",
+        "rawEvidence": "By continuing the business without liquidating, the partnership is converted into a partnership at will.",
+        "deficiencies": "Ensure all statutory elements and doctrines are fully stated.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "Applied legal doctrine to scenario facts.",
+        "evidence": "The partnership did not automatically end because the partners kept doing business together. | When the two-year construction period finished, A, B, and C continued to use the equipment and take new construction projects. | By continuing the business without liquidating, the partnership is converted into a partnership at will. | It is unmeritorious to claim that the partnership ended just because the two years passed, as their continuous operations show an implied agreement to continue.",
+        "rawEvidence": "The partnership did not automatically end because the partners kept doing business together. | When the two-year construction period finished, A, B, and C continued to use the equipment and take new construction projects. | By continuing the business without liquidating, the partnership is converted into a partnership at will. | It is unmeritorious to claim that the partnership ended just because the two years passed, as their continuous operations show an implied agreement to continue.",
+        "deficiencies": "Deepen fact-rule analysis connecting operative facts to legal elements.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0.5,
+        "rawScore": 0.75,
+        "maxPoints": 0.5,
+        "reasoning": "Final legal resolution stated and evaluated.",
+        "evidence": "Therefore, the partnership still exists as a partnership at will.",
+        "rawEvidence": "Therefore, the partnership still exists as a partnership at will.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "Identified legal elements"
+    ],
+    "areasForImprovement": [
+      "Continue refining legal analysis"
+    ],
+    "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a clear understanding of the legal principles and their application to the scenario facts. The analysis is well-structured and logically sound, with a strong emphasis on accurate legal reasoning and application of statutory requisites. The student's writing is clear, concise, and demonstrates a sound grasp of the legal concepts involved. The student's answer exhibits a thorough understanding of the legal principles and their application to the scenario facts. The student's writing is clear, concise",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 46438
+  },
+  {
+    "testId": "TEST-04B",
+    "extraQuestionId": "EXTRA-Q04",
+    "category": "PARTIALLY_CORRECT",
+    "categoryLabel": "Partially Correct",
+    "modelSlot": "MODEL_A",
+    "modelResearchName": "Meta Llama 3.2 3B",
+    "scores": {
+      "formScore": 0.4,
+      "answerScore": 0.6,
+      "ruleScore": 1.2,
+      "applicationScore": 1.1,
+      "conclusionScore": 0.3,
+      "totalScore": 3.6
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.4,
+        "rawScore": 0.4,
+        "maxPoints": 0.75,
+        "reasoning": "The student's document organization was clear and concise, but lacked a clear introduction.",
+        "evidence": "Word Count: 75, Sentence Count: 5",
+        "rawEvidence": "Words: 75",
+        "deficiencies": "The student's document organization was clear and concise, but lacked a clear introduction.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0.6,
+        "rawScore": 0.6,
+        "maxPoints": 0.75,
+        "reasoning": "The student provided a clear and direct legal stance, but failed to address the specific facts of the scenario.",
+        "evidence": "Yes",
+        "rawEvidence": "Yes",
+        "deficiencies": "The student provided a clear and direct legal stance, but failed to address the specific facts of the scenario.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 1.2,
+        "rawScore": 1.2,
+        "maxPoints": 1.5,
+        "reasoning": "The student accurately articulated the governing legal rule and its statutory provisions, but failed to consider alternative perspectives.",
+        "evidence": "A is considered a debtor of the partnership. | By signing the agreement, A bound himself to provide that property for the business.",
+        "rawEvidence": "A is considered a debtor of the partnership. | By signing the agreement, A bound himself to provide that property for the business.",
+        "deficiencies": "The student accurately articulated the governing legal rule and its statutory provisions, but failed to consider alternative perspectives.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 1.1,
+        "rawScore": 1.1,
+        "maxPoints": 1.5,
+        "reasoning": "The student provided a clear and direct application of the governing rule to the scenario facts, but failed to consider the potential consequences of their argument.",
+        "evidence": "A cannot simply refuse to deliver the car just because the registration is still under his name. | By signing the agreement, A bound himself to provide that property for the business.",
+        "rawEvidence": "A cannot simply refuse to deliver the car just because the registration is still under his name. | By signing the agreement, A bound himself to provide that property for the business.",
+        "deficiencies": "The student provided a clear and direct application of the governing rule to the scenario facts, but failed to consider the potential consequences of their argument.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0.3,
+        "rawScore": 0.3,
+        "maxPoints": 0.5,
+        "reasoning": "The student provided a clear and concise conclusion, but failed to address the potential counterarguments to their argument.",
+        "evidence": "Therefore, A must deliver the vehicle to the partnership as promised.",
+        "rawEvidence": "Therefore, A must deliver the vehicle to the partnership as promised.",
+        "deficiencies": "The student provided a clear and concise conclusion, but failed to address the potential counterarguments to their argument.",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "The student demonstrated a strong understanding of the governing legal rules and statutory provisions."
+    ],
+    "areasForImprovement": [
+      "Consider alternative perspectives and potential counterarguments to strengthen their argument."
+    ],
+    "scoringBasis": "[Meta Llama 3.2 3B (llama3.2:3b)] The student demonstrated a strong understanding of the governing legal rules and statutory provisions, but struggled with applying them to the scenario facts.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 28674
+  },
+  {
+    "testId": "TEST-04B",
+    "extraQuestionId": "EXTRA-Q04",
+    "category": "PARTIALLY_CORRECT",
+    "categoryLabel": "Partially Correct",
+    "modelSlot": "MODEL_B",
+    "modelResearchName": "Microsoft Phi-4-mini",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0.75,
+      "ruleScore": 1,
+      "applicationScore": 1,
+      "conclusionScore": 0.5,
+      "totalScore": 4
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The document was well-organized with a clear introduction, body, and conclusion. The student used headings and subheadings effectively to guide the reader through the analysis.",
+        "evidence": "Word Count: 75, Sentence Count: 5",
+        "rawEvidence": "Words: 75",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student clearly stated a direct legal stance, accurately articulating the governing legal rule and its application to the scenario facts. The answer was concise and to the point.",
+        "evidence": "Yes, A is considered a debtor of the partnership.",
+        "rawEvidence": "Yes, A is considered a debtor of the partnership.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 1,
+        "rawScore": 1,
+        "maxPoints": 1.5,
+        "reasoning": "The student accurately stated the governing legal rule, including all essential statutory requisites. The rule was correctly attributed to the relevant Civil Code article.",
+        "evidence": "When someone enters into a partnership agreement and promises to bring in a vehicle, that promise creates a binding legal obligation to the firm. | By signing the agreement, A bound himself to provide that property for the business.",
+        "rawEvidence": "When someone enters into a partnership agreement and promises to bring in a vehicle, that promise creates a binding legal obligation to the firm. | By signing the agreement, A bound himself to provide that property for the business.",
+        "deficiencies": "The student accurately stated the governing legal rule, including all essential statutory requisites. The rule was correctly attributed to the relevant Civil Code article.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 1,
+        "rawScore": 1,
+        "maxPoints": 1.5,
+        "reasoning": "The student demonstrated strong deductive legal reasoning, connecting the governing rule to the scenario facts. The factual analysis was clear and concise, explaining why the rule yields the legal outcome.",
+        "evidence": "A cannot simply refuse to deliver the car just because the registration is still under his name.",
+        "rawEvidence": "A cannot simply refuse to deliver the car just because the registration is still under his name.",
+        "deficiencies": "The student demonstrated strong deductive legal reasoning, connecting the governing rule to the scenario facts. The factual analysis was clear and concise, explaining why the rule yields the legal outcome.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0.5,
+        "rawScore": 0.5,
+        "maxPoints": 0.5,
+        "reasoning": "The student stated a clear and definitive legal outcome, resolving the ultimate call of the question. The conclusion was consistent with the analysis presented in the document.",
+        "evidence": "Therefore, A must deliver the vehicle to the partnership as promised.",
+        "rawEvidence": "Therefore, A must deliver the vehicle to the partnership as promised.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "Excellent document organization",
+      "Clear and accurate legal rule articulation",
+      "Strong factual analysis",
+      "Definitive conclusion"
+    ],
+    "areasForImprovement": [],
+    "scoringBasis": "[Microsoft Phi-4-mini (phi4-mini:3.8b)] The student demonstrated excellent organization in the document structure, articulated a clear and accurate legal rule, and provided a strong factual analysis connecting the rule to the scenario facts. The conclusion was definitive and resolved the ultimate call of the question.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 50040
+  },
+  {
+    "testId": "TEST-04B",
+    "extraQuestionId": "EXTRA-Q04",
+    "category": "PARTIALLY_CORRECT",
+    "categoryLabel": "Partially Correct",
+    "modelSlot": "MODEL_C",
+    "modelResearchName": "Google Gemma 2 2B",
+    "scores": {
+      "formScore": 0.75,
+      "answerScore": 0.75,
+      "ruleScore": 0.75,
+      "applicationScore": 0.75,
+      "conclusionScore": 0.5,
+      "totalScore": 3.5
+    },
+    "criterionScores": [
+      {
+        "criterionName": "Form",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student's answer is well-organized, with clear and concise statements of legal principles and their application to the scenario facts. The structure is logical and easy to follow.",
+        "evidence": "Word Count: 75, Sentence Count: 5",
+        "rawEvidence": "Words: 75",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Answer",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 0.75,
+        "reasoning": "The student's answer is clear and concise, demonstrating a strong understanding of the legal principles and their application to the scenario facts. The answer is well-structured and presents a comprehensive legal argument.",
+        "evidence": "Yes, A is considered a debtor of the partnership.",
+        "rawEvidence": "Yes, A is considered a debtor of the partnership.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Rule",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "The student accurately identifies and articulates the governing legal doctrine and its requisites. The student demonstrates a clear understanding of the legal principles and their application to the scenario facts.",
+        "evidence": "When someone enters into a partnership agreement and promises to bring in a vehicle, that promise creates a binding legal obligation to the firm. | By signing the agreement, A bound himself to provide that property for the business.",
+        "rawEvidence": "When someone enters into a partnership agreement and promises to bring in a vehicle, that promise creates a binding legal obligation to the firm. | By signing the agreement, A bound himself to provide that property for the business.",
+        "deficiencies": "The student accurately identifies and articulates the governing legal doctrine and its requisites. The student demonstrates a clear understanding of the legal principles and their application to the scenario facts.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Application",
+        "score": 0.75,
+        "rawScore": 0.75,
+        "maxPoints": 1.5,
+        "reasoning": "The student effectively connects the legal rules to the scenario facts, demonstrating a strong understanding of the legal principles and their application to the scenario facts. The application is clear and concise, effectively demonstrating the legal reasoning.",
+        "evidence": "A cannot simply refuse to deliver the car just because the registration is still under his name. | By signing the agreement, A bound himself to provide that property for the business. | When someone enters into a partnership agreement and promises to bring in a vehicle, that promise creates a binding legal obligation to the firm.",
+        "rawEvidence": "A cannot simply refuse to deliver the car just because the registration is still under his name. | By signing the agreement, A bound himself to provide that property for the business. | When someone enters into a partnership agreement and promises to bring in a vehicle, that promise creates a binding legal obligation to the firm.",
+        "deficiencies": "The student effectively connects the legal rules to the scenario facts, demonstrating a strong understanding of the legal principles and their application to the scenario facts. The application is clear and concise, effectively demonstrating the legal reasoning.",
+        "isGroundingValid": true
+      },
+      {
+        "criterionName": "Conclusion",
+        "score": 0.5,
+        "rawScore": 0.75,
+        "maxPoints": 0.5,
+        "reasoning": "The student provides a clear and concise legal conclusion, effectively summarizing the legal outcome of the analysis.",
+        "evidence": "A must deliver the vehicle to the partnership as promised.",
+        "rawEvidence": "A must deliver the vehicle to the partnership as promised.",
+        "deficiencies": "None",
+        "isGroundingValid": true
+      }
+    ],
+    "strengths": [
+      "The student demonstrates a clear understanding of the legal principles and their application to the scenario facts. The analysis is well-structured and presents a comprehensive legal argument."
+    ],
+    "areasForImprovement": [
+      "None"
+    ],
+    "scoringBasis": "[Google Gemma 2 2B (gemma2:2b)] The student demonstrates a clear understanding of the legal principles and their application to the scenario facts. The analysis is well-structured and presents a comprehensive legal argument. The student's application of the rules to the facts is accurate and demonstrates a strong grasp of the relevant legal concepts. The conclusion is clear and concise, effectively summarizing the legal outcome.",
+    "reviewFlags": [
+      "LIVE_LOCAL_MODEL"
+    ],
+    "durationMs": 26530
+  }
+]

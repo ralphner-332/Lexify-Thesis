@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronUp,
   AlertCircle,
+  Sparkles,
 } from 'lucide-react';
 
 
@@ -70,12 +71,11 @@ export const QuestionComparisonDashboard: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const testSetParam = searchParams.get('testSet') || 'TEST_1';
   const qCodeParam = searchParams.get('questionCode') || '';
-  const isDemoParam = searchParams.get('isDemo') === 'true' || searchParams.get('version') === 'V2';
-
+  const isDemoParam = searchParams.get('isDemo') === 'true';
   const [selectedTestSet, setSelectedTestSet] = useState<string>(testSetParam);
   const [selectedQuestionCode, setSelectedQuestionCode] = useState<string>(qCodeParam);
   const [isDemo, setIsDemo] = useState<boolean>(isDemoParam);
-  const selectedVersion = isDemo ? 'V2' : 'V1';
+  const selectedVersion = 'V1';
 
   const [data, setData] = useState<QuestionLevelData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -159,7 +159,7 @@ export const QuestionComparisonDashboard: React.FC = () => {
                   setSearchParams({
                     testSet: selectedTestSet,
                     questionCode: selectedQuestionCode,
-                    version: 'V1',
+                    version: selectedVersion,
                     isDemo: 'false',
                   });
                 }}
@@ -169,7 +169,7 @@ export const QuestionComparisonDashboard: React.FC = () => {
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
                 }`}
               >
-                Research Study (V1)
+                Research Study
               </button>
               <button
                 type="button"
@@ -178,7 +178,7 @@ export const QuestionComparisonDashboard: React.FC = () => {
                   setSearchParams({
                     testSet: selectedTestSet,
                     questionCode: selectedQuestionCode,
-                    version: 'V2',
+                    version: selectedVersion,
                     isDemo: 'true',
                   });
                 }}
@@ -188,8 +188,14 @@ export const QuestionComparisonDashboard: React.FC = () => {
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
                 }`}
               >
-                Official Retest (V2)
+                Official Retest
               </button>
+            </div>
+
+            {/* Official Agent Version Badge */}
+            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-lg text-xs font-semibold shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <span>V1 (Official Evaluator)</span>
             </div>
 
             {/* Test Set Selector */}
@@ -235,7 +241,7 @@ export const QuestionComparisonDashboard: React.FC = () => {
         {data?.availableQuestions && (
           <div className="bg-white border border-slate-200 rounded-xl p-3 shadow-xs">
             <div className="text-xs font-semibold text-slate-500 mb-2 px-1 flex items-center justify-between">
-              <span>SELECT QUESTION (Q01–Q10):</span>
+              <span>SELECT QUESTION ({selectedTestSet === 'TEST_1' ? 'Q01–Q15' : 'Q01–Q10'}):</span>
               <span className="text-[11px] text-slate-400">Total in Test: {data.availableQuestions.length} Questions</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-1.5">

@@ -117,9 +117,9 @@ CONCLUSION: X is guilty of Homicide with the mitigating circumstance of praeter 
     const adminEvals = await EvaluationService.getAdminEvaluations({ isDemo: true });
     console.assert(adminEvals.evaluations.length > 0, 'Admin can list evaluations');
 
-    const sampleA = adminEvals.evaluations.find((e) => e.modelSlot === 'MODEL_A');
-    const sampleB = adminEvals.evaluations.find((e) => e.modelSlot === 'MODEL_B');
-    const sampleC = adminEvals.evaluations.find((e) => e.modelSlot === 'MODEL_C');
+    const sampleA = adminEvals.evaluations.find((e: any) => e.modelSlot === 'MODEL_A');
+    const sampleB = adminEvals.evaluations.find((e: any) => e.modelSlot === 'MODEL_B');
+    const sampleC = adminEvals.evaluations.find((e: any) => e.modelSlot === 'MODEL_C');
 
     console.assert(sampleA && sampleB && sampleC, 'Must find Model A, B, and C evaluations in admin list');
 

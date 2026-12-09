@@ -2,7 +2,6 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ProtectedLayout } from './components/common/ProtectedLayout';
-import { DisclaimerModal } from './components/common/DisclaimerModal';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 
@@ -18,9 +17,8 @@ import { QuestionManager } from './pages/admin/QuestionManager';
 import { RubricBuilder } from './pages/admin/RubricBuilder';
 import { ModelConfigConsole } from './pages/admin/ModelConfigConsole';
 import { SubmissionsExplorer } from './pages/admin/SubmissionsExplorer';
+import { MultiModelSubmissionsExplorer } from './pages/admin/MultiModelSubmissionsExplorer';
 import { ModelComparisonDashboard } from './pages/admin/ModelComparisonDashboard';
-import { QuestionComparisonDashboard } from './pages/admin/QuestionComparisonDashboard';
-import { SummativeComparisonDashboard } from './pages/admin/SummativeComparisonDashboard';
 import { ResearchExportReportPortal } from './pages/admin/ResearchExportReportPortal';
 
 // Root Route Decider
@@ -45,9 +43,6 @@ export const App: React.FC = () => {
     <AuthProvider>
       <BrowserRouter>
         <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
-          {/* Security & Data Privacy Notice Modal */}
-          <DisclaimerModal />
-
           {/* Main Routing Architecture */}
           <div className="flex-1 flex flex-col">
             <Routes>
@@ -68,13 +63,18 @@ export const App: React.FC = () => {
               <Route element={<ProtectedLayout allowedRoles={['ADMIN']} />}>
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/admin/submissions" element={<SubmissionsExplorer />} />
+                <Route path="/admin/submissions/explorer" element={<MultiModelSubmissionsExplorer />} />
+                <Route path="/admin/submissions/multi-model" element={<Navigate to="/admin/submissions/explorer" replace />} />
+                <Route path="/admin/submissions/detail/:evaluationId" element={<MultiModelSubmissionsExplorer />} />
                 <Route path="/admin/comparisons" element={<ModelComparisonDashboard />} />
                 <Route path="/admin/comparisons/student" element={<ModelComparisonDashboard />} />
-                <Route path="/admin/comparisons/question" element={<QuestionComparisonDashboard />} />
-                <Route path="/admin/comparisons/summative" element={<SummativeComparisonDashboard />} />
+                <Route path="/admin/comparisons/question" element={<Navigate to="/admin/comparisons" replace />} />
+                <Route path="/admin/comparisons/summative" element={<Navigate to="/admin/comparisons" replace />} />
                 <Route path="/admin/model-comparison" element={<ModelComparisonDashboard />} />
                 <Route path="/admin/questions" element={<QuestionManager />} />
                 <Route path="/admin/rubrics" element={<RubricBuilder />} />
+                <Route path="/admin/agreement-analysis" element={<Navigate to="/admin/comparisons" replace />} />
+                <Route path="/admin/agreement" element={<Navigate to="/admin/comparisons" replace />} />
                 <Route path="/admin/models" element={<ModelConfigConsole />} />
                 <Route path="/admin/exports" element={<ResearchExportReportPortal />} />
               </Route>

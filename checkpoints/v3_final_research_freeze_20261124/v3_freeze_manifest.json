@@ -1,0 +1,93 @@
+{
+  "checkpointName": "V3_FINAL_RESEARCH_FREEZE_20261124",
+  "timestamp": "2026-11-23T18:42:24.257Z",
+  "git": {
+    "commit": "264075fd4cc9a8e1175a402a7edd637ef9ddd544",
+    "branch": "main"
+  },
+  "databaseBackup": {
+    "path": "backups/dev_v3_pre_official_eval_20261124.db",
+    "sizeBytes": 21159936,
+    "sha256": "843ca26cbfdade7d72d7364982383e71b243009bd9f7ca2877d74bebe9aff158",
+    "integrityCheck": [
+      {
+        "integrity_check": "ok"
+      }
+    ],
+    "counts": {
+      "activeOfficialV1": 315,
+      "supersededHistoricalV1": 21,
+      "independentExpert": 105,
+      "officialV2": 315,
+      "officialV3": 0
+    }
+  },
+  "v3Configuration": {
+    "agentVersionId": "aed0d284-c89e-4f94-bde7-85723f0a9615",
+    "agentVersionName": "Agent Version 3.0 (Balanced Multi-Tier Evaluator)",
+    "rubricId": "attorney-arac-v3-official",
+    "rubricName": "V3.0 (Official Attorney ARAC Scoring)",
+    "scoringScale": "0.00 to 5.00 decimal points (unbanded, continuous)",
+    "criteria": {
+      "form": {
+        "maxPoints": 0.75,
+        "weightPercent": 15
+      },
+      "answer": {
+        "maxPoints": 0.75,
+        "weightPercent": 15
+      },
+      "rule": {
+        "maxPoints": 1.5,
+        "weightPercent": 30
+      },
+      "application": {
+        "maxPoints": 1.5,
+        "weightPercent": 30
+      },
+      "conclusion": {
+        "maxPoints": 0.5,
+        "weightPercent": 10
+      }
+    },
+    "inferenceParameters": {
+      "temperature": 0.2,
+      "topP": 0.95,
+      "maxTokens": 2048,
+      "contextWindowTokens": 4096,
+      "architecture": "Reason-First Chain-of-Thought with Proximity Context Optimization"
+    },
+    "models": {
+      "MODEL_A": {
+        "name": "Meta Llama 3.2 3B",
+        "exactModelId": "llama3.2:3b",
+        "provider": "ollama"
+      },
+      "MODEL_B": {
+        "name": "Microsoft Phi-4-mini 3.8B",
+        "exactModelId": "phi4-mini:3.8b",
+        "provider": "ollama"
+      },
+      "MODEL_C": {
+        "name": "Google Gemma 2 2B",
+        "exactModelId": "gemma2:2b",
+        "provider": "ollama"
+      }
+    }
+  },
+  "frozenFileHashes": {
+    "src/services/ai-evaluator.service.ts": "494114f818afe41505a524f62173b7108488c1cc146d905ee45c30920b2b49eb",
+    "src/services/text-analysis.service.ts": "a6abef5a461203f53d9cf9516ca259de1b2dfd2251e4e611333138c8f80a1082",
+    "src/services/export.service.ts": "e170e489a3de134803cb9f6c51023667512e614c5158b91b0a4565a9289c03c8",
+    "src/utils/student-mapping.ts": "5459bf9368e41a3933625bf07fd7163803ebba23b0f35acb2efc120f0e5ebb89",
+    "src/utils/scoring.ts": "2015256a1ae623b57605b6f8555d84ca211995eed37d2d68125046104439ff11",
+    "scripts/execute-official-v3-evaluations.ts": "cc7063fbcf8894f26caa7d720581c7c0912642da3bf9f44899a213e91b01b596",
+    "scripts/generate-official-v3-exports.ts": "47e2376c71a1315cca6b6dfe2d74137bcf9eaafaa358432389d573307e352df2",
+    "frontend/src/pages/admin/SubmissionsExplorer.tsx": "47fbcdcb30791cf21e009bce00733deaa79ebccd241eea5bfe8e8ebef8faae9b",
+    "frontend/src/pages/admin/ModelComparisonDashboard.tsx": "c4a1a9878db8456cff1d7e215a441e37bf47d7e22ed629a23a5315da2e326101",
+    "frontend/src/pages/admin/ResearchExportReportPortal.tsx": "69329fe09154ee9562530b7e0487c8e262a2100bbf55fdf0e6b3e6f80f13cdbf",
+    "frontend/src/pages/admin/RubricBuilder.tsx": "8bc80fb7bbe623d2f08b430fdb1270bc8d5d72b26728d016786d52bc4925ce62"
+  },
+  "preflightStatus": "READY_FOR_OFFICIAL_V3_EXECUTION",
+  "dryRunVerified": true
+}

@@ -1,0 +1,54 @@
+{
+  "checkpointName": "V3_DEVELOPMENT_START_20261123",
+  "timestamp": "2026-11-22T17:53:05.303Z",
+  "git": {
+    "commit": "264075fd4cc9a8e1175a402a7edd637ef9ddd544",
+    "branch": "main"
+  },
+  "databaseBackup": {
+    "path": "backups/dev_v2_post_official_eval_20261123.db",
+    "sizeBytes": 21118976,
+    "sha256": "f0cf56411a51fbd2f080163c6f6ca0daa1ffb538656a72229494406b5dc74190"
+  },
+  "researchBaselineStats": {
+    "v2AgreementResults": {
+      "llama32_3b": {
+        "qwk": 0.0438,
+        "icc_a1": 0.0172,
+        "spearman": -0.0407
+      },
+      "phi4_mini_38b": {
+        "qwk": 0.133,
+        "icc_a1": 0.1718,
+        "spearman": 0.06
+      },
+      "gemma2_2b": {
+        "qwk": 0.0037,
+        "icc_a1": 0.0006,
+        "spearman": 0.1755
+      }
+    },
+    "databaseCounts": {
+      "activeV1Evaluations": 315,
+      "supersededV1Evaluations": 21,
+      "totalV1Evaluations": 336,
+      "independentAttorneyEvaluations": 105,
+      "officialV2Evaluations": 315,
+      "officialV3Evaluations": 0
+    }
+  },
+  "frozenSourceFiles": {
+    "src/services/ai-evaluator.service.ts": "57d3417dea5974ba6bc5a62719dbf4e0d894ff3ceec2d53aff1473da575f236b",
+    "src/services/text-analysis.service.ts": "a6abef5a461203f53d9cf9516ca259de1b2dfd2251e4e611333138c8f80a1082",
+    "src/services/export.service.ts": "e170e489a3de134803cb9f6c51023667512e614c5158b91b0a4565a9289c03c8",
+    "src/utils/student-mapping.ts": "5459bf9368e41a3933625bf07fd7163803ebba23b0f35acb2efc120f0e5ebb89",
+    "src/utils/scoring.ts": "2015256a1ae623b57605b6f8555d84ca211995eed37d2d68125046104439ff11",
+    "scripts/execute-official-v2-evaluations.ts": "fbe30a94ea20bbf11202d06a7acede57e7a92d735b0c7232d0f550c70583e8bc",
+    "scripts/generate-official-v2-exports.ts": "2c07d5860347de7342f0ef9a3e7fb40182007ca2e42db83f39976a1148e61949",
+    "frontend/src/pages/admin/SubmissionsExplorer.tsx": "47fbcdcb30791cf21e009bce00733deaa79ebccd241eea5bfe8e8ebef8faae9b",
+    "frontend/src/pages/admin/ModelComparisonDashboard.tsx": "c4a1a9878db8456cff1d7e215a441e37bf47d7e22ed629a23a5315da2e326101",
+    "frontend/src/pages/admin/ResearchExportReportPortal.tsx": "69329fe09154ee9562530b7e0487c8e262a2100bbf55fdf0e6b3e6f80f13cdbf",
+    "frontend/src/pages/admin/RubricBuilder.tsx": "29985421dca3fb1a982be95f9f2410f29dfe3b3754c5106d596e8fc6bbf3d375",
+    "frontend/src/api/client.ts": "ebaf8cae1bcf617ff2503e6c1e29990cfa8567742e1009e7812c6568d033fdc2"
+  }
+}

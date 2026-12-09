@@ -3,7 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { api } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { AssessmentSession, StudentEvaluationFeedback, SystemSettings } from '../../types';
-import { percentageToCustomFivePoint } from '../../utils/scoring';
+import { percentageToCustomFivePoint, isDecimalScoringRubric } from '../../utils/scoring';
+import { DisclaimerModal } from '../../components/common/DisclaimerModal';
 import {
   FileText,
   ArrowRight,
@@ -16,38 +17,52 @@ import {
 
 interface HistoryItem {
   session: AssessmentSession;
-  averageScore?: number;
+  averageScore?: number | string;
+  isDecimal?: boolean;
   loadingScore?: boolean;
 }
 
-const TEST_DEFINITIONS = [
+interface TestConfiguration {
+  id: 'TEST_1' | 'TEST_2' | 'TEST_3';
+  title: string;
+  codePrefix: string;
+  range: string;
+  questionCount: number;
+  maxScore: number;
+  rubricName: string;
+  topics: string;
+}
+
+const DEFAULT_TEST_DEFINITIONS: TestConfiguration[] = [
   {
-    id: 'TEST_1' as const,
+    id: 'TEST_1',
     title: 'Test 1',
     codePrefix: 'TEST1',
-    range: 'TEST1-Q01 – TEST1-Q10',
-    topics: 'Formation, Juridical Personality & Universal Partnerships',
+    range: 'TEST1-Q01 – TEST1-Q15',
+    questionCount: 15,
+    maxScore: 75,
+    rubricName: 'Partnership Law Rubric (75 pts)',
+    topics: 'Philippine Partnership Law',
   },
   {
-    id: 'TEST_2' as const,
+    id: 'TEST_2',
     title: 'Test 2',
     codePrefix: 'TEST2',
     range: 'TEST2-Q01 – TEST2-Q10',
+    questionCount: 10,
+    maxScore: 50,
+    rubricName: 'Partnership Law Rubric (50 pts)',
     topics: 'Particular Partnerships, Partner Types & Obligations',
   },
   {
-    id: 'TEST_3' as const,
+    id: 'TEST_3',
     title: 'Test 3',
     codePrefix: 'TEST3',
     range: 'TEST3-Q01 – TEST3-Q10',
+    questionCount: 10,
+    maxScore: 50,
+    rubricName: 'Partnership Law Rubric (50 pts)',
     topics: 'Management, Capital Contributions & Partner Debts',
-  },
-  {
-    id: 'TEST_4' as const,
-    title: 'Test 4',
-    codePrefix: 'TEST4',
-    range: 'TEST4-Q01 – TEST4-Q10',
-    topics: 'Dissolution, Winding Up, Creditor Claims & Rights',
   },
 ];
 
@@ -56,11 +71,13 @@ export const StudentDashboard: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [settings, setSettings] = useState<SystemSettings | null>(null);
+  const [dynamicTestConfigs, setDynamicTestConfigs] = useState<Record<string, TestConfiguration>>({});
   const [allSessions, setAllSessions] = useState<AssessmentSession[]>([]);
   const [historyItems, setHistoryItems] = useState<HistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [startingTestId, setStartingTestId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState<boolean>(false);
 
   const loadDashboardData = useCallback(async () => {
     try {
@@ -77,9 +94,58 @@ export const StudentDashboard: React.FC = () => {
         // Fallback default settings
       }
 
-      // 2. Fetch history sessions
+      // 2. Fetch active questions to derive dynamic question counts & score ceilings
+      try {
+        const qRes = await api.questions.list({ activeOnly: true });
+        const allQuestions = qRes.data || [];
+        const dynamicMap: Record<string, TestConfiguration> = {};
+
+        DEFAULT_TEST_DEFINITIONS.forEach((def) => {
+          const testQs = allQuestions.filter((q) => q.testSet === def.id);
+          if (testQs.length > 0) {
+            testQs.sort((a, b) =>
+              (a.code || '').localeCompare(b.code || '', undefined, { numeric: true })
+            );
+            const count = testQs.length;
+            const maxScore = count * 5;
+            const firstCode = testQs[0]?.code || `${def.codePrefix}-Q01`;
+            const lastCode =
+              testQs[testQs.length - 1]?.code ||
+              `${def.codePrefix}-Q${count < 10 ? '0' + count : count}`;
+            dynamicMap[def.id] = {
+              ...def,
+              questionCount: count,
+              maxScore,
+              range: `${firstCode} – ${lastCode}`,
+              rubricName: `Partnership Law Rubric (${maxScore} pts)`,
+            };
+          } else {
+            dynamicMap[def.id] = def;
+          }
+        });
+        setDynamicTestConfigs(dynamicMap);
+      } catch (qErr) {
+        console.warn('Could not load dynamic questions, using defaults:', qErr);
+      }
+
+      // 3. Fetch history sessions (strictly excluding preliminary calibration records)
       const historyRes = await api.sessions.getHistory();
-      const sessions = historyRes.data || [];
+      const rawSessions = historyRes.data || [];
+      const sessions = rawSessions.filter((s: any) => {
+        const dt = (s.datasetType || '').toUpperCase();
+        const as = (s.answerSource || '').toUpperCase();
+        if (
+          s.testSet === 'TEST_0' ||
+          s.testNumber === 0 ||
+          s.researchVersion === 'V0' ||
+          dt.includes('CALIBRATION') ||
+          as.includes('ATTORNEY') ||
+          s.id === '04dfe4e4-0dc9-42f1-b97b-b412378ae243'
+        ) {
+          return false;
+        }
+        return true;
+      });
       setAllSessions(sessions);
 
       const initialItems: HistoryItem[] = sessions.map((s) => ({
@@ -88,25 +154,33 @@ export const StudentDashboard: React.FC = () => {
       }));
       setHistoryItems(initialItems);
 
-      // 3. For submitted sessions, load their scores asynchronously
+      // 4. For submitted sessions, load their scores asynchronously
       sessions.forEach(async (s) => {
         if (s.status === 'SUBMITTED') {
           try {
             const fbRes = await api.evaluations.getSessionFeedback(s.id);
             const feedbacks: StudentEvaluationFeedback[] = fbRes.data || [];
             if (feedbacks.length > 0) {
+              const isDecimal = feedbacks.some((f: any) => isDecimalScoringRubric(f));
               const total = feedbacks.reduce(
-                (sum, f) =>
-                  sum +
-                  (f.roundedScore !== undefined
-                    ? f.roundedScore
-                    : percentageToCustomFivePoint(f.weightedPercentage ?? f.numericalScore ?? 0)),
+                (sum, f) => {
+                  if (isDecimal) {
+                    const s = f.finalScore ?? f.roundedScore ?? (f.weightedPercentage !== undefined ? (f.weightedPercentage / 100) * 5 : (f.numericalScore !== undefined ? (f.numericalScore / 100) * 5 : 0));
+                    return sum + Number(s);
+                  }
+                  return (
+                    sum +
+                    (f.roundedScore !== undefined
+                      ? f.roundedScore
+                      : percentageToCustomFivePoint(f.weightedPercentage ?? f.numericalScore ?? 0))
+                  );
+                },
                 0
               );
               setHistoryItems((prev) =>
                 prev.map((item) =>
                   item.session.id === s.id
-                    ? { ...item, averageScore: total, loadingScore: false }
+                    ? { ...item, averageScore: isDecimal ? total.toFixed(2) : total, isDecimal, loadingScore: false }
                     : item
                 )
               );
@@ -162,7 +236,7 @@ export const StudentDashboard: React.FC = () => {
   };
 
   // Determine which tests are currently ACTIVE (published) strictly from testSetStatuses
-  const activePublishedTests = TEST_DEFINITIONS.filter((t) => {
+  const activePublishedTests = DEFAULT_TEST_DEFINITIONS.filter((t) => {
     const status = settings?.testSetStatuses?.[t.id];
     return status === 'ACTIVE';
   });
@@ -172,7 +246,7 @@ export const StudentDashboard: React.FC = () => {
       {/* Student Welcome Header */}
       <div className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="text-xs text-slate-500 font-medium">Commercial Law I · Legal Assessments</div>
+          <div className="text-xs text-slate-500 font-medium">Philippine Partnership Law · Legal Assessments</div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">
             Welcome, {user?.name?.split(' ')[0] || 'Student'}
           </h1>
@@ -221,13 +295,25 @@ export const StudentDashboard: React.FC = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {activePublishedTests.map((t) => {
-              // Find matching session for this test
+              const testConfig = dynamicTestConfigs[t.id] || t;
+
+              // Find matching session for this test (strictly matching testSet, excluding preliminary calibration)
               const matchingSession = allSessions.find((sess) => {
+                const dt = (sess.datasetType || '').toUpperCase();
+                const as = (sess.answerSource || '').toUpperCase();
+                if (
+                  sess.testSet === 'TEST_0' ||
+                  sess.testNumber === 0 ||
+                  sess.researchVersion === 'V0' ||
+                  dt.includes('CALIBRATION') ||
+                  as.includes('ATTORNEY') ||
+                  sess.id === '04dfe4e4-0dc9-42f1-b97b-b412378ae243'
+                ) {
+                  return false;
+                }
                 if (sess.testSet === t.id) return true;
                 const qs = sess.questions || [];
-                return qs.some(
-                  (q) => q.testSet === t.id || (q.code && q.code.startsWith(t.codePrefix))
-                );
+                return qs.some((q) => q.testSet === t.id);
               });
 
               const isInProgress = matchingSession?.status === 'IN_PROGRESS';
@@ -259,7 +345,7 @@ export const StudentDashboard: React.FC = () => {
                     </div>
 
                     <div className="text-[11px] font-mono font-medium text-slate-600">
-                      10 Questions · {t.range}
+                      {testConfig.questionCount} Questions · {testConfig.range}
                     </div>
 
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -268,8 +354,8 @@ export const StudentDashboard: React.FC = () => {
                   </div>
 
                   <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400">
-                      Standard IRAC Rubric (50 pts)
+                    <span className="text-[11px] text-slate-500 font-medium">
+                      {testConfig.rubricName}
                     </span>
 
                     {isSubmitted ? (
@@ -323,7 +409,7 @@ export const StudentDashboard: React.FC = () => {
           <div className="p-8 text-center text-slate-500 text-xs">
             <p className="font-medium text-slate-700">No previous assessments completed yet.</p>
             <p className="text-slate-400 mt-1">
-              Start an active Commercial Law Assessment above to compose your essays and view evaluation feedback.
+              Start an active Partnership Law Assessment above to compose your essays and view evaluation feedback.
             </p>
           </div>
         ) : (
@@ -339,7 +425,7 @@ export const StudentDashboard: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {historyItems.map(({ session, averageScore, loadingScore }) => {
+                {historyItems.map(({ session, averageScore, isDecimal, loadingScore }) => {
                   const isSubmitted = session.status === 'SUBMITTED';
                   const dateStr = session.submittedAt
                     ? new Date(session.submittedAt).toLocaleDateString('en-US', {
@@ -353,23 +439,38 @@ export const StudentDashboard: React.FC = () => {
                         year: 'numeric',
                       });
 
-                  // Identify test name from session questions
+                  // Identify test name from session testSet or questions
+                  const testSetKey = session.testSet;
                   const qs = session.questions || [];
-                  const testPrefix = qs[0]?.code?.slice(0, 5) || 'TEST1';
-                  const testLabel = testPrefix.startsWith('TEST2')
-                    ? 'Test 2'
-                    : testPrefix.startsWith('TEST3')
-                    ? 'Test 3'
-                    : testPrefix.startsWith('TEST4')
-                    ? 'Test 4'
-                    : 'Test 1';
+                  const testPrefix = qs[0]?.code?.slice(0, 5) || '';
+                  const testLabel =
+                    testSetKey === 'TEST_0'
+                      ? 'Test 0'
+                      : testSetKey === 'TEST_1'
+                      ? 'Test 1'
+                      : testSetKey === 'TEST_2'
+                      ? 'Test 2'
+                      : testSetKey === 'TEST_3'
+                      ? 'Test 3'
+                      : testPrefix.startsWith('TEST2')
+                      ? 'Test 2'
+                      : testPrefix.startsWith('TEST3')
+                      ? 'Test 3'
+                      : testPrefix.startsWith('TEST4')
+                      ? 'Test 4'
+                      : 'Test 1';
+
+                  const qCount = qs.length > 0 ? qs.length : (testPrefix.startsWith('TEST1') ? 15 : 10);
+                  const sessionMaxScore = isDecimal
+                    ? (qCount === 15 ? '75.00' : (qCount * 5).toFixed(2))
+                    : qCount * 5;
 
                   return (
                     <tr key={session.id} className="hover:bg-slate-50/50 transition">
                       <td className="py-3.5 px-6 font-medium text-slate-900">
                         <div className="flex items-center gap-2">
                           <FileText className="w-3.5 h-3.5 text-slate-400" />
-                          <span>Commercial Law Assessment ({testLabel})</span>
+                          <span>Philippine Partnership Law Assessment ({testLabel})</span>
                         </div>
                       </td>
                       <td className="py-3.5 px-4 text-slate-600">{dateStr}</td>
@@ -390,7 +491,7 @@ export const StudentDashboard: React.FC = () => {
                         {loadingScore ? (
                           <span className="text-slate-400 font-normal">Calculating...</span>
                         ) : averageScore !== undefined ? (
-                          <span>{averageScore} / 50</span>
+                          <span>{averageScore} / {sessionMaxScore}</span>
                         ) : isSubmitted ? (
                           <span>Evaluated</span>
                         ) : (
@@ -424,6 +525,28 @@ export const StudentDashboard: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Student Portal Footer with Voluntary Privacy Notice */}
+      <footer className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <div>
+          Lexify Legal Assessment Platform · Philippine Partnership Law (Republic Act No. 386)
+        </div>
+        <div>
+          <button
+            type="button"
+            onClick={() => setIsPrivacyModalOpen(true)}
+            className="text-slate-500 hover:text-slate-800 underline transition cursor-pointer"
+          >
+            Security & Data Privacy Notice
+          </button>
+        </div>
+      </footer>
+
+      {/* Voluntary Privacy Notice Modal */}
+      <DisclaimerModal
+        isOpen={isPrivacyModalOpen}
+        onClose={() => setIsPrivacyModalOpen(false)}
+      />
     </div>
   );
 };

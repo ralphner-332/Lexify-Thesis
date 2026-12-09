@@ -10,6 +10,8 @@ import {
   Save,
   FileCheck,
   CheckCircle,
+  AlertCircle,
+  BookOpen,
 } from 'lucide-react';
 
 export const AssessmentWizard: React.FC = () => {
@@ -17,6 +19,7 @@ export const AssessmentWizard: React.FC = () => {
   const [searchParams] = useSearchParams();
   const testSetParam = searchParams.get('testSet') || undefined;
   const sessionIdParam = searchParams.get('sessionId') || undefined;
+  const qIndexParam = searchParams.get('q');
 
   const [session, setSession] = useState<AssessmentSession | null>(null);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -48,6 +51,14 @@ export const AssessmentWizard: React.FC = () => {
       }
 
       setSession(sessionData);
+
+      // Check if specific question was targeted via query param
+      if (qIndexParam !== null) {
+        const targetIdx = parseInt(qIndexParam, 10);
+        if (!isNaN(targetIdx) && targetIdx >= 0 && targetIdx < sessionData.questions.length) {
+          setCurrentIndex(targetIdx);
+        }
+      }
 
       const initialAnswers: Record<string, string> = {};
       sessionData.questions.forEach((q) => {
@@ -148,77 +159,143 @@ export const AssessmentWizard: React.FC = () => {
   const answeredTotal = session.questions.filter((q) => (answers[q.id] || '').trim().length > 0).length;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 py-2">
-      {/* Top Header & Tab Navigation */}
-      <div className="bg-white border border-slate-200 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex items-center gap-2">
-          {session.questions.map((q, idx) => {
-            const hasAnswer = (answers[q.id] || '').trim().length > 0;
-            const isCurrent = idx === currentIndex;
-
-            return (
-              <button
-                key={q.id}
-                onClick={() => goToQuestion(idx)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition ${
-                  isCurrent
-                    ? 'bg-slate-900 text-white'
-                    : hasAnswer
-                    ? 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-                    : 'text-slate-500 hover:bg-slate-50'
-                }`}
-              >
-                <span>Question {idx + 1}</span>
-                {hasAnswer && <CheckCircle className={`w-3 h-3 ${isCurrent ? 'text-slate-300' : 'text-slate-500'}`} />}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-3 self-end sm:self-auto text-xs">
-          <div className="text-slate-500 flex items-center">
-            {savingStatus === 'saved' && (
-              <span className="flex items-center text-slate-600 gap-1">
-                <Save className="w-3.5 h-3.5 text-slate-400" />
-                <span>Draft saved</span>
+    <div className="max-w-4xl mx-auto space-y-5 py-2">
+      {/* Redesigned Question Navigation Bar */}
+      <div className="bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
+        {/* Top Status & Review Action Row */}
+        <div className="px-5 py-3 bg-slate-50/90 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <BookOpen className="w-4 h-4 text-slate-700 shrink-0" />
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              Philippine Partnership Law · Test 1
+            </span>
+            <span className="text-slate-300">|</span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200/80 text-slate-800">
+              <span>Answered:</span>
+              <span className="font-bold font-mono text-slate-900">
+                {answeredTotal} of {session.questions.length}
               </span>
-            )}
-            {savingStatus === 'saving' && (
-              <span className="text-slate-500 animate-pulse">Saving draft...</span>
-            )}
-            {savingStatus === 'error' && (
-              <span className="text-amber-700">Auto-save retrying</span>
-            )}
+            </span>
           </div>
 
-          <button
-            onClick={() => {
-              saveDraftToServer(currentQuestion.id, currentAnswer);
-              navigate(`/student/assessment/review?sessionId=${session.id}`);
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-md transition"
-          >
-            <FileCheck className="w-3.5 h-3.5 text-slate-500" />
-            <span>Review all ({answeredTotal}/{session.questions.length})</span>
-          </button>
+          <div className="flex items-center gap-3.5 self-end sm:self-auto text-xs">
+            {/* Autosave Status */}
+            <div className="flex items-center text-slate-600 font-medium">
+              {savingStatus === 'saved' && (
+                <span className="inline-flex items-center gap-1.5 text-slate-600">
+                  <Save className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Draft saved</span>
+                </span>
+              )}
+              {savingStatus === 'saving' && (
+                <span className="inline-flex items-center gap-1.5 text-amber-700 animate-pulse">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
+                  <span>Saving draft...</span>
+                </span>
+              )}
+              {savingStatus === 'error' && (
+                <span className="inline-flex items-center gap-1.5 text-rose-700">
+                  <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+                  <span>Auto-save retrying</span>
+                </span>
+              )}
+            </div>
+
+            {/* Review All Button */}
+            <button
+              type="button"
+              onClick={() => {
+                saveDraftToServer(currentQuestion.id, currentAnswer);
+                navigate(`/student/assessment/review?sessionId=${session.id}`);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-md shadow-2xs transition"
+              title="Review all questions and answers before submission"
+            >
+              <FileCheck className="w-3.5 h-3.5 text-slate-600" />
+              <span>Review All ({answeredTotal}/{session.questions.length})</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Responsive Question Navigation Grid */}
+        <div className="p-4 bg-white">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 font-medium mb-2.5">
+            <span className="uppercase tracking-wider">Question Navigator</span>
+            <div className="flex items-center gap-3 text-[11px]">
+              <span className="flex items-center gap-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-900 inline-block" />
+                <span>Current</span>
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+                <span>Answered</span>
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block" />
+                <span>Unanswered</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-[repeat(15,minmax(0,1fr))] gap-1.5 sm:gap-2">
+            {session.questions.map((q, idx) => {
+              const hasAnswer = (answers[q.id] || '').trim().length > 0;
+              const isCurrent = idx === currentIndex;
+
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => goToQuestion(idx)}
+                  title={`${q.code}: ${q.title} (${hasAnswer ? 'Answered' : 'Unanswered'})`}
+                  aria-label={`Go to Question ${idx + 1}`}
+                  className={`relative flex items-center justify-center py-2 px-1 rounded-md text-xs font-semibold transition-all border ${
+                    isCurrent
+                      ? 'bg-slate-900 text-white border-slate-900 shadow-xs ring-2 ring-slate-900/20'
+                      : hasAnswer
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100 hover:border-emerald-400'
+                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-center gap-1">
+                    <span>Q{idx + 1}</span>
+                    {hasAnswer && (
+                      <CheckCircle
+                        className={`w-3 h-3 ${isCurrent ? 'text-emerald-400' : 'text-emerald-600'}`}
+                      />
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* Main Examination Workspace */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
         {/* Scenario Header */}
-        <div className="border-b border-slate-200 px-6 py-4 bg-slate-50/50">
-          <div className="text-[11px] font-mono text-slate-500">
-            Scenario #{currentIndex + 1} of {session.questions.length} · {currentQuestion.code}
+        <div className="border-b border-slate-200 px-6 py-4 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div className="text-[11px] font-mono font-medium text-slate-500 uppercase tracking-wider">
+              Scenario #{currentIndex + 1} of {session.questions.length} · {currentQuestion.code}
+            </div>
+            <h2 className="text-base font-bold text-slate-900 mt-0.5 tracking-tight">
+              {currentQuestion.title}
+            </h2>
           </div>
-          <h2 className="text-base font-semibold text-slate-900 mt-0.5">{currentQuestion.title}</h2>
+          <div className="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 self-start sm:self-auto">
+            Maximum: 5 Points
+          </div>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-6 space-y-5">
           {/* Factual Scenario */}
-          <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-md">
-            <div className="text-xs font-semibold text-slate-600 mb-2">Factual scenario:</div>
-            <p className="text-sm text-slate-800 leading-relaxed font-serif whitespace-pre-wrap">
+          <div className="p-4.5 bg-slate-50/80 border border-slate-200 rounded-lg">
+            <div className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2 flex items-center gap-1.5">
+              <span>Factual Scenario</span>
+            </div>
+            <p className="text-sm text-slate-900 leading-relaxed font-serif whitespace-pre-wrap select-text">
               {currentQuestion.scenario}
             </p>
           </div>
@@ -226,55 +303,60 @@ export const AssessmentWizard: React.FC = () => {
           {/* Student Essay Writing Area */}
           <div className="space-y-2">
             <div className="flex justify-between items-center text-xs">
-              <label htmlFor="student-answer-input" className="font-semibold text-slate-800">
-                Your written analysis
+              <label htmlFor="student-answer-input" className="font-bold text-slate-800">
+                Your Written Analysis
               </label>
-              <div className="text-slate-500">
-                Word count: <span className="font-medium text-slate-800">{wordCount}</span>
+              <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
+                <span>Word count:</span>
+                <span className="font-bold font-mono text-slate-900">{wordCount}</span>
               </div>
             </div>
 
             <textarea
               id="student-answer-input"
-              rows={15}
+              rows={8}
               value={currentAnswer}
               onChange={(e) => handleAnswerChange(currentQuestion.id, e.target.value)}
-              placeholder="State your answer categorically, articulate the governing legal provisions and doctrinal principles, apply the facts to each element, and conclude logically..."
-              className="w-full p-4 text-sm text-slate-900 bg-white border border-slate-300 rounded-md focus:ring-1 focus:ring-slate-400 focus:border-slate-400 outline-hidden leading-relaxed font-serif transition"
+              placeholder="State your categorical answer, identify governing statutory provisions and legal doctrines, apply the facts to each legal element, and state your logical conclusion..."
+              className="w-full min-h-[170px] max-h-[600px] resize-y p-4 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900/10 focus:border-slate-800 outline-hidden leading-relaxed font-serif shadow-2xs transition"
             />
-            <p className="text-[11px] text-slate-500">
-              Format your written analysis using the standard legal sequence (Answer, Rule, Application, Conclusion).
-            </p>
+
+            <div className="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
+              <span>Format response following IRAC / ARAC (Answer, Rule, Application, Conclusion).</span>
+              <span className="text-slate-400">Auto-saved to cloud draft</span>
+            </div>
           </div>
         </div>
 
         {/* Wizard Bottom Bar */}
-        <div className="px-6 py-3.5 bg-slate-50/80 border-t border-slate-200 flex justify-between items-center">
+        <div className="px-6 py-4 bg-slate-50/80 border-t border-slate-200 flex justify-between items-center">
           <button
+            type="button"
             onClick={handlePrevious}
             disabled={currentIndex === 0}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-medium transition ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-medium transition ${
               currentIndex === 0
-                ? 'text-slate-300 bg-slate-50 cursor-not-allowed border border-slate-100'
-                : 'text-slate-700 bg-white border border-slate-300 hover:bg-slate-50'
+                ? 'text-slate-300 bg-slate-50 cursor-not-allowed border border-slate-200/50'
+                : 'text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:text-slate-900 shadow-2xs'
             }`}
           >
-            <ChevronLeft className="w-3.5 h-3.5" />
-            <span>Previous</span>
+            <ChevronLeft className="w-4 h-4" />
+            <span>Previous Question</span>
           </button>
 
-          <span className="text-xs text-slate-500">
-            Question {currentIndex + 1} of {session.questions.length}
+          <span className="text-xs font-medium text-slate-500">
+            Question <span className="font-bold text-slate-800">{currentIndex + 1}</span> of {session.questions.length}
           </span>
 
           <button
+            type="button"
             onClick={handleNext}
-            className="inline-flex items-center gap-1 px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-medium transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-semibold shadow-xs transition"
           >
             <span>
-              {currentIndex === session.questions.length - 1 ? 'Review and submit' : 'Next question'}
+              {currentIndex === session.questions.length - 1 ? 'Review and Submit' : 'Next Question'}
             </span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>
